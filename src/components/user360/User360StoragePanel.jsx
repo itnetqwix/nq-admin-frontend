@@ -10,11 +10,11 @@ import {
   TextField,
   Typography
 } from '@mui/material'
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import { ops } from 'src/styles/opsSurface'
 import { formatOpsDateTime } from 'src/utils/opsDateTime'
-import { setUserStorage } from 'src/services/user360Api'
+import { getUserStorageHistory, setUserStorage } from 'src/services/user360Api'
 import { useAdminConfirm } from 'src/components/admin/useAdminConfirm'
 import { OpsSurfaceCard } from './user360Shared'
 import { KeyValueRow } from './user360Parts'
@@ -40,6 +40,20 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
     storage?.periodEnd ? String(storage.periodEnd).slice(0, 10) : ''
   )
   const [busy, setBusy] = useState(false)
+  const [history, setHistory] = useState([])
+
+  const loadHistory = useCallback(async () => {
+    if (!userId) return
+    try {
+      setHistory(await getUserStorageHistory(userId))
+    } catch (_) {
+      setHistory([])
+    }
+  }, [userId])
+
+  useEffect(() => {
+    void loadHistory()
+  }, [loadHistory])
 
   const usedLabel = useMemo(
     () => `${formatGb(storage?.usedBytes)} / ${formatGb(storage?.quotaBytes)}`,
@@ -47,7 +61,7 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
   )
 
   const save = async () => {
-    const ok = await confirm({
+    const decision = await confirm({
       title: 'Update Locker & recording?',
       message: `Set this user to ${planId}${periodEnd ? ` through ${periodEnd}` : ''}. Comp does not charge Stripe; a transaction row is written.`,
       confirmLabel: 'Update bundle',
@@ -55,7 +69,7 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
       reasonRequired: true,
       reasonLabel: 'Why change bundle?'
     })
-    if (!ok) return
+    if (!decision?.confirmed || !decision?.reason) return
     setBusy(true)
     try {
       await setUserStorage(userId, {
@@ -63,10 +77,12 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
         interval: planId === 'free' ? null : interval,
         periodEnd: periodEnd || null,
         syncQuotaFromCatalog: true,
-        sendEmail: planId !== 'free'
+        sendEmail: planId !== 'free',
+        reason: decision.reason
       })
       toast.success('Locker & recording updated')
       onRefresh?.()
+      void loadHistory()
     } catch (e) {
       toast.error(e?.message || 'Bundle update failed')
     } finally {
@@ -151,6 +167,17 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
             {busy ? 'Saving…' : 'Save bundle'}
           </Button>
         </Box>
+        {history.length > 0 ? (
+          <Box sx={{ mt: 2 }}>
+            <Typography sx={{ fontWeight: 600, fontSize: 13, mb: 0.5 }}>Plan change history</Typography>
+            {history.map(h => (
+              <Typography key={h.id} variant='caption' component='div' color='text.secondary' sx={{ mb: 0.5 }}>
+                {formatOpsDateTime(h.at)} · {h.admin || 'admin'} · {h.before?.plan || '?'} → {h.after?.plan || '?'} · “
+                {h.reason}”
+              </Typography>
+            ))}
+          </Box>
+        ) : null}
       </OpsSurfaceCard>
     </>
   )

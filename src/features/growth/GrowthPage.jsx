@@ -21,6 +21,8 @@ import { ops } from 'src/styles/opsSurface'
 import { formatInt, formatPct, timeAgo } from 'src/utils/format'
 import { BusinessHistory } from 'src/features/history/LongRangeTrends'
 import AcquisitionCard from './AcquisitionCard'
+import PlanNudgeFunnelCard from './PlanNudgeFunnelCard'
+import PlanRenewalsCard from './PlanRenewalsCard'
 import CohortHeatmap from './CohortHeatmap'
 import { cohortTable, overviewTiles, signupTrend, stageRows } from './growthView'
 
@@ -75,6 +77,14 @@ function Overview({ days }) {
 
       <Grid item xs={12} lg={5}>
         <AcquisitionCard days={days} />
+      </Grid>
+
+      <Grid item xs={12} lg={7}>
+        <PlanNudgeFunnelCard days={days} />
+      </Grid>
+
+      <Grid item xs={12} lg={5}>
+        <PlanRenewalsCard days={days} />
       </Grid>
 
       <Grid item xs={12} lg={7}>

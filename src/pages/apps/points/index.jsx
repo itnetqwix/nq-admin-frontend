@@ -15,6 +15,8 @@ import OpsMetricTile from 'src/components/admin/OpsMetricTile'
 import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import PointsFeaturesCard from 'src/components/admin/PointsFeaturesCard'
 import PointsHistoryTab from 'src/components/admin/PointsHistoryTab'
+import PointsCampaignsTab from 'src/components/admin/PointsCampaignsTab'
+import PointsReviewTab from 'src/components/admin/PointsReviewTab'
 import PointsSettingsCard from 'src/components/admin/PointsSettingsCard'
 import AdminPageShell from 'src/layouts/components/AdminPageShell'
 import {
@@ -28,6 +30,8 @@ const fmtMoney = minor =>
   new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format((Number(minor) || 0) / 100)
 const fmtWhen = v => (v ? new Date(v).toLocaleString() : '—')
 
+const pct = v => (v == null ? 'n/a' : `${(v * 100).toFixed(1)}%`)
+
 const OverviewTab = () => {
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
@@ -35,16 +39,65 @@ const OverviewTab = () => {
     getPointsOverview().then(setData).catch(e => setError(e.message))
   }, [])
   const days = (data?.redemptionsByDay ?? []).map(d => ({ id: d._id, ...d }))
+  const earners = (data?.topEarners7d ?? []).map(e => ({ id: e.userId, ...e }))
+  const liability = data?.liability ?? {}
+  const cost = data?.cost30d ?? {}
+  const referrals = data?.referrals ?? {}
   return (
     <>
       {error ? <Alert severity='error' sx={{ mb: 2 }}>{error}</Alert> : null}
+      <Typography sx={{ fontWeight: 600, mb: 1 }}>What points owe and cost.</Typography>
+      <Grid container spacing={2} sx={{ mb: 3 }}>
+        <Grid item xs={12} sm={6} md={3}><OpsMetricTile label='Outstanding points' value={`${liability.outstandingPoints ?? 0} pts`} /></Grid>
+        <Grid item xs={12} sm={6} md={3}><OpsMetricTile label='Liability if all redeemed' value={fmtMoney(liability.outstandingMinor)} /></Grid>
+        <Grid item xs={12} sm={6} md={3}><OpsMetricTile label='Redemption rate (lifetime)' value={pct(liability.redemptionRate)} /></Grid>
+        <Grid item xs={12} sm={6} md={3}><OpsMetricTile label='Holders with points' value={String(liability.holders ?? 0)} /></Grid>
+        <Grid item xs={12} sm={6} md={3}><OpsMetricTile label='Issued last 30 days' value={fmtMoney(cost.issuedMinor)} /></Grid>
+        <Grid item xs={12} sm={6} md={3}><OpsMetricTile label='Platform take, 30 days' value={fmtMoney(cost.platformTakeMinor)} /></Grid>
+        <Grid item xs={12} sm={6} md={3}><OpsMetricTile label='Points cost / platform take' value={pct(cost.pctOfTake)} /></Grid>
+        <Grid item xs={12} sm={6} md={3}><OpsMetricTile label='Points cost / lesson value' value={pct(cost.pctOfLessonValue)} /></Grid>
+      </Grid>
       <Grid container spacing={2} sx={{ mb: 3 }}>
         <Grid item xs={12} sm={4}><OpsMetricTile label='Points issued' value={`${data?.issued ?? 0} pts`} /></Grid>
         <Grid item xs={12} sm={4}><OpsMetricTile label='Points redeemed' value={`${data?.redeemed ?? 0} pts`} /></Grid>
         <Grid item xs={12} sm={4}><OpsMetricTile label='Points expired' value={`${data?.expired ?? 0} pts`} /></Grid>
       </Grid>
+      {data?.budget?.enabled ? (
+        <>
+          <Typography sx={{ fontWeight: 600, mb: 1 }}>Monthly budget.</Typography>
+          {data.budget.paused ? (
+            <Alert severity='error' sx={{ mb: 2 }}>
+              Earning is paused: this month's budget is used up. Redeeming still works. Raise the budget in Settings to
+              resume; lessons wait and are paid once earning resumes.
+            </Alert>
+          ) : data.budget.alert ? (
+            <Alert severity='warning' sx={{ mb: 2 }}>
+              {data.budget.pct}% of the monthly budget is used. Earning pauses at 100%.
+            </Alert>
+          ) : null}
+          <Grid container spacing={2} sx={{ mb: 3 }}>
+            <Grid item xs={12} sm={6} md={3}><OpsMetricTile label='Budget' value={fmtMoney(data.budget.budgetMinor)} /></Grid>
+            <Grid item xs={12} sm={6} md={3}><OpsMetricTile label='Issued this month' value={fmtMoney(data.budget.issuedMinor)} /></Grid>
+            <Grid item xs={12} sm={6} md={3}><OpsMetricTile label='Used' value={`${data.budget.pct}%`} /></Grid>
+            <Grid item xs={12} sm={6} md={3}><OpsMetricTile label='Projected month end' value={fmtMoney(data.budget.projectedMinor)} /></Grid>
+          </Grid>
+        </>
+      ) : null}
+      {data?.pendingApprovals ? (
+        <Alert severity='info' sx={{ mb: 2 }}>
+          {data.pendingApprovals} item(s) are waiting for approval in the Review tab.
+        </Alert>
+      ) : null}
+      <Typography sx={{ fontWeight: 600, mb: 1 }}>Referrals.</Typography>
+      <Grid container spacing={2} sx={{ mb: 3 }}>
+        {['paid', 'waiting', 'held', 'weekly_cap', 'lifetime_cap', 'shared_device', 'ip_cluster'].map(k => (
+          <Grid item xs={6} sm={4} md={2} key={k}>
+            <OpsMetricTile label={k.replace(/_/g, ' ')} value={String(referrals[k] ?? 0)} />
+          </Grid>
+        ))}
+      </Grid>
       <Typography sx={{ fontWeight: 600, mb: 1 }}>Redemptions, last 30 days.</Typography>
-      <OpsSurfaceCard sx={{ p: 0, overflow: 'hidden' }}>
+      <OpsSurfaceCard sx={{ p: 0, overflow: 'hidden', mb: 3 }}>
         <AdminGridContainer>
           <AdminDataGrid
             rows={days}
@@ -53,6 +106,23 @@ const OverviewTab = () => {
               { field: 'count', headerName: 'Redemptions', width: 130 },
               { field: 'points', headerName: 'Points', width: 110 },
               { field: 'amountMinor', headerName: 'Wallet credit', width: 140, valueGetter: p => fmtMoney(p.row.amountMinor) }
+            ]}
+            autoHeight
+            hideFooter
+          />
+        </AdminGridContainer>
+      </OpsSurfaceCard>
+      <Typography sx={{ fontWeight: 600, mb: 1 }}>Top earners, last 7 days.</Typography>
+      <OpsSurfaceCard sx={{ p: 0, overflow: 'hidden' }}>
+        <AdminGridContainer>
+          <AdminDataGrid
+            rows={earners}
+            columns={[
+              { field: 'name', headerName: 'Name', width: 200 },
+              { field: 'email', headerName: 'Email', width: 240 },
+              { field: 'accountType', headerName: 'Role', width: 110 },
+              { field: 'points', headerName: 'Points', width: 100 },
+              { field: 'events', headerName: 'Events', width: 100 }
             ]}
             autoHeight
             hideFooter
@@ -231,6 +301,8 @@ const PointsAdminPage = () => {
         <Tab label='Ledger' />
         <Tab label='Reconcile' />
         <Tab label='History' />
+        <Tab label='Review' />
+        <Tab label='Campaigns' />
       </Tabs>
       {tab === 0 ? <OverviewTab /> : null}
       {tab === 1 ? <PointsSettingsCard /> : null}
@@ -238,6 +310,8 @@ const PointsAdminPage = () => {
       {tab === 3 ? <LedgerTab /> : null}
       {tab === 4 ? <ReconcileTab /> : null}
       {tab === 5 ? <PointsHistoryTab /> : null}
+      {tab === 6 ? <PointsReviewTab /> : null}
+      {tab === 7 ? <PointsCampaignsTab /> : null}
     </AdminPageShell>
   )
 }

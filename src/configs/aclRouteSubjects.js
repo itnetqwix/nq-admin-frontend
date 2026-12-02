@@ -35,6 +35,7 @@ export const ACL_ROUTE_SUBJECTS = {
   '/apps/finance/disputes': 'admin-nav-finance',
   '/apps/finance/connect': 'admin-nav-finance-connect',
   '/apps/pricing': 'admin-nav-pricing',
+  '/apps/subscribers': 'admin-nav-pricing',
   '/apps/promo-codes': 'admin-nav-promo-codes',
   '/apps/referrals': 'admin-nav-referrals',
   '/apps/points': 'admin-nav-points',

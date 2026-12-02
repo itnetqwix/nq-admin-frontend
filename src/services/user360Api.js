@@ -269,3 +269,26 @@ export const setUserStorage = async (userId, body) => {
   if (isApiFailure(data, response)) throw new Error(readError(data))
   return unwrapData(data) || data?.data || data
 }
+
+export const getStorageSubscribers = async (query = {}) => {
+  const params = new URLSearchParams()
+  Object.entries(query).forEach(([k, v]) => {
+    if (v !== undefined && v !== null && v !== '') params.set(k, String(v))
+  })
+  const response = await fetch(apiUrl(`/admin/storage/subscribers?${params.toString()}`), {
+    headers: getAuthHeaders()
+  })
+  const data = await response.json()
+  if (isApiFailure(data, response)) throw new Error(readError(data))
+  return data?.data || {}
+}
+
+export const getUserStorageHistory = async userId => {
+  if (!userId || userId === 'undefined') throw new Error('Invalid user id')
+  const response = await fetch(apiUrl(`/admin/users/${userId}/storage/history`), {
+    headers: getAuthHeaders()
+  })
+  const data = await response.json()
+  if (isApiFailure(data, response)) throw new Error(readError(data))
+  return data?.data?.history || []
+}

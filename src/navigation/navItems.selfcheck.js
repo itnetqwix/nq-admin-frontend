@@ -36,6 +36,7 @@ const required = [
   '/apps/finance/disputes',
   '/apps/finance/connect',
   '/apps/pricing',
+  '/apps/subscribers',
   '/apps/promo-codes',
   '/apps/referrals',
   '/apps/points',

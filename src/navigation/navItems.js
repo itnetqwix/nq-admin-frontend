@@ -37,6 +37,7 @@ const navigation = () => [
         'admin-nav-finance-connect'
       ),
       link('Pricing', '/apps/pricing', 'mdi:currency-usd', 'admin-nav-pricing'),
+      link('Plans & subscribers', '/apps/subscribers', 'mdi:account-credit-card-outline', 'admin-nav-pricing'),
       link('Promo codes', '/apps/promo-codes', 'mdi:tag-multiple-outline', 'admin-nav-promo-codes'),
       link('Referrals', '/apps/referrals', 'mdi:gift-outline', 'admin-nav-referrals'),
       link('Points', '/apps/points', 'mdi:star-circle-outline', 'admin-nav-points'),
