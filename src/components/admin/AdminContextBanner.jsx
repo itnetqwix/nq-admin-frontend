@@ -1,10 +1,6 @@
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
 import Link from 'next/link'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Button, Chip, Stack, Typography } from 'src/components/ui/muiBridge'
 
 /**
  * Single contextual help strip — step label, hint, optional next + side links.

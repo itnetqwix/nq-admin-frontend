@@ -1,10 +1,7 @@
-import Box from '@mui/material/Box'
-import Link from '@mui/material/Link'
-import Skeleton from '@mui/material/Skeleton'
-import Typography from '@mui/material/Typography'
 import { ops } from 'src/styles/opsSurface'
 import StatusPill from 'src/components/admin/StatusPill'
 import { describeIssue } from './describeIssue'
+import { Box, Link, Skeleton, Typography } from 'src/components/ui/muiBridge'
 
 const TONE_COLOR = { danger: ops.error, warning: ops.warningFg, neutral: ops.mute }
 

@@ -1,18 +1,8 @@
 import React, { useMemo, useState } from 'react'
-import {
-  Box,
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  Grid,
-  IconButton,
-  InputAdornment,
-  TextField,
-  Tooltip,
-  Typography
-} from '@mui/material'
-import SearchIcon from '@mui/icons-material/Search'
 import * as IoIcons from 'react-icons/io5'
+import { Box, Dialog, DialogContent, DialogTitle, Grid, IconButton, InputAdornment, TextField, Tooltip, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const SearchIcon = muiIcon('Search')
 
 /** Common Ionicons names used in mobile tips / dashboard (io5 pack mirrors Ionicons outline). */
 const TIP_ICON_NAMES = [

@@ -1,8 +1,8 @@
 // ** MUI Imports
-import MuiBadge from '@mui/material/Badge'
 
 // ** Hooks Imports
 import useBgColor from 'src/@core/hooks/useBgColor'
+import { Badge as MuiBadge } from 'src/components/ui/muiBridge'
 
 const Badge = props => {
   // ** Props

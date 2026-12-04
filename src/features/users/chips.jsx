@@ -1,5 +1,5 @@
-import { Chip } from '@mui/material'
 import { ops } from 'src/styles/opsSurface'
+import { Chip } from 'src/components/ui/muiBridge'
 
 export const TYPE_CHIPS = [
   { value: '', label: 'All' },

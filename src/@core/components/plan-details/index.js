@@ -1,8 +1,4 @@
 // ** MUI Imports
-import Button from '@mui/material/Button'
-import { styled } from '@mui/material/styles'
-import Typography from '@mui/material/Typography'
-import Box from '@mui/material/Box'
 
 // ** Icon Imports
 import Icon from 'src/@core/components/icon'
@@ -12,6 +8,7 @@ import { hexToRGBA } from 'src/@core/utils/hex-to-rgba'
 
 // ** Custom Components Imports
 import CustomChip from 'src/@core/components/mui/chip'
+import { Button, styled, Typography, Box } from 'src/components/ui/muiBridge'
 
 // ** Styled Component for the wrapper of whole component
 const BoxWrapper = styled(Box)(({ theme }) => ({

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
-import { Box, Button, Chip, Drawer, Grid, Stack, TextField, Typography } from '@mui/material'
 import moment from 'moment'
 import toast from 'react-hot-toast'
 import Link from 'next/link'
@@ -15,6 +14,7 @@ import { ops } from 'src/styles/opsSurface'
 import { approveTraineeAccount, rejectTraineeAccount } from 'src/services/clipsAdminApi'
 import { useAppDispatch, useAppSelector } from 'src/store/hooks'
 import { useAdminListUrlSync } from 'src/hooks/useAdminListUrlSync'
+import { Box, Button, Chip, Drawer, Grid, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
 import {
   fetchTraineeReviews,
   selectTraineeReviews,

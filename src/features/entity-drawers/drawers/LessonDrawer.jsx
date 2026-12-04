@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import NextLink from 'next/link'
 import { useQuery } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import AdminTabs from 'src/components/admin/AdminTabs'
 import EntityLink from 'src/components/admin/EntityLink'
 import StatusPill from 'src/components/admin/StatusPill'
@@ -14,6 +12,7 @@ import { formatDuration, timeAgo } from 'src/utils/format'
 import { escrowTone, journeyChecklist, journeyHeadline, moneyRows, normalizeRttMs, qualityBand } from '../lessonView'
 import RecordingPane from './RecordingPane'
 import { DrawerError, DrawerLoading, FactList, SectionTitle } from './shared'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 const TABS = [
   { value: 'overview', label: 'Overview' },

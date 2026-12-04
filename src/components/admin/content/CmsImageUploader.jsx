@@ -1,12 +1,13 @@
 import React, { useRef, useState } from 'react'
-import { Alert, Box, Button, CircularProgress, TextField, Typography } from '@mui/material'
-import CloudUploadOutlinedIcon from '@mui/icons-material/CloudUploadOutlined'
 import toast from 'react-hot-toast'
 
 import { presignCmsAsset } from 'src/services/cmsAssetApi'
 import { putPresigned } from 'src/utils/presignedUpload'
 import { resolveCmsImageUrl } from 'src/utils/cmsImageUrl'
 import { getImageSpec } from './contentPlacementConfig'
+import { Alert, Box, Button, CircularProgress, TextField, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const CloudUploadOutlinedIcon = muiIcon('CloudUploadOutlined')
 
 const MAX_BYTES = 5 * 1024 * 1024
 const ACCEPT = 'image/jpeg,image/png,image/webp'

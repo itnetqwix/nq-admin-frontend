@@ -1,11 +1,6 @@
 import { useContext, useMemo } from 'react'
 import { useRouter } from 'next/router'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import Grid from '@mui/material/Grid'
-import ToggleButton from '@mui/material/ToggleButton'
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
-import Typography from '@mui/material/Typography'
 import AdminPageShell from 'src/layouts/components/AdminPageShell'
 import ApexChartWrapper from 'src/@core/styles/libs/react-apexcharts'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
@@ -32,6 +27,7 @@ import LiveNowCard from './LiveNowCard'
 import MoneyAtRiskCard from './MoneyAtRiskCard'
 import RecentAlerts from './RecentAlerts'
 import StatusStrip from './StatusStrip'
+import { Box, Grid, ToggleButton, ToggleButtonGroup, Typography } from 'src/components/ui/muiBridge'
 
 const WINDOWS = [
   { value: 1, label: '24h' },

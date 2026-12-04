@@ -1,9 +1,9 @@
 import React from 'react'
-import { Box, Stack, Typography } from '@mui/material'
 import toast from 'react-hot-toast'
 import AdminEmptyState from 'src/components/admin/AdminEmptyState'
 import OpsMetricTile from 'src/components/admin/OpsMetricTile'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Stack, Typography } from 'src/components/ui/muiBridge'
 
 export const SectionShell = ({ title, subtitle, action, children }) => (
   <Box sx={{ p: { xs: 2, md: 3 } }}>

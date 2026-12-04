@@ -1,4 +1,6 @@
 import React from 'react'
+import { Box, Button, IconButton, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
 import {
   DndContext,
   KeyboardSensor,
@@ -15,19 +17,11 @@ import {
   verticalListSortingStrategy
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import {
-  Box,
-  Button,
-  IconButton,
-  Stack,
-  TextField,
-  Typography
-} from '@mui/material'
-import AddIcon from '@mui/icons-material/Add'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
-import DragIndicatorIcon from '@mui/icons-material/DragIndicator'
 
 import CmsHtmlEditor from './CmsHtmlEditor'
+const AddIcon = muiIcon('Add')
+const DeleteOutlineIcon = muiIcon('DeleteOutline')
+const DragIndicatorIcon = muiIcon('DragIndicator')
 
 function SortableSection({ sec, si, sections, setSections, markDirty, onRemoveSection, onAddItem, onRemoveItem }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({

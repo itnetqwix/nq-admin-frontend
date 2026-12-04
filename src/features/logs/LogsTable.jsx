@@ -1,10 +1,3 @@
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
-import MenuItem from '@mui/material/MenuItem'
-import Stack from '@mui/material/Stack'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
 import AdminGridContainer from 'src/components/admin/AdminGridContainer'
 import AdminFilterBar from 'src/components/admin/AdminFilterBar'
@@ -13,6 +6,7 @@ import { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { ops } from 'src/styles/opsSurface'
 import { formatOpsDateTime } from 'src/utils/opsDateTime'
 import { SURFACE_FILTERS } from './clientSurface'
+import { Box, Button, Chip, MenuItem, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
 
 export default function LogsTable(p) {
   const {

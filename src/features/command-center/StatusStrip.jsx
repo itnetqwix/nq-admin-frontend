@@ -1,7 +1,7 @@
 import { useRouter } from 'next/router'
-import Grid from '@mui/material/Grid'
 import HealthLight from 'src/components/admin/HealthLight'
 import { formatPct } from 'src/utils/format'
+import { Grid } from 'src/components/ui/muiBridge'
 
 /** API error rate -> traffic-light level. 5xx share of estimated authenticated traffic. */
 export function apiLevel(errorRate) {

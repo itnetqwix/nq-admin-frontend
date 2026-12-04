@@ -1,22 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  Alert,
-  Box,
-  Button,
-  Checkbox,
-  Chip,
-  FormControlLabel,
-  Grid,
-  IconButton,
-  LinearProgress,
-  Stack,
-  Switch,
-  TextField,
-  Typography
-} from '@mui/material'
 import toast from 'react-hot-toast'
 import { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { cleanupLoadTestData, fetchLoadTestControl, startLoadTest, stopLoadTest } from 'src/services/loadTestApi'
+import { Alert, Box, Button, Checkbox, Chip, FormControlLabel, Grid, IconButton, LinearProgress, Stack, Switch, TextField, Typography } from 'src/components/ui/muiBridge'
 
 const PRESETS = [
   { label: 'Smoke', stages: [{ users: 50, holdSec: 15 }] },

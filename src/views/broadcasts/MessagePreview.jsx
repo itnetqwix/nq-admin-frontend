@@ -1,11 +1,6 @@
-import Box from '@mui/material/Box'
-import Divider from '@mui/material/Divider'
-import Paper from '@mui/material/Paper'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
-import Chip from '@mui/material/Chip'
 import { CHANNELS } from './constants'
 import { smsSegmentInfo } from './utils'
+import { Box, Divider, Paper, Stack, Typography, Chip } from 'src/components/ui/muiBridge'
 
 export default function MessagePreview({
   title,

@@ -1,8 +1,4 @@
 // ** MUI Imports
-import Box from '@mui/material/Box'
-import Card from '@mui/material/Card'
-import Typography from '@mui/material/Typography'
-import CardContent from '@mui/material/CardContent'
 
 // ** Custom Components Imports
 import CustomChip from 'src/@core/components/mui/chip'
@@ -10,6 +6,7 @@ import CustomAvatar from 'src/@core/components/mui/avatar'
 
 // ** Icon Imports
 import Icon from 'src/@core/components/icon'
+import { Box, Card, Typography, CardContent } from 'src/components/ui/muiBridge'
 
 const CardStatsVertical = props => {
   // ** Props

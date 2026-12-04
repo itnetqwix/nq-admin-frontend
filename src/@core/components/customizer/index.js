@@ -5,22 +5,13 @@ import { useState } from 'react'
 import PerfectScrollbar from 'react-perfect-scrollbar'
 
 // ** MUI Imports
-import Radio from '@mui/material/Radio'
-import Switch from '@mui/material/Switch'
-import Divider from '@mui/material/Divider'
-import { styled } from '@mui/material/styles'
-import IconButton from '@mui/material/IconButton'
-import RadioGroup from '@mui/material/RadioGroup'
-import Typography from '@mui/material/Typography'
-import Box from '@mui/material/Box'
-import FormControlLabel from '@mui/material/FormControlLabel'
-import MuiDrawer from '@mui/material/Drawer'
 
 // ** Icon Imports
 import Icon from 'src/@core/components/icon'
 
 // ** Hook Import
 import { useSettings } from 'src/@core/hooks/useSettings'
+import { Radio, Switch, Divider, styled, IconButton, RadioGroup, Typography, Box, FormControlLabel, Drawer as MuiDrawer } from 'src/components/ui/muiBridge'
 
 const Toggler = styled(Box)(({ theme }) => ({
   right: 0,

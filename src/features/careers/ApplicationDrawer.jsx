@@ -1,23 +1,11 @@
 import React, { useEffect, useState } from 'react'
-import {
-  Box,
-  Button,
-  Divider,
-  Drawer,
-  FormControl,
-  IconButton,
-  InputLabel,
-  MenuItem,
-  Select,
-  Stack,
-  TextField,
-  Typography
-} from '@mui/material'
-import CloseIcon from '@mui/icons-material/Close'
 import toast from 'react-hot-toast'
 import { ops } from 'src/styles/opsSurface'
 import { getCareerApplicationResume, updateCareerApplicationStatus } from 'src/services/careersApi'
 import { APPLICATION_STATUSES, statusChip } from './helpers'
+import { Box, Button, Divider, Drawer, FormControl, IconButton, InputLabel, MenuItem, Select, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const CloseIcon = muiIcon('Close')
 
 export default function ApplicationDrawer({ row, onClose, onUpdated }) {
   const [status, setStatus] = useState(row?.status || 'new')

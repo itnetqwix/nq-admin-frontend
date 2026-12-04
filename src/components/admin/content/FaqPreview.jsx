@@ -1,14 +1,9 @@
 import React, { useState } from 'react'
-import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  Box,
-  Typography
-} from '@mui/material'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 
 import { useMobilePreviewFrame } from './MobilePreviewFrameContext'
+import { Accordion, AccordionDetails, AccordionSummary, Box, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const ExpandMoreIcon = muiIcon('ExpandMore')
 
 /**
  * Mobile FAQ accordion preview — Settings → FAQ in the app.

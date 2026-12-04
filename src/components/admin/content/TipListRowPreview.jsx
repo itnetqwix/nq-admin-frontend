@@ -1,7 +1,8 @@
 import React from 'react'
-import { Box, Typography } from '@mui/material'
-import LightbulbOutlinedIcon from '@mui/icons-material/LightbulbOutlined'
 import { useMobilePreviewFrame } from './MobilePreviewFrameContext'
+import { Box, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const LightbulbOutlinedIcon = muiIcon('LightbulbOutlined')
 
 const ICON_MAP = {
   'bulb-outline': LightbulbOutlinedIcon,

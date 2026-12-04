@@ -1,7 +1,6 @@
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import Icon from 'src/@core/components/icon'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 /**
  * Compact Ops Surface metric tile — icon + soft tint for denser dashboards.

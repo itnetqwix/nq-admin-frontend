@@ -1,7 +1,5 @@
-import Box from '@mui/material/Box'
-import Skeleton from '@mui/material/Skeleton'
-import Typography from '@mui/material/Typography'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Skeleton, Typography } from 'src/components/ui/muiBridge'
 
 export const DrawerLoading = () => (
   <Box sx={{ display: 'grid', gap: 1.5 }}>

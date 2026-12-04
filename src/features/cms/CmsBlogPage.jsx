@@ -1,30 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import {
-  Box,
-  Button,
-  Chip,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  FormControl,
-  FormControlLabel,
-  Grid,
-  IconButton,
-  InputLabel,
-  MenuItem,
-  Select,
-  Stack,
-  Switch,
-  TextField,
-  Tooltip,
-  Typography
-} from '@mui/material'
-import AddIcon from '@mui/icons-material/Add'
-import EditIcon from '@mui/icons-material/Edit'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
-import VisibilityIcon from '@mui/icons-material/Visibility'
-import ToggleOnIcon from '@mui/icons-material/ToggleOn'
 import NextLink from 'next/link'
 import toast from 'react-hot-toast'
 
@@ -42,6 +16,8 @@ import CmsPagePlacementPreview from 'src/components/admin/content/CmsPagePlaceme
 import MobileFramePreview from 'src/components/admin/content/MobileFramePreview'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { slugify } from 'src/utils/slugify'
+import { Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel, Grid, IconButton, InputLabel, MenuItem, Select, Stack, Switch, TextField, Tooltip, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
 import {
   listCmsPages,
   getCmsPage,
@@ -52,6 +28,11 @@ import {
   getCmsSummary
 } from 'src/services/cmsApi'
 import { ops } from 'src/styles/opsSurface'
+const AddIcon = muiIcon('Add')
+const EditIcon = muiIcon('Edit')
+const DeleteOutlineIcon = muiIcon('DeleteOutline')
+const VisibilityIcon = muiIcon('Visibility')
+const ToggleOnIcon = muiIcon('ToggleOn')
 
 const AUDIENCES = ['guest', 'trainee', 'trainer', 'all']
 const PAGE_TYPES = [

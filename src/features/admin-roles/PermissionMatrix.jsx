@@ -1,14 +1,9 @@
 import { Fragment } from 'react'
-import Box from '@mui/material/Box'
-import Table from '@mui/material/Table'
-import TableBody from '@mui/material/TableBody'
-import TableCell from '@mui/material/TableCell'
-import TableHead from '@mui/material/TableHead'
-import TableRow from '@mui/material/TableRow'
 import { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import { ops } from 'src/styles/opsSurface'
 import { PERM_GROUPS } from 'src/configs/adminRoleMatrix'
+import { Box, Table, TableBody, TableCell, TableHead, TableRow } from 'src/components/ui/muiBridge'
 
 export default function PermissionMatrix({ focusRole, roleList, cellTone, matrixSource }) {
   return (

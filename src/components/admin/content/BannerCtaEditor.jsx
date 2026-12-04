@@ -1,18 +1,8 @@
 import React from 'react'
-import {
-  Box,
-  Button,
-  FormControl,
-  Grid,
-  IconButton,
-  InputLabel,
-  MenuItem,
-  Select,
-  TextField,
-  Typography
-} from '@mui/material'
-import AddIcon from '@mui/icons-material/Add'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
+import { Box, Button, FormControl, Grid, IconButton, InputLabel, MenuItem, Select, TextField, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const AddIcon = muiIcon('Add')
+const DeleteOutlineIcon = muiIcon('DeleteOutline')
 
 const VARIANTS = ['primary', 'secondary', 'ghost']
 const MAX_CTAS = 4

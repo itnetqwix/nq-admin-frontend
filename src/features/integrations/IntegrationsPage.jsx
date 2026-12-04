@@ -1,20 +1,15 @@
 import { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
-import Grid from '@mui/material/Grid'
-import InputAdornment from '@mui/material/InputAdornment'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
-import SearchIcon from '@mui/icons-material/Search'
-import OpenInNewIcon from '@mui/icons-material/OpenInNew'
+import { ExternalLink, Search } from 'lucide-react'
 import AdminPageShell from 'src/layouts/components/AdminPageShell'
 import AdminEmptyState from 'src/components/admin/AdminEmptyState'
 import AdminRefreshButton from 'src/components/admin/AdminRefreshButton'
 import StatusPill from 'src/components/admin/StatusPill'
+import { Badge } from 'src/components/ui/badge'
+import { Button } from 'src/components/ui/button'
+import { Card } from 'src/components/ui/card'
+import { Input } from 'src/components/ui/input'
 import { getIntegrations } from 'src/services/peopleApi'
-import { ops } from 'src/styles/opsSurface'
 import { appLabel, cardLinks, categoryOptions, filterIntegrations, groupByCategory, statusMeta, summarize } from './integrationsView'
 
 function ToolCard({ item }) {
@@ -22,56 +17,41 @@ function ToolCard({ item }) {
   const links = cardLinks(item)
   const missing = item.missingKeys || []
   return (
-    <Box
-      sx={{ p: 2.25, height: '100%', display: 'flex', flexDirection: 'column', gap: 1.25, bgcolor: ops.canvas, borderRadius: ops.radiusLg, boxShadow: ops.shadowCard, border: `1px solid ${ops.hairline}` }}
-    >
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 1 }}>
-        <Typography sx={{ fontSize: 15, fontWeight: 600 }}>{item.name}</Typography>
-        <StatusPill tone={status.tone} size='sm'>
-          {status.label}
-        </StatusPill>
-      </Box>
-      <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>{item.purpose}</Typography>
-      <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap' }}>
+    <Card className='flex h-full flex-col gap-3 p-4'>
+      <div className='flex items-start justify-between gap-2'>
+        <div className='text-[15px] font-semibold'>{item.name}</div>
+        <StatusPill tone={status.tone} size='sm'>{status.label}</StatusPill>
+      </div>
+      <p className='text-sm text-muted'>{item.purpose}</p>
+      <div className='flex flex-wrap gap-1.5'>
         {item.usedBy.map(app => (
-          <Chip key={app} size='small' variant='outlined' label={appLabel(app)} />
+          <Badge key={app}>{appLabel(app)}</Badge>
         ))}
-      </Box>
-      {item.note ? <Typography sx={{ fontSize: 12, color: ops.mute }}>{item.note}</Typography> : null}
-      {missing.length ? (
-        <Typography sx={{ fontSize: 12, color: ops.warningFg, fontFamily: ops.mono, wordBreak: 'break-word' }}>Missing here: {missing.join(', ')}</Typography>
-      ) : null}
-      <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mt: 'auto', pt: 0.5 }}>
+      </div>
+      {item.note ? <p className='text-xs text-muted'>{item.note}</p> : null}
+      {missing.length ? <p className='break-words font-mono text-xs text-amber-300'>Missing here: {missing.join(', ')}</p> : null}
+      <div className='mt-auto flex flex-wrap gap-2 pt-1'>
         {links.length ? (
           links.map(l => (
-            <Button
-              key={l.url}
-              size='small'
-              variant={l.primary ? 'contained' : 'outlined'}
-              component='a'
-              href={l.url}
-              target='_blank'
-              rel='noopener noreferrer'
-              endIcon={<OpenInNewIcon sx={{ fontSize: 14 }} />}
-              sx={{ textTransform: 'none' }}
-            >
-              {l.label}
+            <Button key={l.url} size='sm' variant={l.primary ? 'default' : 'outline'} asChild>
+              <a href={l.url} target='_blank' rel='noopener noreferrer'>
+                {l.label}
+                <ExternalLink size={14} />
+              </a>
             </Button>
           ))
         ) : (
-          <Typography sx={{ fontSize: 12, color: ops.mute }}>No vendor console to open.</Typography>
+          <p className='text-xs text-muted'>No vendor console to open.</p>
         )}
-      </Box>
-    </Box>
+      </div>
+    </Card>
   )
 }
 
-/** Every outside service NetQwix depends on, with a way to open each one. Links only; no passwords are stored. */
 export default function IntegrationsPage() {
   const q = useQuery({ queryKey: ['integrations'], queryFn: getIntegrations, staleTime: 5 * 60 * 1000 })
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')
-
   const items = useMemo(() => (Array.isArray(q.data) ? q.data : []), [q.data])
   const options = useMemo(() => categoryOptions(items), [items])
   const groups = useMemo(() => groupByCategory(filterIntegrations(items, { q: search, category })), [items, search, category])
@@ -88,43 +68,38 @@ export default function IntegrationsPage() {
         <AdminEmptyState title='Could not load the tool list' description={String(q.error?.message || q.error)} />
       ) : (
         <>
-          <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', alignItems: 'center', mb: 2 }}>
-            <TextField
-              size='small'
-              placeholder='Search tools'
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-              inputProps={{ 'aria-label': 'Search tools' }}
-              InputProps={{ startAdornment: <InputAdornment position='start'><SearchIcon fontSize='small' /></InputAdornment> }}
-              sx={{ minWidth: 260 }}
-            />
+          <div className='mb-3 flex flex-wrap items-center gap-3'>
+            <div className='relative min-w-[240px] flex-1'>
+              <Search size={14} className='absolute left-3 top-1/2 -translate-y-1/2 text-muted' />
+              <Input className='pl-8' placeholder='Search tools' aria-label='Search tools' value={search} onChange={e => setSearch(e.target.value)} />
+            </div>
             {items.length ? (
-              <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
+              <p className='text-xs text-muted'>
                 {totals.total} tools. {totals.configured} set up on this server
                 {totals.needsAttention ? `, ${totals.needsAttention} need attention` : ''}.
-              </Typography>
+              </p>
             ) : null}
-          </Box>
-          <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', mb: 3 }}>
+          </div>
+          <div className='mb-5 flex flex-wrap gap-1.5'>
             {options.map(o => (
-              <Chip key={o.value} label={o.label} clickable onClick={() => setCategory(o.value)} color={category === o.value ? 'primary' : 'default'} variant={category === o.value ? 'filled' : 'outlined'} size='small' />
+              <button
+                key={o.value}
+                type='button'
+                onClick={() => setCategory(o.value)}
+                className={`rounded-full border px-2.5 py-1 text-xs ${category === o.value ? 'border-accent bg-accent/15 text-accent' : 'border-border text-muted'}`}
+              >
+                {o.label}
+              </button>
             ))}
-          </Box>
-
-          {q.isLoading ? (
-            <Typography sx={{ color: 'text.secondary' }}>Loading…</Typography>
-          ) : groups.length ? (
+          </div>
+          {q.isLoading ? <p className='text-sm text-muted'>Loading…</p> : groups.length ? (
             groups.map(g => (
-              <Box key={g.category} sx={{ mb: 3.5 }}>
-                <Typography sx={{ fontFamily: ops.mono, fontSize: 11, letterSpacing: '0.05em', textTransform: 'uppercase', color: ops.mute, mb: 1.25 }}>{g.label}</Typography>
-                <Grid container spacing={2}>
-                  {g.items.map(item => (
-                    <Grid item xs={12} md={6} xl={4} key={item.id}>
-                      <ToolCard item={item} />
-                    </Grid>
-                  ))}
-                </Grid>
-              </Box>
+              <section key={g.category} className='mb-8'>
+                <h2 className='mb-3 font-mono text-[11px] uppercase tracking-[0.08em] text-muted'>{g.label}</h2>
+                <div className='grid gap-3 md:grid-cols-2 xl:grid-cols-3'>
+                  {g.items.map(item => <ToolCard key={item.id} item={item} />)}
+                </div>
+              </section>
             ))
           ) : (
             <AdminEmptyState title='No tools match' description='Try a different search or choose All.' compact />

@@ -1,5 +1,5 @@
+import { Grid } from 'src/components/ui/muiBridge'
 // ** MUI Imports
-import Grid from '@mui/material/Grid'
 
 const PageHeader = props => {
   // ** Props

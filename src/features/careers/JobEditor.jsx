@@ -1,23 +1,8 @@
 import React from 'react'
-import {
-  Box,
-  Button,
-  Checkbox,
-  FormControl,
-  FormControlLabel,
-  Grid,
-  IconButton,
-  InputLabel,
-  MenuItem,
-  Select,
-  Stack,
-  TextField,
-  Typography
-} from '@mui/material'
-import AddIcon from '@mui/icons-material/Add'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
 import CmsEditorDrawer from 'src/components/admin/content/CmsEditorDrawer'
 import CmsHtmlEditor from 'src/components/admin/content/CmsHtmlEditor'
+import { Box, Button, Checkbox, FormControl, FormControlLabel, Grid, IconButton, InputLabel, MenuItem, Select, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
 import {
   DEPARTMENTS,
   EMPLOYMENT_TYPES,
@@ -25,6 +10,8 @@ import {
   LOCATION_TYPES,
   QUESTION_TYPES
 } from './helpers'
+const AddIcon = muiIcon('Add')
+const DeleteOutlineIcon = muiIcon('DeleteOutline')
 
 export default function JobEditor({ formOpen, setFormOpen, editId, form, setForm, handleSave, saving }) {
   const set = (field, value) => setForm(prev => ({ ...prev, [field]: value }))

@@ -1,6 +1,6 @@
-import Box from '@mui/material/Box'
 import { ops } from 'src/styles/opsSurface'
 import { formatMinor } from 'src/utils/format'
+import { Box } from 'src/components/ui/muiBridge'
 
 /**
  * Money from the API (minor units) in tabular figures so columns of amounts line up.

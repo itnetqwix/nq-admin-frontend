@@ -1,12 +1,11 @@
 import { useState } from 'react'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
 import { AdminSubTabs, OpsSurfaceCard } from 'src/components/admin'
 import { ops } from 'src/styles/opsSurface'
 import { DEFAULT_LESSON } from './PricingLessonSplit'
 import PricingLessonSplit from './PricingLessonSplit'
 import PricingSimulatorTab from './PricingSimulatorTab'
 import PricingUnitEconomicsTab from './PricingUnitEconomicsTab'
+import { Stack, Typography } from 'src/components/ui/muiBridge'
 
 const PROFIT_SUB_TABS = [
   { value: 'lesson', label: 'This lesson' },

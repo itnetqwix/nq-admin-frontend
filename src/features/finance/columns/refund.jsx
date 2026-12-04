@@ -1,9 +1,7 @@
-import Button from '@mui/material/Button'
 import Link from 'next/link'
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import toast from 'react-hot-toast'
 import { formatOpsDateTime } from 'src/utils/opsDateTime'
+import { Button, Box, Typography } from 'src/components/ui/muiBridge'
 import {
   retryBookingRefund
 } from 'src/services/financeApi'

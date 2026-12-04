@@ -1,9 +1,8 @@
 // ** React Imports
 import { Fragment, useEffect } from 'react'
+import { Backdrop, Box } from 'src/components/ui/muiBridge'
 
 // ** MUI Imports
-import Backdrop from '@mui/material/Backdrop'
-import Box from '@mui/material/Box'
 
 const Sidebar = props => {
   // ** Props

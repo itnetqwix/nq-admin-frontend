@@ -1,8 +1,8 @@
-import { FormControl, MenuItem, Select } from '@mui/material'
 import { useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
 import { trainerStatusColors } from 'src/utils/utils'
 import { updateTrainerStatus } from 'src/services/userAdminApi'
+import { FormControl, MenuItem, Select } from 'src/components/ui/muiBridge'
 
 export default function TrainerStatus({ params, cb }) {
   const [status, setStatus] = useState(params.row.status)

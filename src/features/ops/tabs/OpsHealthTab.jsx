@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { Alert, Box, Button, Chip, Grid, Stack, Typography } from '@mui/material'
 import toast from 'react-hot-toast'
 import moment from 'moment'
 
@@ -12,6 +11,7 @@ import AdminFilterBar from 'src/components/admin/AdminFilterBar'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { getPlatformHealthSnapshot } from 'src/services/platformHealthApi'
 import { ops } from 'src/styles/opsSurface'
+import { Alert, Box, Button, Chip, Grid, Stack, Typography } from 'src/components/ui/muiBridge'
 
 function StatusChip({ ok, label }) {
   return (

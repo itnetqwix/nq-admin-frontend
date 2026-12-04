@@ -1,15 +1,12 @@
 import { useContext, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import IconButton from '@mui/material/IconButton'
-import Tooltip from '@mui/material/Tooltip'
-import Typography from '@mui/material/Typography'
 import Icon from 'src/@core/components/icon'
 import { ops } from 'src/styles/opsSurface'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
 import Modal from 'src/components/legacy/modal/Modal'
 import CommissionForm from 'src/layouts/components/student/CommissionForm'
 import { adminApi } from 'src/services/adminApi'
+import { Box, IconButton, Tooltip, Typography } from 'src/components/ui/muiBridge'
 
 const KEY = ['global-commission']
 

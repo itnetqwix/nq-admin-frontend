@@ -2,10 +2,6 @@
 import Link from 'next/link'
 
 // ** MUI Imports
-import AppBar from '@mui/material/AppBar'
-import Toolbar from '@mui/material/Toolbar'
-import Typography from '@mui/material/Typography'
-import { styled, useTheme } from '@mui/material/styles'
 
 // ** Configs
 import themeConfig from 'src/configs/themeConfig'
@@ -13,6 +9,7 @@ import themeConfig from 'src/configs/themeConfig'
 // ** Hook
 import { useSettings } from 'src/@core/hooks/useSettings'
 import Image from 'next/image'
+import { AppBar, Toolbar, Typography, styled, useTheme } from 'src/components/ui/muiBridge'
 
 const LinkStyled = styled(Link)(({ theme }) => ({
   display: 'flex',

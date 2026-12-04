@@ -1,5 +1,4 @@
 import React from 'react'
-import { Alert, Box, Typography } from '@mui/material'
 
 import BannerHeroPreview from './BannerHeroPreview'
 import BannerPreviewStrip from './BannerPreviewStrip'
@@ -7,6 +6,7 @@ import StickyBottomPreview from './StickyBottomPreview'
 import { bannerVisibleForAudience } from './PreviewAudienceToggle'
 import { resolveCmsImageUrl } from 'src/utils/cmsImageUrl'
 import { BANNERS_PLACEMENT_HELP } from './contentPlacementConfig'
+import { Alert, Box, Typography } from 'src/components/ui/muiBridge'
 
 const PLACEMENT_LABELS = {
   hero: 'Hero carousel',

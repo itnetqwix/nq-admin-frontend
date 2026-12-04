@@ -1,7 +1,7 @@
-import Button from '@mui/material/Button'
 import Link from 'next/link'
 import { formatOpsDateTime } from 'src/utils/opsDateTime'
 import { formatMinor } from '../constants'
+import { Button } from 'src/components/ui/muiBridge'
 
 export function buildLedgerColumns() {
   return [

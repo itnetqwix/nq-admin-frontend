@@ -1,9 +1,7 @@
-import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Button, Stack, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const InboxOutlinedIcon = muiIcon('InboxOutlined')
 
 /**
  * Ops Surface empty state — soft canvas frame, mono caption.

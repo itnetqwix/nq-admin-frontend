@@ -1,7 +1,8 @@
 import React from 'react'
-import { Box, Button, Divider, Drawer, IconButton, Stack, Typography } from '@mui/material'
-import CloseIcon from '@mui/icons-material/Close'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Button, Divider, Drawer, IconButton, Stack, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const CloseIcon = muiIcon('Close')
 
 /**
  * Full-height Ops Surface editor shell — night-adjacent header, ink save CTA.

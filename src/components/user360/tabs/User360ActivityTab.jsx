@@ -1,15 +1,3 @@
-import {
-  alpha,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Collapse,
-  Divider,
-  Stack,
-  Typography,
-  useTheme
-} from '@mui/material'
 import Link from 'next/link'
 import { useState } from 'react'
 
@@ -18,6 +6,7 @@ import { TIMELINE_CATEGORY_META } from '../constants'
 import { SectionShell, EmptyHint, downloadCsv } from '../user360Shared'
 import { timelineDotColor, timelineDotBg } from '../user360Parts'
 import { ActivityToolbar, PaginationBar, ToolbarRefreshExport } from '../user360Toolbars'
+import { alpha, Box, Button, Chip, CircularProgress, Collapse, Divider, Stack, Typography, useTheme } from 'src/components/ui/muiBridge'
 
 function entityHref(userId, entity) {
   if (!entity?.type || !entity?.id) return null

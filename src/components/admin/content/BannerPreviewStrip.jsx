@@ -1,7 +1,8 @@
 import React from 'react'
-import { Box, IconButton, Typography } from '@mui/material'
-import CloseIcon from '@mui/icons-material/Close'
-import CampaignOutlinedIcon from '@mui/icons-material/CampaignOutlined'
+import { Box, IconButton, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const CloseIcon = muiIcon('Close')
+const CampaignOutlinedIcon = muiIcon('CampaignOutlined')
 
 const SEVERITY_BG = {
   info: '#e8eaf6',

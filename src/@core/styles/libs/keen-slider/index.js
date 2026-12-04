@@ -1,8 +1,8 @@
 // ** MUI imports
-import { styled } from '@mui/material/styles'
 
 // ** KeenSlider CSS
 import 'keen-slider/keen-slider.min.css'
+import { styled } from 'src/components/ui/muiBridge'
 
 const KeenSliderWrapper = styled('div')(({ theme }) => ({
   '& .keen-slider': {

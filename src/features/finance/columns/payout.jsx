@@ -1,5 +1,5 @@
-import Button from '@mui/material/Button'
 import toast from 'react-hot-toast'
+import { Button } from 'src/components/ui/muiBridge'
 import {
   approvePayout
 } from 'src/services/financeApi'

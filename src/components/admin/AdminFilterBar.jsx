@@ -1,11 +1,8 @@
-import Box from '@mui/material/Box'
-import Chip from '@mui/material/Chip'
-import InputAdornment from '@mui/material/InputAdornment'
-import Stack from '@mui/material/Stack'
-import TextField from '@mui/material/TextField'
-import SearchIcon from '@mui/icons-material/Search'
 import AdminRefreshButton from './AdminRefreshButton'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Chip, InputAdornment, Stack, TextField } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const SearchIcon = muiIcon('Search')
 
 /**
  * Ops Surface filter bar — hairline inputs, mono result count.

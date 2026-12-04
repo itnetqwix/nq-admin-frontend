@@ -1,6 +1,5 @@
-import ToggleButton from '@mui/material/ToggleButton'
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
 import { ops } from 'src/styles/opsSurface'
+import { ToggleButton, ToggleButtonGroup } from 'src/components/ui/muiBridge'
 
 const DAYS = [
   { value: 0, label: 'Sun' },

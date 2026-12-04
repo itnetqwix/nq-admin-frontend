@@ -1,9 +1,6 @@
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
 import Link from 'next/link'
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import { refundStatusLabel } from 'src/features/bookings/refundLabels'
+import { Button, Chip, Box, Typography } from 'src/components/ui/muiBridge'
 
 export function PersonCell({ person, fallbackId }) {
   const id = person?.id || fallbackId

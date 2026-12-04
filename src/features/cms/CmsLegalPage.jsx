@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { Box, Button, Chip, Grid, Stack, TextField, Typography } from '@mui/material'
 import NextLink from 'next/link'
 import toast from 'react-hot-toast'
 
@@ -15,6 +14,7 @@ import LegalPublishDialog from 'src/components/admin/content/LegalPublishDialog'
 import MobileFramePreview from 'src/components/admin/content/MobileFramePreview'
 import { listLegalDocuments, publishLegal, saveLegalDraft, seedLegalDocuments } from 'src/services/cmsApi'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Button, Chip, Grid, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
 
 const SLUGS = [
   { slug: 'terms', label: 'Terms & conditions' },

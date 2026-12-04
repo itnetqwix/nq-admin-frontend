@@ -1,10 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
-import Grid from '@mui/material/Grid'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
 import toast from 'react-hot-toast'
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
 import AdminFilterBar from 'src/components/admin/AdminFilterBar'
@@ -15,6 +10,7 @@ import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import AdminPageShell from 'src/layouts/components/AdminPageShell'
 import { getConnectAccounts } from 'src/services/financeApi'
 import { ops } from 'src/styles/opsSurface'
+import { Button, Chip, Grid, Stack, Typography } from 'src/components/ui/muiBridge'
 
 function formatPayoutPreference(pref) {
   if (!pref) return '—'

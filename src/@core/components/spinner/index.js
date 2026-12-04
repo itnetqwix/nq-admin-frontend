@@ -1,8 +1,6 @@
 // ** MUI Imports
-import { useTheme } from '@mui/material/styles'
-import Box from '@mui/material/Box'
-import CircularProgress from '@mui/material/CircularProgress'
 import Image from 'next/image'
+import { useTheme, Box, CircularProgress } from 'src/components/ui/muiBridge'
 
 const FallbackSpinner = ({ sx }) => {
   // ** Hook

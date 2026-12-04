@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { Box, Chip, CircularProgress, Divider, Typography } from '@mui/material'
 import moment from 'moment'
 import { getAdminSessionTimeline } from 'src/services/bookingApi'
+import { Box, Chip, CircularProgress, Divider, Typography } from 'src/components/ui/muiBridge'
 
 function TimelineRow({ label, value }) {
   if (value == null || value === '') return null

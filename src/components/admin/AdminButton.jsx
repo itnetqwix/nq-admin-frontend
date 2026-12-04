@@ -1,6 +1,5 @@
-import Button from '@mui/material/Button'
-import CircularProgress from '@mui/material/CircularProgress'
 import { ops } from 'src/styles/opsSurface'
+import { Button, CircularProgress } from 'src/components/ui/muiBridge'
 
 /**
  * Shared admin button — sentence case, no Materio shadow.

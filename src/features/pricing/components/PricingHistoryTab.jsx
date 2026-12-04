@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react'
-import HistoryOutlinedIcon from '@mui/icons-material/HistoryOutlined'
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
 import AdminEmptyState from 'src/components/admin/AdminEmptyState'
 import AdminGridContainer from 'src/components/admin/AdminGridContainer'
@@ -8,6 +7,8 @@ import { OpsSurfaceCard } from 'src/components/admin'
 import { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { fetchPricingHistory } from 'src/services/pricingApi'
 import { fmtMoney, fmtPct } from 'src/constants/pricingAdmin'
+import { muiIcon } from 'src/components/ui/icons'
+const HistoryOutlinedIcon = muiIcon('HistoryOutlined')
 
 function usRegion(row) {
   return row?.regions?.US || {}

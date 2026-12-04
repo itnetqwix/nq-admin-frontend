@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { Box, Button, Chip, Grid, Stack, Typography } from '@mui/material'
 import NextLink from 'next/link'
 import toast from 'react-hot-toast'
 
@@ -14,6 +13,7 @@ import MobileFramePreview from 'src/components/admin/content/MobileFramePreview'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { getAdminFaq, publishFaq, saveFaqDraft, seedAdminFaq } from 'src/services/cmsApi'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Button, Chip, Grid, Stack, Typography } from 'src/components/ui/muiBridge'
 
 const newId = () => `faq-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
 const emptyItem = () => ({ id: newId(), q: '', a: '' })

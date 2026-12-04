@@ -1,8 +1,8 @@
-import { Button, IconButton, Stack, Switch } from '@mui/material'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 
 import Icon from 'src/@core/components/icon'
+import { Button, IconButton, Stack, Switch } from 'src/components/ui/muiBridge'
 import {
   AdminDataGrid,
   AdminGridContainer,

@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import Button from '@mui/material/Button'
-import CircularProgress from '@mui/material/CircularProgress'
-import Box from '@mui/material/Box'
 import { getGoogleClientId } from 'src/configs/adminEnv'
+import { Button, CircularProgress, Box } from 'src/components/ui/muiBridge'
 
 function GoogleIcon() {
   return (

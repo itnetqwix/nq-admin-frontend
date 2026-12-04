@@ -1,6 +1,4 @@
 // ** MUI Imports
-import Box from '@mui/material/Box'
-import IconButton from '@mui/material/IconButton'
 import { useEffect, useState } from 'react'
 import Icon from 'src/@core/components/icon'
 
@@ -10,6 +8,7 @@ import NotificationDropdown from 'src/@core/layouts/components/shared-components
 import UserDropdown from 'src/@core/layouts/components/shared-components/UserDropdown'
 import AdminCommandPalette from 'src/layouts/components/AdminCommandPalette'
 import AdminEnvBanner from 'src/layouts/components/AdminEnvBanner'
+import { Box, IconButton } from 'src/components/ui/muiBridge'
 
 const AppBarContent = props => {
   // ** Props

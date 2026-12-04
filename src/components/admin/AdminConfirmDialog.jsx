@@ -1,17 +1,9 @@
 import { useEffect, useState } from 'react'
-import WarningAmberOutlinedIcon from '@mui/icons-material/WarningAmberOutlined'
-import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined'
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import CircularProgress from '@mui/material/CircularProgress'
-import Dialog from '@mui/material/Dialog'
-import DialogActions from '@mui/material/DialogActions'
-import DialogContent from '@mui/material/DialogContent'
-import DialogTitle from '@mui/material/DialogTitle'
-import Stack from '@mui/material/Stack'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
+import { Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const WarningAmberOutlinedIcon = muiIcon('WarningAmberOutlined')
+const DeleteOutlineOutlinedIcon = muiIcon('DeleteOutlineOutlined')
+const InfoOutlinedIcon = muiIcon('InfoOutlined')
 
 const VARIANT_META = {
   default: { color: 'primary', Icon: InfoOutlinedIcon },

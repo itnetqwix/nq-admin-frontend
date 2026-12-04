@@ -1,27 +1,14 @@
 import { useMemo, useState } from 'react'
-import {
-  Box,
-  Button,
-  Chip,
-  Divider,
-  Drawer,
-  FormControl,
-  Grid,
-  IconButton,
-  InputLabel,
-  MenuItem,
-  Select,
-  Stack,
-  Typography
-} from '@mui/material'
-import CloseIcon from '@mui/icons-material/Close'
-import ReplayIcon from '@mui/icons-material/Replay'
-import DownloadIcon from '@mui/icons-material/Download'
-import ContentCopyIcon from '@mui/icons-material/ContentCopy'
 
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
 import { STATUS_COLORS } from './constants'
 import { deliverySuccessRate, exportDeliveryLogCsv, formatDateTime } from './utils'
+import { Box, Button, Chip, Divider, Drawer, FormControl, Grid, IconButton, InputLabel, MenuItem, Select, Stack, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const CloseIcon = muiIcon('Close')
+const ReplayIcon = muiIcon('Replay')
+const DownloadIcon = muiIcon('Download')
+const ContentCopyIcon = muiIcon('ContentCopy')
 
 export default function BroadcastDetailDrawer({
   open,

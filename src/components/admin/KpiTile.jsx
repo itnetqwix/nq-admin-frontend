@@ -1,10 +1,8 @@
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
-import Skeleton from '@mui/material/Skeleton'
 import NextLink from 'next/link'
 import { ops } from 'src/styles/opsSurface'
 import { deltaTone } from 'src/utils/format'
 import MiniSparkline from 'src/components/admin/MiniSparkline'
+import { Box, Typography, Skeleton } from 'src/components/ui/muiBridge'
 
 const DELTA_COLOR = { success: ops.successFg, danger: ops.dangerFg, neutral: ops.mute }
 

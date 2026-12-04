@@ -1,4 +1,3 @@
-import { Box, Chip, Grid, Stack, Typography } from '@mui/material'
 import React, { useCallback, useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
 
@@ -7,6 +6,7 @@ import MiniSparkline from 'src/components/admin/MiniSparkline'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { ops } from 'src/styles/opsSurface'
 import { fetchKpis } from 'src/services/growthApi'
+import { Box, Chip, Grid, Stack, Typography } from 'src/components/ui/muiBridge'
 
 const RANGES = [7, 30, 90]
 const fmtInt = v => new Intl.NumberFormat('en-US').format(Number(v) || 0)

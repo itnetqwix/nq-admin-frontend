@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react'
-import { Box, Chip, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
 
 import { DEVICE_PRESETS, getDeviceFrame } from './contentPlacementConfig'
 import { MobilePreviewFrameProvider } from './MobilePreviewFrameContext'
+import { Box, Chip, ToggleButton, ToggleButtonGroup, Typography } from 'src/components/ui/muiBridge'
 
 /**
  * iPhone-style frame for CMS “testing phase” previews with device width toggle.

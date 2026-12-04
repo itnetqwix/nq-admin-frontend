@@ -1,6 +1,5 @@
+import { styled, SwipeableDrawer as MuiSwipeableDrawer } from 'src/components/ui/muiBridge'
 // ** MUI Imports
-import { styled } from '@mui/material/styles'
-import MuiSwipeableDrawer from '@mui/material/SwipeableDrawer'
 
 const SwipeableDrawer = styled(MuiSwipeableDrawer)(({ theme }) => ({
   overflowX: 'hidden',

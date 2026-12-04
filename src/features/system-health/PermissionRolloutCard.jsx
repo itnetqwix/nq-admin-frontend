@@ -1,12 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import ChartCard from 'src/components/admin/charts/ChartCard'
 import StatusPill from 'src/components/admin/StatusPill'
 import { getPermissionRollout } from 'src/services/commandApi'
 import { queryKeys } from 'src/services/queryKeys'
 import { ops } from 'src/styles/opsSurface'
 import { formatInt, timeAgo } from 'src/utils/format'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 export const ROLLOUT_STATE = {
   ready: { tone: 'success', label: 'Ready to enforce' },

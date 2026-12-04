@@ -1,13 +1,8 @@
 import { useState } from 'react'
 import * as Sentry from '@sentry/nextjs'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Collapse from '@mui/material/Collapse'
-import Paper from '@mui/material/Paper'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
 import Icon from 'src/@core/components/icon'
 import { formatUserError } from 'src/utils/userFriendlyError'
+import { Box, Button, Collapse, Paper, Stack, Typography } from 'src/components/ui/muiBridge'
 
 const Fallback = ({ error, eventId, resetError }) => {
   const [showTech, setShowTech] = useState(false)

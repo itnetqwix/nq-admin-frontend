@@ -1,16 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import {
-  Alert,
-  Box, Button, Checkbox, Chip, Dialog, DialogActions, DialogContent, DialogTitle,
-  FormControl, FormControlLabel, FormGroup, Grid, IconButton, InputLabel, MenuItem,
-  Radio, RadioGroup, Select, Tab, Tabs, TextField, Tooltip, Typography
-} from '@mui/material'
-import { DataGrid } from '@mui/x-data-grid'
-import SendIcon from '@mui/icons-material/Send'
-import RefreshIcon from '@mui/icons-material/Refresh'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
-import VisibilityIcon from '@mui/icons-material/Visibility'
-import ReplayIcon from '@mui/icons-material/Replay'
 import toast from 'react-hot-toast'
 import dynamic from 'next/dynamic'
 import { EditorState, convertToRaw } from 'draft-js'
@@ -20,6 +8,8 @@ import 'react-draft-wysiwyg/dist/react-draft-wysiwyg.css'
 import styles from 'styles/common.module.css'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { EditorWrapper } from 'src/@core/styles/libs/react-draft-wysiwyg'
+import { Alert, Box, Button, Checkbox, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel, FormGroup, Grid, IconButton, InputLabel, MenuItem, Radio, RadioGroup, Select, Tab, Tabs, TextField, Tooltip, Typography, DataGrid } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
 import {
   listBroadcasts,
   getBroadcastById,
@@ -28,6 +18,11 @@ import {
   deleteBroadcast,
   getRecipientPreviewCount
 } from 'src/services/broadcastApi'
+const SendIcon = muiIcon('Send')
+const RefreshIcon = muiIcon('Refresh')
+const DeleteOutlineIcon = muiIcon('DeleteOutline')
+const VisibilityIcon = muiIcon('Visibility')
+const ReplayIcon = muiIcon('Replay')
 
 const Editor = dynamic(() => import('react-draft-wysiwyg').then(mod => mod.Editor), { ssr: false })
 

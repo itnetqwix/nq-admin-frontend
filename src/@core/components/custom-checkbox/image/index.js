@@ -1,7 +1,5 @@
+import { Box, Grid, Checkbox } from 'src/components/ui/muiBridge'
 // ** MUI Imports
-import Box from '@mui/material/Box'
-import Grid from '@mui/material/Grid'
-import Checkbox from '@mui/material/Checkbox'
 
 const CustomCheckboxImg = props => {
   // ** Props

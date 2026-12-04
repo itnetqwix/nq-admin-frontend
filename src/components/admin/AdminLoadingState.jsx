@@ -1,9 +1,5 @@
-import Box from '@mui/material/Box'
-import CircularProgress from '@mui/material/CircularProgress'
-import Skeleton from '@mui/material/Skeleton'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
 import { ops } from 'src/styles/opsSurface'
+import { Box, CircularProgress, Skeleton, Stack, Typography } from 'src/components/ui/muiBridge'
 
 /**
  * Centered loading indicator for admin panels (not full-page).

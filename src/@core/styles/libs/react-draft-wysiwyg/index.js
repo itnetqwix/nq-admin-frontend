@@ -1,5 +1,5 @@
+import { styled } from 'src/components/ui/muiBridge'
 // ** MUI imports
-import { styled } from '@mui/material/styles'
 
 export const EditorWrapper = styled('div')(({ theme }) => ({
   '& .rdw-editor-wrapper': {

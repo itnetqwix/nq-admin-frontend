@@ -1,5 +1,5 @@
-import Box from '@mui/material/Box'
 import { ops } from 'src/styles/opsSurface'
+import { Box } from 'src/components/ui/muiBridge'
 
 /**
  * Ops Surface card — stacked shadow, no Materio outlined border.

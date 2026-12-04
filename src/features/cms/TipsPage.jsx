@@ -1,32 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import {
-  Box,
-  Button,
-  Chip,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  FormControl,
-  FormControlLabel,
-  Grid,
-  IconButton,
-  InputLabel,
-  InputAdornment,
-  MenuItem,
-  Select,
-  Stack,
-  Switch,
-  TextField,
-  Tooltip,
-  Typography
-} from '@mui/material'
-import AddIcon from '@mui/icons-material/Add'
-import SearchIcon from '@mui/icons-material/Search'
-import CloseIcon from '@mui/icons-material/Close'
-import EditIcon from '@mui/icons-material/Edit'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
-import VisibilityIcon from '@mui/icons-material/Visibility'
 import NextLink from 'next/link'
 import { useRouter } from 'next/router'
 import toast from 'react-hot-toast'
@@ -49,6 +21,14 @@ import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPa
 import { listTips, createTip, updateTip, deleteTip, toggleTip } from 'src/services/tipsApi'
 import { getCmsSummary } from 'src/services/cmsApi'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel, Grid, IconButton, InputLabel, InputAdornment, MenuItem, Select, Stack, Switch, TextField, Tooltip, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const AddIcon = muiIcon('Add')
+const SearchIcon = muiIcon('Search')
+const CloseIcon = muiIcon('Close')
+const EditIcon = muiIcon('Edit')
+const DeleteOutlineIcon = muiIcon('DeleteOutline')
+const VisibilityIcon = muiIcon('Visibility')
 
 const EMPTY_FORM = {
   title: '',

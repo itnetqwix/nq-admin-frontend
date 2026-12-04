@@ -1,21 +1,13 @@
-import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined'
-import SearchIcon from '@mui/icons-material/Search'
-import {
-  Box,
-  Button,
-  Chip,
-  InputAdornment,
-  MenuItem,
-  Stack,
-  TextField,
-  Typography
-} from '@mui/material'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
 import AdminRefreshButton from 'src/components/admin/AdminRefreshButton'
 import { ops } from 'src/styles/opsSurface'
 import { TIMELINE_CATEGORY_META, TIMELINE_CATEGORY_QUICK } from './constants'
+import { Box, Button, Chip, InputAdornment, MenuItem, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const FileDownloadOutlinedIcon = muiIcon('FileDownloadOutlined')
+const SearchIcon = muiIcon('Search')
 
 export const ToolbarRefreshExport = ({ onRefresh, onExport, exportLabel = 'Export CSV', busy }) => (
   <Stack direction='row' spacing={1} alignItems='center' flexWrap='wrap' useFlexGap>

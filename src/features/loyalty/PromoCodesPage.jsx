@@ -1,15 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import {
-  Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle,
-  Grid, IconButton, Stack, Switch, TextField, Tooltip, Typography
-} from '@mui/material'
 import Link from 'next/link'
-import { DataGrid } from '@mui/x-data-grid'
-import AddIcon from '@mui/icons-material/Add'
-import EditIcon from '@mui/icons-material/Edit'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
-import VisibilityIcon from '@mui/icons-material/Visibility'
-import ContentCopyIcon from '@mui/icons-material/ContentCopy'
 import toast from 'react-hot-toast'
 
 import styles from 'styles/common.module.css'
@@ -19,6 +9,8 @@ import PromoCodeFormDialog from 'src/features/promo/components/PromoCodeFormDial
 import PromoStatsPanel from 'src/features/promo/PromoStatsPanel'
 import { PromoFlowStrip } from 'src/features/promo/components/PromoFlowStrip'
 import { BOOKING_TYPE_OPTIONS, formatBookingTypes } from 'src/constants/revenueAdmin'
+import { Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Grid, IconButton, Stack, Switch, TextField, Tooltip, Typography, DataGrid } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
 import {
   listPromoCodes,
   createPromoCode,
@@ -28,6 +20,11 @@ import {
   togglePromoVisibility,
   getPromoCodeById
 } from 'src/services/promoCodeApi'
+const AddIcon = muiIcon('Add')
+const EditIcon = muiIcon('Edit')
+const DeleteOutlineIcon = muiIcon('DeleteOutline')
+const VisibilityIcon = muiIcon('Visibility')
+const ContentCopyIcon = muiIcon('ContentCopy')
 
 const EMPTY_FORM = {
   code: '',

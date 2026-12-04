@@ -1,10 +1,8 @@
 // ** MUI Imports
-import { styled } from '@mui/material/styles'
-import Box from '@mui/material/Box'
-import useMediaQuery from '@mui/material/useMediaQuery'
 
 // ** Hook Import
 import { useSettings } from 'src/@core/hooks/useSettings'
+import { styled, Box, useMediaQuery } from 'src/components/ui/muiBridge'
 
 const ReactHotToast = styled(Box)(({ theme }) => {
   // ** Hook & Var

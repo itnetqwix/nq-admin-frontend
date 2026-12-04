@@ -1,5 +1,5 @@
-import Box from '@mui/material/Box'
 import { ops } from 'src/styles/opsSurface'
+import { Box } from 'src/components/ui/muiBridge'
 
 /**
  * Responsive form grid — 1 col mobile, 2 col desktop by default.

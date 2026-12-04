@@ -1,4 +1,3 @@
-import { Box, Tab, Tabs } from '@mui/material'
 import { useMemo, useState } from 'react'
 
 import LessonTimelineDialog from 'src/components/legacy/booking/LessonTimelineDialog'
@@ -18,6 +17,7 @@ import User360ActivityTab from './tabs/User360ActivityTab'
 import User360JourneyTab from './tabs/User360JourneyTab'
 import { ClipPlayDialog } from './user360Parts'
 import { SectionShell } from './user360Shared'
+import { Box, Tab, Tabs } from 'src/components/ui/muiBridge'
 
 export default function AdminUser360Tabs({
   userId,

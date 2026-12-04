@@ -1,14 +1,6 @@
 import { useContext, useMemo, useState } from 'react'
 import { useRouter } from 'next/router'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import Chip from '@mui/material/Chip'
-import IconButton from '@mui/material/IconButton'
-import Pagination from '@mui/material/Pagination'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
-import useMediaQuery from '@mui/material/useMediaQuery'
-import { useTheme } from '@mui/material/styles'
 import AdminPageShell from 'src/layouts/components/AdminPageShell'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
 import Icon from 'src/@core/components/icon'
@@ -23,6 +15,7 @@ import { ops } from 'src/styles/opsSurface'
 import { formatInt } from 'src/utils/format'
 import InboxDetail from './InboxDetail'
 import { ageLabel, QUEUE_VALUES, QUEUES, slaPill, STATUS_TONE, STATUS_LABEL, TYPE_LABEL, TYPES, TYPE_VALUES } from './inboxView'
+import { Box, Chip, IconButton, Pagination, TextField, Typography, useMediaQuery, useTheme } from 'src/components/ui/muiBridge'
 
 const PAGE_SIZE = 30
 const one = v => (Array.isArray(v) ? v[0] : v)

@@ -1,17 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
-import {
-  Alert,
-  Box,
-  Button,
-  LinearProgress,
-  Stack,
-  Typography
-} from '@mui/material'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import AdminDataTable from 'src/layouts/components/AdminDataTable'
 import { getCmsAssetHealth, uploadCmsAsset } from 'src/services/cmsApi'
+import { Alert, Box, Button, LinearProgress, Stack, Typography } from 'src/components/ui/muiBridge'
 
 const MAX_MB = 5
 const ALLOWED = 'image/jpeg,image/png,image/webp'

@@ -1,7 +1,5 @@
 import { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import StatusPill from 'src/components/admin/StatusPill'
 import { ops } from 'src/styles/opsSurface'
 import { getLessonRecordingLog } from 'src/services/commandApi'
@@ -9,6 +7,7 @@ import { queryKeys } from 'src/services/queryKeys'
 import { formatDuration } from 'src/utils/format'
 import { countProblems, diagnosisTone, formatBytes, groupRecordingEvents, levelTone, PHASE_LABEL, recordingLogText, takeStatusTone } from '../recordingView'
 import { DrawerError, DrawerLoading, FactList, SectionTitle } from './shared'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 const fmtClock = v => (v ? new Date(v).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '')
 const fmtDateTime = v => (v ? new Date(v).toLocaleString() : null)

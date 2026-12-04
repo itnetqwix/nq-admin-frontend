@@ -1,15 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import {
-  Box,
-  Button,
-  Chip,
-  Grid,
-  Stack,
-  TextField,
-  Typography
-} from '@mui/material'
-import AddIcon from '@mui/icons-material/Add'
-import SearchIcon from '@mui/icons-material/Search'
 import NextLink from 'next/link'
 import { useRouter } from 'next/router'
 import toast from 'react-hot-toast'
@@ -23,6 +12,8 @@ import { useAdminConfirm } from 'src/components/admin'
 import ContentPlacementGuide from 'src/components/admin/content/ContentPlacementGuide'
 import BannerScheduleCalendar from 'src/components/admin/content/BannerScheduleCalendar'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
+import { Box, Button, Chip, Grid, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
 import {
   listBanners,
   createBanner,
@@ -36,6 +27,8 @@ import { ops } from 'src/styles/opsSurface'
 import { AUDIENCES, PLACEMENTS, EMPTY_FORM, FilterChip, normalizeCtasFromRow, buildCtasPayload } from './helpers'
 import { buildBannerColumns } from './columns'
 import BannerEditor from './BannerEditor'
+const AddIcon = muiIcon('Add')
+const SearchIcon = muiIcon('Search')
 
 
 export default function BannersPage() {

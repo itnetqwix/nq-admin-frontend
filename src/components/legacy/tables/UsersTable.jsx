@@ -1,4 +1,3 @@
-import { Avatar, Box, Button, Chip, Stack, Typography } from '@mui/material'
 import { useMemo, useState } from 'react'
 import { useRouter } from 'next/router'
 import { AdminDataGrid, AdminFilterBar, AdminGridContainer } from 'src/components/admin'
@@ -7,6 +6,7 @@ import { useAdminRealtime } from 'src/context/AdminRealtimeContext'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import { ops } from 'src/styles/opsSurface'
+import { Avatar, Box, Button, Chip, Stack, Typography } from 'src/components/ui/muiBridge'
 
 /**
  * Online trainers/trainees table.

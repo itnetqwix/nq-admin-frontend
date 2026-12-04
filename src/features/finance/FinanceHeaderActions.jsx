@@ -1,14 +1,10 @@
 import { useState } from 'react'
 import Link from 'next/link'
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
-import ListItemText from '@mui/material/ListItemText'
-import Menu from '@mui/material/Menu'
-import MenuItem from '@mui/material/MenuItem'
-import Stack from '@mui/material/Stack'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import AdminRefreshButton from 'src/components/admin/AdminRefreshButton'
 import { ops } from 'src/styles/opsSurface'
+import { Button, Chip, ListItemText, Menu, MenuItem, Stack } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const ExpandMoreIcon = muiIcon('ExpandMore')
 
 /** Buttons in the finance page header. Money actions appear only for roles allowed to use them. */
 export default function FinanceHeaderActions({

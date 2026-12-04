@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react'
-import { Box, Chip, IconButton, Stack, Typography } from '@mui/material'
-import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
-import ChevronRightIcon from '@mui/icons-material/ChevronRight'
+import { Box, Chip, IconButton, Stack, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const ChevronLeftIcon = muiIcon('ChevronLeft')
+const ChevronRightIcon = muiIcon('ChevronRight')
 
 function startOfMonth(d) {
   return new Date(d.getFullYear(), d.getMonth(), 1)

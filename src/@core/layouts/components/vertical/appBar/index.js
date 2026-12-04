@@ -1,8 +1,5 @@
+import { styled, useTheme, useScrollTrigger, AppBar as MuiAppBar, Toolbar as MuiToolbar } from 'src/components/ui/muiBridge'
 // ** MUI Imports
-import { styled, useTheme } from '@mui/material/styles'
-import useScrollTrigger from '@mui/material/useScrollTrigger'
-import MuiAppBar from '@mui/material/AppBar'
-import MuiToolbar from '@mui/material/Toolbar'
 
 /**
  * Ops Surface top bar — flat white, hairline only (Vercel nav height 64).

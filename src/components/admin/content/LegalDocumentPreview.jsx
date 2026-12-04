@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
-import { Box, FormControlLabel, Switch, Typography } from '@mui/material'
 import { useMobilePreviewFrame } from './MobilePreviewFrameContext'
+import { Box, FormControlLabel, Switch, Typography } from 'src/components/ui/muiBridge'
 
 /**
  * Legal document preview — matches mobile LegalDocumentScreen WebView.

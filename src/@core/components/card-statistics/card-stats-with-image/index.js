@@ -1,12 +1,8 @@
 // ** MUI Imports
-import Box from '@mui/material/Box'
-import Card from '@mui/material/Card'
-import Grid from '@mui/material/Grid'
-import Typography from '@mui/material/Typography'
-import CardContent from '@mui/material/CardContent'
 
 // ** Custom Components Imports
 import CustomChip from 'src/@core/components/mui/chip'
+import { Box, Card, Grid, Typography, CardContent } from 'src/components/ui/muiBridge'
 
 const CardStatsCharacter = ({ data }) => {
   // ** Vars

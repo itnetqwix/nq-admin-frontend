@@ -1,6 +1,4 @@
 // ** MUI imports
-import { styled } from '@mui/material/styles'
-import Box from '@mui/material/Box'
 
 // ** Hooks
 import { useSettings } from 'src/@core/hooks/useSettings' // ** Hooks Imports
@@ -11,6 +9,7 @@ import { hexToRGBA } from 'src/@core/utils/hex-to-rgba'
 
 // ** Styles
 import 'react-datepicker/dist/react-datepicker.css'
+import { styled, Box } from 'src/components/ui/muiBridge'
 
 const DatePickerWrapper = styled(Box)(({ theme }) => {
   // ** Hook

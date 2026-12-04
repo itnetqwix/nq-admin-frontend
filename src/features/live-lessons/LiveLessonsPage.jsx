@@ -1,7 +1,6 @@
 import { useRouter } from 'next/router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import toast from 'react-hot-toast'
-import { Button, Stack } from '@mui/material'
 import AdminPageShell from 'src/layouts/components/AdminPageShell'
 import { getLiveLessonDebug, getLiveLessons } from 'src/services/user360Api'
 import Icon from 'src/@core/components/icon'
@@ -9,6 +8,7 @@ import { useAdminRealtime } from 'src/realtime'
 import { copyText, DEFAULT_HOURS } from './parts'
 import LessonList from './LessonList'
 import LessonStory from './LessonStory'
+import { Button, Stack } from 'src/components/ui/muiBridge'
 
 export default function LiveLessonsPage() {
   const router = useRouter()

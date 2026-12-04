@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Box, Button, Chip, Grid, Stack, Typography } from '@mui/material'
 import toast from 'react-hot-toast'
 import { AdminLoadingState } from 'src/components/admin'
 import { ops } from 'src/styles/opsSurface'
 
 import { SectionShell, EmptyHint, StatTile, OpsSurfaceCard } from '../user360Shared'
 import { getUserReferrals } from 'src/services/user360Api'
+import { Box, Button, Chip, Grid, Stack, Typography } from 'src/components/ui/muiBridge'
 
 export default function User360ReferralsTab({ userId }) {
   const [loading, setLoading] = useState(true)

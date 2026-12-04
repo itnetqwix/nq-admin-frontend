@@ -1,17 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import {
-  Box,
-  Chip,
-  IconButton,
-  LinearProgress,
-  Stack,
-  Tooltip,
-  Typography
-} from '@mui/material'
-import VisibilityIcon from '@mui/icons-material/Visibility'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
-import ReplayIcon from '@mui/icons-material/Replay'
-import ContentCopyIcon from '@mui/icons-material/ContentCopy'
 import toast from 'react-hot-toast'
 
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
@@ -20,6 +7,12 @@ import { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { listBroadcasts } from 'src/services/broadcastApi'
 import { HISTORY_STATUS_FILTERS, STATUS_COLORS } from './constants'
 import { deliverySuccessRate, formatDateTime } from './utils'
+import { Box, Chip, IconButton, LinearProgress, Stack, Tooltip, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const VisibilityIcon = muiIcon('Visibility')
+const DeleteOutlineIcon = muiIcon('DeleteOutline')
+const ReplayIcon = muiIcon('Replay')
+const ContentCopyIcon = muiIcon('ContentCopy')
 
 export default function BroadcastHistory({
   onView,

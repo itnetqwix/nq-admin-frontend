@@ -1,17 +1,9 @@
 import { useState, useContext, Fragment } from 'react'
 import { useRouter } from 'next/router'
-import Box from '@mui/material/Box'
-import Chip from '@mui/material/Chip'
-import Menu from '@mui/material/Menu'
-import Badge from '@mui/material/Badge'
-import Avatar from '@mui/material/Avatar'
-import Divider from '@mui/material/Divider'
-import MenuItem from '@mui/material/MenuItem'
-import { styled } from '@mui/material/styles'
-import Typography from '@mui/material/Typography'
 import Icon from 'src/@core/components/icon'
 import { useAuth } from 'src/hooks/useAuth'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
+import { Box, Chip, Menu, Badge, Avatar, Divider, MenuItem, styled, Typography } from 'src/components/ui/muiBridge'
 
 const BadgeContentSpan = styled('span')(({ theme }) => ({
   width: 9,

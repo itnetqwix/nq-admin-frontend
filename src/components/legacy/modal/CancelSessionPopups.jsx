@@ -1,11 +1,10 @@
 import * as React from "react";
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
 import { CustomButton } from "../common";
 import Modal from "./Modal";
-import CancelPresentationIcon from '@mui/icons-material/CancelPresentation';
-import ReplayCircleFilledIcon from '@mui/icons-material/ReplayCircleFilled';
+import { Grid, Typography, Box } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const CancelPresentationIcon = muiIcon('CancelPresentation')
+const ReplayCircleFilledIcon = muiIcon('ReplayCircleFilled')
 
 export default function CancelSessionPopups({ handleClose, open, onConform }) {
   return (

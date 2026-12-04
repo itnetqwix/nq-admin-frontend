@@ -1,20 +1,8 @@
-import {
-  Box,
-  Chip,
-  Dialog,
-  DialogContent,
-  Grid,
-  Link as MuiLink,
-  MenuItem,
-  Select,
-  Stack,
-  Tooltip,
-  Typography
-} from '@mui/material'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
 
+import { Box, Chip, Dialog, DialogContent, Grid, Link as MuiLink, MenuItem, Select, Stack, Tooltip, Typography } from 'src/components/ui/muiBridge'
 import {
   AdminDataGrid,
   AdminFilterBar,

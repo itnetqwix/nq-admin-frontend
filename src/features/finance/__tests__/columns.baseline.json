@@ -19,13 +19,13 @@
    "field": "reason",
    "headerName": "Reason",
    "flex": 1,
-   "renderCell": "(p) => __vite_ssr_import_11__.refundReasonLabel(p.row.reason)"
+   "renderCell": "(p) => __vite_ssr_import_1__.refundReasonLabel(p.row.reason)"
   },
   {
    "field": "createdAt",
    "headerName": "When",
    "width": 160,
-   "valueGetter": "(p) => __vite_ssr_import_10__.formatOpsDateTime(p.row.createdAt)"
+   "valueGetter": "(p) => __vite_ssr_import_0__.formatOpsDateTime(p.row.createdAt)"
   }
  ],
  "LEDGER": [
@@ -45,7 +45,7 @@
    "headerName": "Reference",
    "flex": 1,
    "minWidth": 120,
-   "renderCell": "(params) => {\n        const ref = params.row.reference_id;\n        if (!ref) return \"—\";\n        const isSession = String(params.row.reference_type || \"\").includes(\"escrow\") || ref.length === 24;\n        if (isSession && ref.length === 24) {\n          return /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_1__.default, { size: \"small\", component: __vite_ssr_import_3__.default, href: `/apps/booking?bookingId=${ref}`, children: String(ref).slice(-6) }, void 0, false, {\n            fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n            lineNumber: 318,\n            columnNumber: 13\n          }, this);\n        }\n        return String(ref).slice(0, 16);\n      }"
+   "renderCell": "(params) => {\n        const ref = params.row.reference_id;\n        if (!ref) return \"—\";\n        const isSession = String(params.row.reference_type || \"\").includes(\"escrow\") || ref.length === 24;\n        if (isSession && ref.length === 24) {\n          return /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_4__.Button, { size: \"small\", component: __vite_ssr_import_1__.default, href: `/apps/booking?bookingId=${ref}`, children: String(ref).slice(-6) }, void 0, false, {\n            fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/ledger.jsx\",\n            lineNumber: 21,\n            columnNumber: 13\n          }, this);\n        }\n        return String(ref).slice(0, 16);\n      }"
   },
   {
    "field": "entry_type",
@@ -61,13 +61,13 @@
    "field": "amount_minor",
    "headerName": "Amount",
    "width": 100,
-   "valueGetter": "(p) => __vite_ssr_import_9__.formatMinor(p.row.amount_minor)"
+   "valueGetter": "(p) => __vite_ssr_import_3__.formatMinor(p.row.amount_minor)"
   },
   {
    "field": "createdAt",
    "headerName": "When",
    "width": 160,
-   "valueGetter": "(p) => __vite_ssr_import_10__.formatOpsDateTime(p.row.createdAt)"
+   "valueGetter": "(p) => __vite_ssr_import_2__.formatOpsDateTime(p.row.createdAt)"
   }
  ],
  "TRANSACTIONS": [
@@ -93,7 +93,7 @@
    "headerName": "Session",
    "flex": 1,
    "minWidth": 120,
-   "renderCell": "(params) => params.row.session_id ? /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_1__.default, { size: \"small\", component: __vite_ssr_import_3__.default, href: `/apps/booking?bookingId=${params.row.session_id}`, children: \"Open\" }, void 0, false, {\n        fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n        lineNumber: 348,\n        columnNumber: 11\n      }, this) : \"—\""
+   "renderCell": "(params) => params.row.session_id ? /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_4__.Button, { size: \"small\", component: __vite_ssr_import_1__.default, href: `/apps/booking?bookingId=${params.row.session_id}`, children: \"Open\" }, void 0, false, {\n        fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/transaction.jsx\",\n        lineNumber: 18,\n        columnNumber: 11\n      }, this) : \"—\""
   },
   {
    "field": "payment_intent_id",
@@ -110,13 +110,13 @@
    "field": "amount_minor",
    "headerName": "Amount",
    "width": 100,
-   "valueGetter": "(p) => __vite_ssr_import_9__.formatMinor(p.row.amount_minor)"
+   "valueGetter": "(p) => __vite_ssr_import_3__.formatMinor(p.row.amount_minor)"
   },
   {
    "field": "createdAt",
    "headerName": "When",
    "width": 160,
-   "valueGetter": "(p) => __vite_ssr_import_10__.formatOpsDateTime(p.row.createdAt)"
+   "valueGetter": "(p) => __vite_ssr_import_2__.formatOpsDateTime(p.row.createdAt)"
   }
  ],
  "ESCROW": [
@@ -130,7 +130,7 @@
    "field": "session_id",
    "headerName": "Session",
    "flex": 1,
-   "renderCell": "(params) => params.row.session_id ? /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n        __vite_ssr_import_1__.default,\n        {\n          size: \"small\",\n          component: __vite_ssr_import_3__.default,\n          href: `/apps/booking?bookingId=${params.row.session_id}`,\n          children: \"Open\"\n        },\n        void 0,\n        false,\n        {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n          lineNumber: 59,\n          columnNumber: 11\n        },\n        this\n      ) : \"—\""
+   "renderCell": "(params) => params.row.session_id ? /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n        __vite_ssr_import_3__.Button,\n        {\n          size: \"small\",\n          component: __vite_ssr_import_1__.default,\n          href: `/apps/booking?bookingId=${params.row.session_id}`,\n          children: \"Open\"\n        },\n        void 0,\n        false,\n        {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/escrow.jsx\",\n          lineNumber: 21,\n          columnNumber: 11\n        },\n        this\n      ) : \"—\""
   },
   {
    "field": "status",
@@ -151,43 +151,43 @@
    "field": "gross_minor",
    "headerName": "Gross",
    "width": 90,
-   "valueGetter": "(p) => __vite_ssr_import_9__.formatMinor(p.row.gross_minor)"
+   "valueGetter": "(p) => __vite_ssr_import_5__.formatMinor(p.row.gross_minor)"
   },
   {
    "field": "session_subtotal_minor",
    "headerName": "Subtotal",
    "width": 90,
-   "valueGetter": "(p) => __vite_ssr_import_9__.formatMinor(p.row.session_subtotal_minor)"
+   "valueGetter": "(p) => __vite_ssr_import_5__.formatMinor(p.row.session_subtotal_minor)"
   },
   {
    "field": "surge_minor",
    "headerName": "Surge",
    "width": 80,
-   "valueGetter": "(p) => __vite_ssr_import_9__.formatMinor(p.row.surge_minor)"
+   "valueGetter": "(p) => __vite_ssr_import_5__.formatMinor(p.row.surge_minor)"
   },
   {
    "field": "processing_fee_minor",
    "headerName": "Processing",
    "width": 90,
-   "valueGetter": "(p) => __vite_ssr_import_9__.formatMinor(p.row.processing_fee_minor)"
+   "valueGetter": "(p) => __vite_ssr_import_5__.formatMinor(p.row.processing_fee_minor)"
   },
   {
    "field": "tax_minor",
    "headerName": "Tax",
    "width": 80,
-   "valueGetter": "(p) => __vite_ssr_import_9__.formatMinor(p.row.tax_minor)"
+   "valueGetter": "(p) => __vite_ssr_import_5__.formatMinor(p.row.tax_minor)"
   },
   {
    "field": "platform_fee_minor",
    "headerName": "Platform fee",
    "width": 100,
-   "valueGetter": "(p) => __vite_ssr_import_9__.formatMinor(p.row.platform_fee_minor)"
+   "valueGetter": "(p) => __vite_ssr_import_5__.formatMinor(p.row.platform_fee_minor)"
   },
   {
    "field": "trainer_net_minor",
    "headerName": "Trainer net",
    "width": 100,
-   "valueGetter": "(p) => __vite_ssr_import_9__.formatMinor(p.row.trainer_net_minor)"
+   "valueGetter": "(p) => __vite_ssr_import_5__.formatMinor(p.row.trainer_net_minor)"
   },
   {
    "field": "release_eligible_at",
@@ -205,7 +205,7 @@
    "field": "actions",
    "headerName": "",
    "width": 300,
-   "renderCell": "(params) => {\n        if (!allowRefund) return null;\n        if (params.row.status === \"disputed\") {\n          return /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_4__.default, { direction: \"row\", spacing: 1, flexWrap: \"wrap\", children: [\n            /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n              __vite_ssr_import_1__.default,\n              {\n                size: \"small\",\n                onClick: async () => {\n                  const ok = await confirm({\n                    title: \"Release to trainer?\",\n                    message: \"Resolve dispute in favor of the trainer and release escrow.\",\n                    detail: `Hold ID: ${params.row._id}`,\n                    confirmLabel: \"Release trainer\",\n                    variant: \"warning\",\n                    reasonRequired: true,\n                    reasonLabel: \"Resolution note\"\n                  });\n                  if (!ok) return;\n                  try {\n                    await __vite_ssr_import_8__.resolveDisputeEscrow(params.row._id, \"release_trainer\", ok.reason);\n                    __vite_ssr_import_7__.default.success(\"Dispute resolved — released to trainer\");\n                    load();\n                  } catch (e) {\n                    __vite_ssr_import_7__.default.error(e?.message || \"Resolve failed\");\n                  }\n                },\n                children: \"Release trainer\"\n              },\n              void 0,\n              false,\n              {\n                fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n                lineNumber: 144,\n                columnNumber: 15\n              },\n              this\n            ),\n            /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n              __vite_ssr_import_1__.default,\n              {\n                size: \"small\",\n                color: \"warning\",\n                onClick: async () => {\n                  const ok = await confirm({\n                    title: \"Refund trainee?\",\n                    message: \"Resolve dispute in favor of the trainee and refund escrow.\",\n                    detail: `Hold ID: ${params.row._id}`,\n                    confirmLabel: \"Refund trainee\",\n                    variant: \"danger\",\n                    reasonRequired: true,\n                    reasonLabel: \"Resolution note\"\n                  });\n                  if (!ok) return;\n                  try {\n                    await __vite_ssr_import_8__.resolveDisputeEscrow(params.row._id, \"refund_trainee\", ok.reason);\n                    __vite_ssr_import_7__.default.success(\"Dispute resolved — refunded trainee\");\n                    load();\n                  } catch (e) {\n                    __vite_ssr_import_7__.default.error(e?.message || \"Resolve failed\");\n                  }\n                },\n                children: \"Refund trainee\"\n              },\n              void 0,\n              false,\n              {\n                fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n                lineNumber: 168,\n                columnNumber: 15\n              },\n              this\n            ),\n            /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n              __vite_ssr_import_1__.default,\n              {\n                size: \"small\",\n                variant: \"outlined\",\n                onClick: async () => {\n                  const ok = await confirm({\n                    title: \"Reinstate hold?\",\n                    message: \"Return this hold to normal held status (dispute cleared).\",\n                    detail: `Hold ID: ${params.row._id}`,\n                    confirmLabel: \"Reinstate\",\n                    variant: \"default\",\n                    reasonRequired: true,\n                    reasonLabel: \"Why reinstate?\"\n                  });\n                  if (!ok) return;\n                  try {\n                    await __vite_ssr_import_8__.resolveDisputeEscrow(params.row._id, \"reinstate_held\", ok.reason);\n                    __vite_ssr_import_7__.default.success(\"Hold reinstated\");\n                    load();\n                  } catch (e) {\n                    __vite_ssr_import_7__.default.error(e?.message || \"Reinstate failed\");\n                  }\n                },\n                children: \"Reinstate\"\n              },\n              void 0,\n              false,\n              {\n                fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n                lineNumber: 193,\n                columnNumber: 15\n              },\n              this\n            )\n          ] }, void 0, true, {\n            fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n            lineNumber: 143,\n            columnNumber: 13\n          }, this);\n        }\n        if (params.row.status !== \"held\") return null;\n        return /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_4__.default, { direction: \"row\", spacing: 1, flexWrap: \"wrap\", children: [\n          /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n            __vite_ssr_import_1__.default,\n            {\n              size: \"small\",\n              onClick: async () => {\n                const ok = await confirm({\n                  title: \"Release escrow to trainer?\",\n                  message: \"Held funds will be released from escrow for this session.\",\n                  detail: `Hold ID: ${params.row._id}`,\n                  confirmLabel: \"Release\",\n                  variant: \"warning\",\n                  reasonRequired: true,\n                  reasonLabel: \"Why release now?\"\n                });\n                if (!ok) return;\n                try {\n                  await __vite_ssr_import_8__.releaseEscrowHold(params.row._id, ok.reason);\n                  __vite_ssr_import_7__.default.success(\"Escrow released\");\n                  load();\n                } catch (e) {\n                  __vite_ssr_import_7__.default.error(e?.message || \"Release failed\");\n                }\n              },\n              children: \"Release\"\n            },\n            void 0,\n            false,\n            {\n              fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n              lineNumber: 224,\n              columnNumber: 13\n            },\n            this\n          ),\n          /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n            __vite_ssr_import_1__.default,\n            {\n              size: \"small\",\n              color: \"warning\",\n              onClick: async () => {\n                const ok = await confirm({\n                  title: \"Refund escrow to trainee?\",\n                  message: \"This starts a refund from held escrow back to the trainee wallet or card. Wallet is usually instant; cards take 5–10 business days.\",\n                  detail: `Hold ID: ${params.row._id}`,\n                  confirmLabel: \"Refund\",\n                  variant: \"danger\",\n                  reasonRequired: true,\n                  reasonLabel: \"Refund reason\"\n                });\n                if (!ok) return;\n                try {\n                  await __vite_ssr_import_8__.refundEscrowHold(params.row._id, ok.reason);\n                  __vite_ssr_import_7__.default.success(\"Escrow refund started\");\n                  load();\n                } catch (e) {\n                  __vite_ssr_import_7__.default.error(e?.message || \"Refund failed\");\n                }\n              },\n              children: \"Refund\"\n            },\n            void 0,\n            false,\n            {\n              fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n              lineNumber: 248,\n              columnNumber: 13\n            },\n            this\n          ),\n          /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n            __vite_ssr_import_1__.default,\n            {\n              size: \"small\",\n              color: \"error\",\n              onClick: async () => {\n                const ok = await confirm({\n                  title: \"Mark escrow as disputed?\",\n                  message: \"Freezes the hold for manual review. No automatic release until resolved.\",\n                  detail: `Hold ID: ${params.row._id}`,\n                  confirmLabel: \"Mark disputed\",\n                  variant: \"danger\",\n                  reasonRequired: true,\n                  reasonLabel: \"Dispute reason\"\n                });\n                if (!ok) return;\n                try {\n                  await __vite_ssr_import_8__.disputeEscrowHold(params.row._id, ok.reason);\n                  __vite_ssr_import_7__.default.success(\"Hold marked disputed\");\n                  load();\n                } catch (e) {\n                  __vite_ssr_import_7__.default.error(e?.message || \"Dispute failed\");\n                }\n              },\n              children: \"Dispute\"\n            },\n            void 0,\n            false,\n            {\n              fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n              lineNumber: 273,\n              columnNumber: 13\n            },\n            this\n          )\n        ] }, void 0, true, {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n          lineNumber: 223,\n          columnNumber: 11\n        }, this);\n      }"
+   "renderCell": "(params) => {\n        if (!allowRefund) return null;\n        if (params.row.status === \"disputed\") {\n          return /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_3__.Stack, { direction: \"row\", spacing: 1, flexWrap: \"wrap\", children: [\n            /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n              __vite_ssr_import_3__.Button,\n              {\n                size: \"small\",\n                onClick: async () => {\n                  const ok = await confirm({\n                    title: \"Release to trainer?\",\n                    message: \"Resolve dispute in favor of the trainer and release escrow.\",\n                    detail: `Hold ID: ${params.row._id}`,\n                    confirmLabel: \"Release trainer\",\n                    variant: \"warning\",\n                    reasonRequired: true,\n                    reasonLabel: \"Resolution note\"\n                  });\n                  if (!ok) return;\n                  try {\n                    await __vite_ssr_import_4__.resolveDisputeEscrow(params.row._id, \"release_trainer\", ok.reason);\n                    __vite_ssr_import_2__.default.success(\"Dispute resolved — released to trainer\");\n                    load();\n                  } catch (e) {\n                    __vite_ssr_import_2__.default.error(e?.message || \"Resolve failed\");\n                  }\n                },\n                children: \"Release trainer\"\n              },\n              void 0,\n              false,\n              {\n                fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/escrow.jsx\",\n                lineNumber: 106,\n                columnNumber: 15\n              },\n              this\n            ),\n            /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n              __vite_ssr_import_3__.Button,\n              {\n                size: \"small\",\n                color: \"warning\",\n                onClick: async () => {\n                  const ok = await confirm({\n                    title: \"Refund trainee?\",\n                    message: \"Resolve dispute in favor of the trainee and refund escrow.\",\n                    detail: `Hold ID: ${params.row._id}`,\n                    confirmLabel: \"Refund trainee\",\n                    variant: \"danger\",\n                    reasonRequired: true,\n                    reasonLabel: \"Resolution note\"\n                  });\n                  if (!ok) return;\n                  try {\n                    await __vite_ssr_import_4__.resolveDisputeEscrow(params.row._id, \"refund_trainee\", ok.reason);\n                    __vite_ssr_import_2__.default.success(\"Dispute resolved — refunded trainee\");\n                    load();\n                  } catch (e) {\n                    __vite_ssr_import_2__.default.error(e?.message || \"Resolve failed\");\n                  }\n                },\n                children: \"Refund trainee\"\n              },\n              void 0,\n              false,\n              {\n                fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/escrow.jsx\",\n                lineNumber: 130,\n                columnNumber: 15\n              },\n              this\n            ),\n            /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n              __vite_ssr_import_3__.Button,\n              {\n                size: \"small\",\n                variant: \"outlined\",\n                onClick: async () => {\n                  const ok = await confirm({\n                    title: \"Reinstate hold?\",\n                    message: \"Return this hold to normal held status (dispute cleared).\",\n                    detail: `Hold ID: ${params.row._id}`,\n                    confirmLabel: \"Reinstate\",\n                    variant: \"default\",\n                    reasonRequired: true,\n                    reasonLabel: \"Why reinstate?\"\n                  });\n                  if (!ok) return;\n                  try {\n                    await __vite_ssr_import_4__.resolveDisputeEscrow(params.row._id, \"reinstate_held\", ok.reason);\n                    __vite_ssr_import_2__.default.success(\"Hold reinstated\");\n                    load();\n                  } catch (e) {\n                    __vite_ssr_import_2__.default.error(e?.message || \"Reinstate failed\");\n                  }\n                },\n                children: \"Reinstate\"\n              },\n              void 0,\n              false,\n              {\n                fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/escrow.jsx\",\n                lineNumber: 155,\n                columnNumber: 15\n              },\n              this\n            )\n          ] }, void 0, true, {\n            fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/escrow.jsx\",\n            lineNumber: 105,\n            columnNumber: 13\n          }, this);\n        }\n        if (params.row.status !== \"held\") return null;\n        return /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_3__.Stack, { direction: \"row\", spacing: 1, flexWrap: \"wrap\", children: [\n          /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n            __vite_ssr_import_3__.Button,\n            {\n              size: \"small\",\n              onClick: async () => {\n                const ok = await confirm({\n                  title: \"Release escrow to trainer?\",\n                  message: \"Held funds will be released from escrow for this session.\",\n                  detail: `Hold ID: ${params.row._id}`,\n                  confirmLabel: \"Release\",\n                  variant: \"warning\",\n                  reasonRequired: true,\n                  reasonLabel: \"Why release now?\"\n                });\n                if (!ok) return;\n                try {\n                  await __vite_ssr_import_4__.releaseEscrowHold(params.row._id, ok.reason);\n                  __vite_ssr_import_2__.default.success(\"Escrow released\");\n                  load();\n                } catch (e) {\n                  __vite_ssr_import_2__.default.error(e?.message || \"Release failed\");\n                }\n              },\n              children: \"Release\"\n            },\n            void 0,\n            false,\n            {\n              fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/escrow.jsx\",\n              lineNumber: 186,\n              columnNumber: 13\n            },\n            this\n          ),\n          /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n            __vite_ssr_import_3__.Button,\n            {\n              size: \"small\",\n              color: \"warning\",\n              onClick: async () => {\n                const ok = await confirm({\n                  title: \"Refund escrow to trainee?\",\n                  message: \"This starts a refund from held escrow back to the trainee wallet or card. Wallet is usually instant; cards take 5–10 business days.\",\n                  detail: `Hold ID: ${params.row._id}`,\n                  confirmLabel: \"Refund\",\n                  variant: \"danger\",\n                  reasonRequired: true,\n                  reasonLabel: \"Refund reason\"\n                });\n                if (!ok) return;\n                try {\n                  await __vite_ssr_import_4__.refundEscrowHold(params.row._id, ok.reason);\n                  __vite_ssr_import_2__.default.success(\"Escrow refund started\");\n                  load();\n                } catch (e) {\n                  __vite_ssr_import_2__.default.error(e?.message || \"Refund failed\");\n                }\n              },\n              children: \"Refund\"\n            },\n            void 0,\n            false,\n            {\n              fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/escrow.jsx\",\n              lineNumber: 210,\n              columnNumber: 13\n            },\n            this\n          ),\n          /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n            __vite_ssr_import_3__.Button,\n            {\n              size: \"small\",\n              color: \"error\",\n              onClick: async () => {\n                const ok = await confirm({\n                  title: \"Mark escrow as disputed?\",\n                  message: \"Freezes the hold for manual review. No automatic release until resolved.\",\n                  detail: `Hold ID: ${params.row._id}`,\n                  confirmLabel: \"Mark disputed\",\n                  variant: \"danger\",\n                  reasonRequired: true,\n                  reasonLabel: \"Dispute reason\"\n                });\n                if (!ok) return;\n                try {\n                  await __vite_ssr_import_4__.disputeEscrowHold(params.row._id, ok.reason);\n                  __vite_ssr_import_2__.default.success(\"Hold marked disputed\");\n                  load();\n                } catch (e) {\n                  __vite_ssr_import_2__.default.error(e?.message || \"Dispute failed\");\n                }\n              },\n              children: \"Dispute\"\n            },\n            void 0,\n            false,\n            {\n              fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/escrow.jsx\",\n              lineNumber: 235,\n              columnNumber: 13\n            },\n            this\n          )\n        ] }, void 0, true, {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/escrow.jsx\",\n          lineNumber: 185,\n          columnNumber: 11\n        }, this);\n      }"
   }
  ],
  "REFUNDS": [
@@ -213,52 +213,52 @@
    "field": "createdAt",
    "headerName": "When",
    "width": 160,
-   "valueGetter": "(p) => __vite_ssr_import_10__.formatOpsDateTime(p.row.createdAt)"
+   "valueGetter": "(p) => __vite_ssr_import_3__.formatOpsDateTime(p.row.createdAt)"
   },
   {
    "field": "status",
    "headerName": "Status",
    "width": 130,
-   "renderCell": "(p) => /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(StatusChip, { status: p.row.status }, void 0, false, {\n        fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n        lineNumber: 377,\n        columnNumber: 24\n      }, this)"
+   "renderCell": "(p) => /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_8__.StatusChip, { status: p.row.status }, void 0, false, {\n        fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/refund.jsx\",\n        lineNumber: 24,\n        columnNumber: 24\n      }, this)"
   },
   {
    "field": "amount_minor",
    "headerName": "Amount",
    "width": 100,
-   "valueGetter": "(p) => __vite_ssr_import_9__.formatMinor(p.row.amount_minor)"
+   "valueGetter": "(p) => __vite_ssr_import_6__.formatMinor(p.row.amount_minor)"
   },
   {
    "field": "trainee",
    "headerName": "Enthusiast",
    "flex": 1,
    "minWidth": 150,
-   "renderCell": "(p) => /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(PersonCell, { person: p.row.trainee, fallbackId: p.row.user_id }, void 0, false, {\n        fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n        lineNumber: 390,\n        columnNumber: 24\n      }, this)"
+   "renderCell": "(p) => /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_8__.PersonCell, { person: p.row.trainee, fallbackId: p.row.user_id }, void 0, false, {\n        fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/refund.jsx\",\n        lineNumber: 37,\n        columnNumber: 24\n      }, this)"
   },
   {
    "field": "trainer",
    "headerName": "Coach",
    "flex": 1,
    "minWidth": 140,
-   "renderCell": "(p) => /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(PersonCell, { person: p.row.trainer }, void 0, false, {\n        fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n        lineNumber: 397,\n        columnNumber: 24\n      }, this)"
+   "renderCell": "(p) => /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_8__.PersonCell, { person: p.row.trainer }, void 0, false, {\n        fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/refund.jsx\",\n        lineNumber: 44,\n        columnNumber: 24\n      }, this)"
   },
   {
    "field": "reason",
    "headerName": "Reason",
    "flex": 1.2,
    "minWidth": 180,
-   "renderCell": "(p) => /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_5__.default, { sx: { py: 0.5, minWidth: 0 }, children: [\n        /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_6__.default, { variant: \"body2\", noWrap: true, title: p.row.reason || \"\", children: __vite_ssr_import_11__.refundReasonLabel(p.row.reason) }, void 0, false, {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n          lineNumber: 406,\n          columnNumber: 11\n        }, this),\n        p.row.actor?.name ? /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_6__.default, { variant: \"caption\", color: \"text.secondary\", noWrap: true, children: [\n          \"by \",\n          p.row.actor.name\n        ] }, void 0, true, {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n          lineNumber: 410,\n          columnNumber: 13\n        }, this) : null\n      ] }, void 0, true, {\n        fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n        lineNumber: 405,\n        columnNumber: 9\n      }, this)"
+   "renderCell": "(p) => /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_4__.Box, { sx: { py: 0.5, minWidth: 0 }, children: [\n        /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_4__.Typography, { variant: \"body2\", noWrap: true, title: p.row.reason || \"\", children: __vite_ssr_import_7__.refundReasonLabel(p.row.reason) }, void 0, false, {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/refund.jsx\",\n          lineNumber: 53,\n          columnNumber: 11\n        }, this),\n        p.row.actor?.name ? /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_4__.Typography, { variant: \"caption\", color: \"text.secondary\", noWrap: true, children: [\n          \"by \",\n          p.row.actor.name\n        ] }, void 0, true, {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/refund.jsx\",\n          lineNumber: 57,\n          columnNumber: 13\n        }, this) : null\n      ] }, void 0, true, {\n        fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/refund.jsx\",\n        lineNumber: 52,\n        columnNumber: 9\n      }, this)"
   },
   {
    "field": "path",
    "headerName": "Destination",
    "width": 170,
-   "renderCell": "(p) => /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_5__.default, { sx: { py: 0.5 }, children: [\n        /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_6__.default, { variant: \"body2\", children: __vite_ssr_import_11__.refundDestinationCopy(p.row.destination || p.row.path) }, void 0, false, {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n          lineNumber: 423,\n          columnNumber: 11\n        }, this),\n        p.row.expected_by ? /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_6__.default, { variant: \"caption\", color: \"text.secondary\", children: [\n          \"ETA \",\n          __vite_ssr_import_10__.formatOpsDateTime(p.row.expected_by, { withSeconds: false })\n        ] }, void 0, true, {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n          lineNumber: 425,\n          columnNumber: 13\n        }, this) : p.row.transfer_status ? /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_6__.default, { variant: \"caption\", color: \"text.secondary\", children: p.row.transfer_status }, void 0, false, {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n          lineNumber: 429,\n          columnNumber: 13\n        }, this) : null\n      ] }, void 0, true, {\n        fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n        lineNumber: 422,\n        columnNumber: 9\n      }, this)"
+   "renderCell": "(p) => /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_4__.Box, { sx: { py: 0.5 }, children: [\n        /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_4__.Typography, { variant: \"body2\", children: __vite_ssr_import_7__.refundDestinationCopy(p.row.destination || p.row.path) }, void 0, false, {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/refund.jsx\",\n          lineNumber: 70,\n          columnNumber: 11\n        }, this),\n        p.row.expected_by ? /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_4__.Typography, { variant: \"caption\", color: \"text.secondary\", children: [\n          \"ETA \",\n          __vite_ssr_import_3__.formatOpsDateTime(p.row.expected_by, { withSeconds: false })\n        ] }, void 0, true, {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/refund.jsx\",\n          lineNumber: 72,\n          columnNumber: 13\n        }, this) : p.row.transfer_status ? /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_4__.Typography, { variant: \"caption\", color: \"text.secondary\", children: p.row.transfer_status }, void 0, false, {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/refund.jsx\",\n          lineNumber: 76,\n          columnNumber: 13\n        }, this) : null\n      ] }, void 0, true, {\n        fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/refund.jsx\",\n        lineNumber: 69,\n        columnNumber: 9\n      }, this)"
   },
   {
    "field": "session_id",
    "headerName": "Session",
    "width": 110,
-   "renderCell": "(params) => params.row.session_id ? /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_1__.default, { size: \"small\", component: __vite_ssr_import_3__.default, href: `/apps/booking?bookingId=${params.row.session_id}`, children: \"Open\" }, void 0, false, {\n        fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n        lineNumber: 442,\n        columnNumber: 11\n      }, this) : \"—\""
+   "renderCell": "(params) => params.row.session_id ? /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_4__.Button, { size: \"small\", component: __vite_ssr_import_1__.default, href: `/apps/booking?bookingId=${params.row.session_id}`, children: \"Open\" }, void 0, false, {\n        fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/refund.jsx\",\n        lineNumber: 89,\n        columnNumber: 11\n      }, this) : \"—\""
   },
   {
    "field": "source",
@@ -269,7 +269,7 @@
    "field": "actions",
    "headerName": "Actions",
    "width": 140,
-   "renderCell": "(params) => {\n        const status = String(params.row.status || \"\").toLowerCase();\n        const canRetry = allowRefund && params.row.source === \"booking\" && params.row.session_id && (status === \"failed\" || status === \"processing\" || status === \"pending\");\n        if (!canRetry) return null;\n        return /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n          __vite_ssr_import_1__.default,\n          {\n            size: \"small\",\n            color: \"warning\",\n            variant: \"outlined\",\n            onClick: async (e) => {\n              e.stopPropagation();\n              const ok = await confirm({\n                title: \"Retry refund?\",\n                message: `Re-run escrow refund for booking ${params.row.session_id}. Use this for failed or stuck refunds.`,\n                detail: `Booking ID: ${params.row.session_id}`,\n                confirmLabel: \"Retry refund\",\n                variant: \"warning\",\n                reasonRequired: true,\n                reasonLabel: \"Retry reason\"\n              });\n              if (!ok) return;\n              try {\n                await __vite_ssr_import_8__.retryBookingRefund(params.row.session_id, ok.reason);\n                __vite_ssr_import_7__.default.success(\"Refund retry submitted\");\n                load?.();\n              } catch (err) {\n                __vite_ssr_import_7__.default.error(err?.message || \"Retry failed\");\n              }\n            },\n            children: \"Retry\"\n          },\n          void 0,\n          false,\n          {\n            fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n            lineNumber: 464,\n            columnNumber: 11\n          },\n          this\n        );\n      }"
+   "renderCell": "(params) => {\n        const status = String(params.row.status || \"\").toLowerCase();\n        const canRetry = allowRefund && params.row.source === \"booking\" && params.row.session_id && (status === \"failed\" || status === \"processing\" || status === \"pending\");\n        if (!canRetry) return null;\n        return /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n          __vite_ssr_import_4__.Button,\n          {\n            size: \"small\",\n            color: \"warning\",\n            variant: \"outlined\",\n            onClick: async (e) => {\n              e.stopPropagation();\n              const ok = await confirm({\n                title: \"Retry refund?\",\n                message: `Re-run escrow refund for booking ${params.row.session_id}. Use this for failed or stuck refunds.`,\n                detail: `Booking ID: ${params.row.session_id}`,\n                confirmLabel: \"Retry refund\",\n                variant: \"warning\",\n                reasonRequired: true,\n                reasonLabel: \"Retry reason\"\n              });\n              if (!ok) return;\n              try {\n                await __vite_ssr_import_5__.retryBookingRefund(params.row.session_id, ok.reason);\n                __vite_ssr_import_2__.default.success(\"Refund retry submitted\");\n                load?.();\n              } catch (err) {\n                __vite_ssr_import_2__.default.error(err?.message || \"Retry failed\");\n              }\n            },\n            children: \"Retry\"\n          },\n          void 0,\n          false,\n          {\n            fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/refund.jsx\",\n            lineNumber: 111,\n            columnNumber: 11\n          },\n          this\n        );\n      }"
   }
  ],
  "PAYOUTS": [
@@ -295,25 +295,25 @@
    "field": "amount_minor",
    "headerName": "Gross",
    "width": 100,
-   "valueGetter": "(p) => __vite_ssr_import_9__.formatMinor(p.row.gross_minor ?? p.row.amount_minor)"
+   "valueGetter": "(p) => __vite_ssr_import_4__.formatMinor(p.row.gross_minor ?? p.row.amount_minor)"
   },
   {
    "field": "fee_minor",
    "headerName": "Fee",
    "width": 90,
-   "valueGetter": "(p) => __vite_ssr_import_9__.formatMinor(p.row.fee_minor || 0)"
+   "valueGetter": "(p) => __vite_ssr_import_4__.formatMinor(p.row.fee_minor || 0)"
   },
   {
    "field": "net_minor",
    "headerName": "Net",
    "width": 100,
-   "valueGetter": "(p) => __vite_ssr_import_9__.formatMinor(p.row.net_minor ?? p.row.amount_minor)"
+   "valueGetter": "(p) => __vite_ssr_import_4__.formatMinor(p.row.net_minor ?? p.row.amount_minor)"
   },
   {
    "field": "actions",
    "headerName": "",
    "width": 140,
-   "renderCell": "(params) => params.row.status === \"pending_approval\" && allowPayout ? /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n        __vite_ssr_import_1__.default,\n        {\n          size: \"small\",\n          onClick: async () => {\n            const ok = await confirm({\n              title: \"Approve trainer payout?\",\n              message: \"Funds will be sent to the trainer per the payout preference on file.\",\n              detail: `Payout ID: ${params.row._id}`,\n              confirmLabel: \"Approve\",\n              variant: \"warning\"\n            });\n            if (!ok) return;\n            const secondAdminId = window.prompt(\n              \"Second admin user ID (required for dual approval on large payouts):\"\n            );\n            if (!secondAdminId?.trim()) {\n              __vite_ssr_import_7__.default.error(\"Second admin ID is required\");\n              return;\n            }\n            try {\n              await __vite_ssr_import_8__.approvePayout(params.row._id, secondAdminId.trim());\n              __vite_ssr_import_7__.default.success(\"Payout approved\");\n              load();\n            } catch (e) {\n              __vite_ssr_import_7__.default.error(e?.message || \"Approve failed\");\n            }\n          },\n          children: \"Approve\"\n        },\n        void 0,\n        false,\n        {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns.jsx\",\n          lineNumber: 535,\n          columnNumber: 11\n        },\n        this\n      ) : null"
+   "renderCell": "(params) => params.row.status === \"pending_approval\" && allowPayout ? /* @__PURE__ */ __vite_ssr_import_0__.jsxDEV(\n        __vite_ssr_import_2__.Button,\n        {\n          size: \"small\",\n          onClick: async () => {\n            const ok = await confirm({\n              title: \"Approve trainer payout?\",\n              message: \"Funds will be sent to the trainer per the payout preference on file.\",\n              detail: `Payout ID: ${params.row._id}`,\n              confirmLabel: \"Approve\",\n              variant: \"warning\"\n            });\n            if (!ok) return;\n            const secondAdminId = window.prompt(\n              \"Second admin user ID (required for dual approval on large payouts):\"\n            );\n            if (!secondAdminId?.trim()) {\n              __vite_ssr_import_1__.default.error(\"Second admin ID is required\");\n              return;\n            }\n            try {\n              await __vite_ssr_import_3__.approvePayout(params.row._id, secondAdminId.trim());\n              __vite_ssr_import_1__.default.success(\"Payout approved\");\n              load();\n            } catch (e) {\n              __vite_ssr_import_1__.default.error(e?.message || \"Approve failed\");\n            }\n          },\n          children: \"Approve\"\n        },\n        void 0,\n        false,\n        {\n          fileName: \"/Users/kumarsatyam/Desktop/netqwix/nq-admin/src/features/finance/columns/payout.jsx\",\n          lineNumber: 48,\n          columnNumber: 11\n        },\n        this\n      ) : null"
   }
  ],
  "STUCK_TOPUPS": [
@@ -336,7 +336,7 @@
    "field": "amount_minor",
    "headerName": "Amount",
    "width": 100,
-   "valueGetter": "(p) => __vite_ssr_import_9__.formatMinor(p.row.amount_minor)"
+   "valueGetter": "(p) => __vite_ssr_import_1__.formatMinor(p.row.amount_minor)"
   },
   {
    "field": "stripe_payment_intent_id",
@@ -347,7 +347,7 @@
    "field": "createdAt",
    "headerName": "Created",
    "width": 160,
-   "valueGetter": "(p) => __vite_ssr_import_10__.formatOpsDateTime(p.row.createdAt)"
+   "valueGetter": "(p) => __vite_ssr_import_0__.formatOpsDateTime(p.row.createdAt)"
   }
  ],
  "TOPUPS": [
@@ -370,7 +370,7 @@
    "field": "amount_minor",
    "headerName": "Amount",
    "width": 100,
-   "valueGetter": "(p) => __vite_ssr_import_9__.formatMinor(p.row.amount_minor)"
+   "valueGetter": "(p) => __vite_ssr_import_1__.formatMinor(p.row.amount_minor)"
   },
   {
    "field": "stripe_payment_intent_id",
@@ -381,7 +381,7 @@
    "field": "createdAt",
    "headerName": "Created",
    "width": 160,
-   "valueGetter": "(p) => __vite_ssr_import_10__.formatOpsDateTime(p.row.createdAt)"
+   "valueGetter": "(p) => __vite_ssr_import_0__.formatOpsDateTime(p.row.createdAt)"
   }
  ],
  "AUDIT": [
@@ -404,13 +404,13 @@
    "field": "reason",
    "headerName": "Reason",
    "flex": 1,
-   "renderCell": "(p) => __vite_ssr_import_11__.refundReasonLabel(p.row.reason)"
+   "renderCell": "(p) => __vite_ssr_import_1__.refundReasonLabel(p.row.reason)"
   },
   {
    "field": "createdAt",
    "headerName": "When",
    "width": 160,
-   "valueGetter": "(p) => __vite_ssr_import_10__.formatOpsDateTime(p.row.createdAt)"
+   "valueGetter": "(p) => __vite_ssr_import_0__.formatOpsDateTime(p.row.createdAt)"
   }
  ]
 }

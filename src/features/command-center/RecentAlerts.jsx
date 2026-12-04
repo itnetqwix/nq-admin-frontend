@@ -1,10 +1,9 @@
 import NextLink from 'next/link'
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import { ops } from 'src/styles/opsSurface'
 import EntityLink from 'src/components/admin/EntityLink'
 import StatusPill from 'src/components/admin/StatusPill'
 import { timeAgo } from 'src/utils/format'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 export const SEVERITY_TONE = { critical: 'danger', error: 'danger', warning: 'warning', info: 'info' }
 

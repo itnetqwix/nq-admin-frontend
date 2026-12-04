@@ -1,9 +1,9 @@
-import { Chip, Grid, Link as MuiLink, Stack, Typography } from '@mui/material'
 import React, { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import toast from 'react-hot-toast'
 
+import { Chip, Grid, Link as MuiLink, Stack, Typography } from 'src/components/ui/muiBridge'
 import {
   AdminDataGrid,
   AdminFilterBar,

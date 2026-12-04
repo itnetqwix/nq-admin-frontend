@@ -1,11 +1,6 @@
 import { useMemo } from 'react'
 import { useRouter } from 'next/router'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import Grid from '@mui/material/Grid'
-import ToggleButton from '@mui/material/ToggleButton'
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
-import Typography from '@mui/material/Typography'
 import AdminPageShell from 'src/layouts/components/AdminPageShell'
 import ApexChartWrapper from 'src/@core/styles/libs/react-apexcharts'
 import AdminEmptyState from 'src/components/admin/AdminEmptyState'
@@ -26,6 +21,7 @@ import PlanRenewalsCard from './PlanRenewalsCard'
 import PostHogTab from './PostHogTab'
 import CohortHeatmap from './CohortHeatmap'
 import { cohortTable, overviewTiles, signupTrend, stageRows } from './growthView'
+import { Box, Grid, ToggleButton, ToggleButtonGroup, Typography } from 'src/components/ui/muiBridge'
 
 const TABS = [
   { value: 'overview', label: 'Overview' },

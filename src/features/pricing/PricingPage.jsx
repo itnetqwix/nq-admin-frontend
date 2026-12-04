@@ -1,11 +1,4 @@
 import { useContext, useEffect, useMemo, useState } from 'react'
-import Alert from '@mui/material/Alert'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
-import Paper from '@mui/material/Paper'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import AdminPageShell from 'src/layouts/components/AdminPageShell'
@@ -22,6 +15,7 @@ import PricingTipsLedgerTab from './components/PricingTipsLedgerTab'
 import PricingSurgeTab from './components/PricingSurgeTab'
 import PricingLockerPlansTab from './components/PricingLockerPlansTab'
 import { PricingFlowStrip } from './components/PricingGuide'
+import { Alert, Box, Button, Chip, Paper, Stack, Typography } from 'src/components/ui/muiBridge'
 
 const TAB_DEFS = [
   {

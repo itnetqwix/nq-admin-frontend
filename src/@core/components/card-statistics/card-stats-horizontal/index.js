@@ -1,15 +1,11 @@
 // ** MUI Imports
-import Box from '@mui/material/Box'
-import Card from '@mui/material/Card'
-import { styled } from '@mui/material/styles'
-import Typography from '@mui/material/Typography'
-import CardContent from '@mui/material/CardContent'
 
 // ** Custom Components Imports
 import CustomAvatar from 'src/@core/components/mui/avatar'
 
 // ** Icon Imports
 import Icon from 'src/@core/components/icon'
+import { Box, Card, styled, Typography, CardContent } from 'src/components/ui/muiBridge'
 
 // ** Styled Avatar component
 const Avatar = styled(CustomAvatar)(({ theme }) => ({

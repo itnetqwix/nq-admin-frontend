@@ -1,10 +1,4 @@
 import { useState } from 'react'
-import Box from '@mui/material/Box'
-import Stack from '@mui/material/Stack'
-import TextField from '@mui/material/TextField'
-import ToggleButton from '@mui/material/ToggleButton'
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
-import Typography from '@mui/material/Typography'
 import { AdminSubTabs, OpsSurfaceCard } from 'src/components/admin'
 import { ops } from 'src/styles/opsSurface'
 import PricingRegionTab from './PricingRegionTab'
@@ -14,6 +8,7 @@ import PricingCancellationPolicyTab from './PricingCancellationPolicyTab'
 import PricingTipsPolicyTab from './PricingTipsPolicyTab'
 import PricingLessonSplit from './PricingLessonSplit'
 import { PRICING_REGIONS, PAYOUT_PROCESSING_FEES, fmtMoney, fmtPct, withdrawalSettlement } from 'src/constants/pricingAdmin'
+import { Box, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from 'src/components/ui/muiBridge'
 
 const RATES_SUB_TABS = [
   { value: 'core', label: 'Core' },

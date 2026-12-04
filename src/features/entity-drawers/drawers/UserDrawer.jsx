@@ -1,13 +1,12 @@
 import NextLink from 'next/link'
 import { useQuery } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import StatusPill from 'src/components/admin/StatusPill'
 import { ops } from 'src/styles/opsSurface'
 import { getUser360Summary } from 'src/services/commandApi'
 import { queryKeys } from 'src/services/queryKeys'
 import { timeAgo } from 'src/utils/format'
 import { DrawerError, DrawerLoading, FactList } from './shared'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 const STATUS_TONE = { approved: 'success', pending: 'warning', rejected: 'danger' }
 

@@ -1,11 +1,11 @@
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
-import { Box, Typography } from '@mui/material'
 import { EditorState, ContentState } from 'draft-js'
 import draftToHtml from 'draftjs-to-html'
 import 'react-draft-wysiwyg/dist/react-draft-wysiwyg.css'
 
 import { EditorWrapper } from 'src/@core/styles/libs/react-draft-wysiwyg'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 const Editor = dynamic(() => import('react-draft-wysiwyg').then(mod => mod.Editor), { ssr: false })
 

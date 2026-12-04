@@ -1,9 +1,4 @@
 import React from 'react'
-import {
-  Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel,
-  Grid, IconButton, InputLabel, ListItemText, MenuItem, Select, Stack, Switch, TextField, Typography
-} from '@mui/material'
-import CloseIcon from '@mui/icons-material/Close'
 import CmsEditorDrawer from 'src/components/admin/content/CmsEditorDrawer'
 import BannerCtaEditor from 'src/components/admin/content/BannerCtaEditor'
 import BannerPlacementPreview from 'src/components/admin/content/BannerPlacementPreview'
@@ -12,6 +7,9 @@ import MobileFramePreview from 'src/components/admin/content/MobileFramePreview'
 import PreviewAudienceToggle, { bannerVisibleForAudience } from 'src/components/admin/content/PreviewAudienceToggle'
 import { BANNERS_AUDIENCE_HELP, BANNERS_PLACEMENT_HELP } from 'src/components/admin/content/contentPlacementConfig'
 import { AUDIENCES, PLACEMENTS, SEVERITIES } from './helpers'
+import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel, Grid, IconButton, InputLabel, ListItemText, MenuItem, Select, Stack, Switch, TextField, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const CloseIcon = muiIcon('Close')
 
 export default function BannerEditor(p) {
   const {

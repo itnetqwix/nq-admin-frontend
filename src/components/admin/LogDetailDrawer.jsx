@@ -1,33 +1,21 @@
 import { useMemo, useState } from 'react'
-import Accordion from '@mui/material/Accordion'
-import AccordionDetails from '@mui/material/AccordionDetails'
-import AccordionSummary from '@mui/material/AccordionSummary'
-import Avatar from '@mui/material/Avatar'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
-import Collapse from '@mui/material/Collapse'
-import Divider from '@mui/material/Divider'
-import Drawer from '@mui/material/Drawer'
-import IconButton from '@mui/material/IconButton'
-import Stack from '@mui/material/Stack'
-import Tooltip from '@mui/material/Tooltip'
-import Typography from '@mui/material/Typography'
-import CloseIcon from '@mui/icons-material/Close'
-import ContentCopyIcon from '@mui/icons-material/ContentCopy'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
-import OpenInNewIcon from '@mui/icons-material/OpenInNew'
-import PersonOutlineIcon from '@mui/icons-material/PersonOutline'
-import PublicIcon from '@mui/icons-material/Public'
-import DevicesIcon from '@mui/icons-material/Devices'
-import HttpIcon from '@mui/icons-material/Http'
-import WarningAmberIcon from '@mui/icons-material/WarningAmber'
-import ScheduleIcon from '@mui/icons-material/Schedule'
 import Link from 'next/link'
 import moment from 'moment'
 import toast from 'react-hot-toast'
 import { categoryChipSx, ops } from 'src/styles/opsSurface'
 import { formatOpsDateTime } from 'src/utils/opsDateTime'
+import { Accordion, AccordionDetails, AccordionSummary, Avatar, Box, Button, Chip, Collapse, Divider, Drawer, IconButton, Stack, Tooltip, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const CloseIcon = muiIcon('Close')
+const ContentCopyIcon = muiIcon('ContentCopy')
+const ExpandMoreIcon = muiIcon('ExpandMore')
+const OpenInNewIcon = muiIcon('OpenInNew')
+const PersonOutlineIcon = muiIcon('PersonOutline')
+const PublicIcon = muiIcon('Public')
+const DevicesIcon = muiIcon('Devices')
+const HttpIcon = muiIcon('Http')
+const WarningAmberIcon = muiIcon('WarningAmber')
+const ScheduleIcon = muiIcon('Schedule')
 
 function hasVal(v) {
   return v != null && v !== '' && v !== '—'

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import { useTheme } from '@mui/material/styles'
 import { tokensForMode } from 'src/theme/tokens'
+import { useTheme } from 'src/components/ui/muiBridge'
 
 /**
  * Literal colors for the current light/dark mode.

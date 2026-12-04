@@ -1,5 +1,4 @@
 // ** MUI Theme Provider
-import { deepmerge } from '@mui/utils'
 
 // ** User Theme Options
 import UserThemeOptions from 'src/layouts/UserThemeOptions'
@@ -11,6 +10,7 @@ import shadows from './shadows'
 import overrides from './overrides'
 import typography from './typography'
 import breakpoints from './breakpoints'
+import { deepmerge } from 'src/components/ui/muiBridge'
 
 const themeOptions = (settings, overrideMode) => {
   // ** Vars

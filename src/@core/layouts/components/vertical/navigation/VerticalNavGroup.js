@@ -5,15 +5,6 @@ import { useEffect, Fragment } from 'react'
 import { useRouter } from 'next/router'
 
 // ** MUI Imports
-import Chip from '@mui/material/Chip'
-import Collapse from '@mui/material/Collapse'
-import ListItem from '@mui/material/ListItem'
-import Tooltip from '@mui/material/Tooltip'
-import { styled } from '@mui/material/styles'
-import Typography from '@mui/material/Typography'
-import Box from '@mui/material/Box'
-import ListItemIcon from '@mui/material/ListItemIcon'
-import ListItemButton from '@mui/material/ListItemButton'
 
 // ** Third Party Imports
 import clsx from 'clsx'
@@ -32,6 +23,7 @@ import VerticalNavItems from './VerticalNavItems'
 import UserIcon from 'src/layouts/components/UserIcon'
 import Translations from 'src/layouts/components/Translations'
 import CanViewNavGroup from 'src/layouts/components/acl/CanViewNavGroup'
+import { Chip, Collapse, ListItem, Tooltip, styled, Typography, Box, ListItemIcon, ListItemButton } from 'src/components/ui/muiBridge'
 
 const MenuItemTextWrapper = styled(Box)(({ theme }) => ({
   width: '100%',

@@ -1,12 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
-import Drawer from '@mui/material/Drawer'
-import Grid from '@mui/material/Grid'
-import Stack from '@mui/material/Stack'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
 import AdminFilterBar from 'src/components/admin/AdminFilterBar'
 import AdminGridContainer from 'src/components/admin/AdminGridContainer'
@@ -21,6 +13,7 @@ import Link from 'next/link'
 import AdminPageShell from 'src/layouts/components/AdminPageShell'
 import { getOpsEventDetail, resolveOpsEvent, runOpsBackfill } from 'src/services/opsApi'
 import { useAppDispatch, useAppSelector } from 'src/store/hooks'
+import { Box, Button, Chip, Drawer, Grid, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
 import {
   fetchOpsEvents,
   fetchOpsStats,

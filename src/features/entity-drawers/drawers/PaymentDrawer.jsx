@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
-import Typography from '@mui/material/Typography'
 import { searchAdmin } from 'src/services/commandApi'
 import LessonDrawer from './LessonDrawer'
 import { DrawerError, DrawerLoading } from './shared'
+import { Typography } from 'src/components/ui/muiBridge'
 
 /**
  * A payment is opened by its Stripe id (pi_…). It resolves to the lesson it paid for and shows that

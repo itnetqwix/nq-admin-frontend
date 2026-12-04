@@ -2,11 +2,6 @@ import { useState } from 'react'
 import NextLink from 'next/link'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import MenuItem from '@mui/material/MenuItem'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
 import EntityLink from 'src/components/admin/EntityLink'
 import StatusPill from 'src/components/admin/StatusPill'
 import { DrawerError, DrawerLoading, FactList, SectionTitle } from 'src/features/entity-drawers/drawers/shared'
@@ -15,6 +10,7 @@ import { getInboxItem, replyToInboxItem, updateInboxItem } from 'src/services/in
 import { ops } from 'src/styles/opsSurface'
 import { timeAgo } from 'src/utils/format'
 import { assignmentAction, changesFor, relatedLinks, slaPill, STATUS_LABEL, statusOptionsFor, STATUS_TONE, TYPE_LABEL } from './inboxView'
+import { Box, Button, MenuItem, TextField, Typography } from 'src/components/ui/muiBridge'
 
 const fmt = v => (v ? new Date(v).toLocaleString() : null)
 

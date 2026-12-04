@@ -1,12 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import Alert from '@mui/material/Alert'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Grid from '@mui/material/Grid'
-import Tab from '@mui/material/Tab'
-import Tabs from '@mui/material/Tabs'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
 
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
 import AdminGridContainer from 'src/components/admin/AdminGridContainer'
@@ -19,6 +11,7 @@ import PointsCampaignsTab from 'src/components/admin/PointsCampaignsTab'
 import PointsReviewTab from 'src/components/admin/PointsReviewTab'
 import PointsSettingsCard from 'src/components/admin/PointsSettingsCard'
 import AdminPageShell from 'src/layouts/components/AdminPageShell'
+import { Alert, Box, Button, Grid, Tab, Tabs, TextField, Typography } from 'src/components/ui/muiBridge'
 import {
   adjustUserPoints,
   getPointsLedger,

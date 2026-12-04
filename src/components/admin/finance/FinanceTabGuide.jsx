@@ -1,6 +1,4 @@
-import Alert from '@mui/material/Alert'
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
+import { Alert, Box, Typography } from 'src/components/ui/muiBridge'
 
 const TAB_GUIDES = {
   0: {

@@ -1,10 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import { useQuery } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
 import AdminSubTabs from 'src/components/admin/AdminSubTabs'
 import EntityLink from 'src/components/admin/EntityLink'
 import StatusPill from 'src/components/admin/StatusPill'
@@ -13,6 +9,7 @@ import { traceLookup } from 'src/services/commandApi'
 import { queryKeys } from 'src/services/queryKeys'
 import { ops } from 'src/styles/opsSurface'
 import { timeAgo } from 'src/utils/format'
+import { Box, Button, TextField, Typography } from 'src/components/ui/muiBridge'
 
 const KIND_LABEL = { objectId: 'User / lesson / booking id', email: 'Email', requestId: 'Request ref' }
 

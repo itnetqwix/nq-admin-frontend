@@ -1,5 +1,5 @@
-import { Chip } from '@mui/material'
 import { ops } from 'src/styles/opsSurface'
+import { Chip } from 'src/components/ui/muiBridge'
 
 export const SEVERITIES = ['info', 'promo', 'maintenance', 'critical', 'success']
 export const AUDIENCES = ['guest', 'trainee', 'trainer', 'all']

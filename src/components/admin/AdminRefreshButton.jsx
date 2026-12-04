@@ -1,5 +1,6 @@
-import RefreshIcon from '@mui/icons-material/Refresh'
 import AdminButton from './AdminButton'
+import { muiIcon } from 'src/components/ui/icons'
+const RefreshIcon = muiIcon('Refresh')
 
 export default function AdminRefreshButton({ onClick, loading, label = 'Refresh', sx, ...props }) {
   return (

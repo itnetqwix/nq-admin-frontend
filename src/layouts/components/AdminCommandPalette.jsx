@@ -1,14 +1,6 @@
 import { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
 import { useQuery } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import CircularProgress from '@mui/material/CircularProgress'
-import Dialog from '@mui/material/Dialog'
-import IconButton from '@mui/material/IconButton'
-import InputBase from '@mui/material/InputBase'
-import Typography from '@mui/material/Typography'
-import useMediaQuery from '@mui/material/useMediaQuery'
-import { useTheme } from '@mui/material/styles'
 import Icon from 'src/@core/components/icon'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
 import navigation from 'src/navigation/navItems'
@@ -18,6 +10,7 @@ import { searchAdmin } from 'src/services/commandApi'
 import { queryKeys } from 'src/services/queryKeys'
 import { ops } from 'src/styles/opsSurface'
 import { buildPaletteItems, extraPages, moveIndex, pagesFromNav } from './commandPalette'
+import { Box, CircularProgress, Dialog, IconButton, InputBase, Typography, useMediaQuery, useTheme } from 'src/components/ui/muiBridge'
 
 const GROUP_ICON = {
   People: 'mdi:account-outline',

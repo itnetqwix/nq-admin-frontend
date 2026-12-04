@@ -1,11 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import Box from '@mui/material/Box'
-import Grid from '@mui/material/Grid'
-import Tab from '@mui/material/Tab'
-import Tabs from '@mui/material/Tabs'
-import Typography from '@mui/material/Typography'
-import Chip from '@mui/material/Chip'
-import Alert from '@mui/material/Alert'
 
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
 import AdminGridContainer from 'src/components/admin/AdminGridContainer'
@@ -15,6 +8,7 @@ import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { getReferralDashboard } from 'src/services/referralAdminApi'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Grid, Tab, Tabs, Typography, Chip, Alert } from 'src/components/ui/muiBridge'
 
 const fmtMoney = minor =>
   new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(

@@ -1,8 +1,9 @@
 import React from 'react'
-import { Box, IconButton, Typography } from '@mui/material'
-import CloseIcon from '@mui/icons-material/Close'
-import LocalOfferOutlinedIcon from '@mui/icons-material/LocalOfferOutlined'
 import { useMobilePreviewFrame } from './MobilePreviewFrameContext'
+import { Box, IconButton, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const CloseIcon = muiIcon('Close')
+const LocalOfferOutlinedIcon = muiIcon('LocalOfferOutlined')
 
 /**
  * Mirrors mobile StickyBottomPromoBar — pricetag icon, no CMS image.

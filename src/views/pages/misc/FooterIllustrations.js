@@ -1,6 +1,5 @@
+import { useMediaQuery, styled, useTheme } from 'src/components/ui/muiBridge'
 // ** MUI Components
-import useMediaQuery from '@mui/material/useMediaQuery'
-import { styled, useTheme } from '@mui/material/styles'
 
 // Styled Components
 const MaskImg = styled('img')(() => ({

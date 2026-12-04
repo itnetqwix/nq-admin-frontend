@@ -1,8 +1,9 @@
 import React from 'react'
-import { Box, Typography } from '@mui/material'
-import LocalOfferOutlinedIcon from '@mui/icons-material/LocalOfferOutlined'
 import { resolveCmsImageUrl } from 'src/utils/cmsImageUrl'
 import { useMobilePreviewFrame } from './MobilePreviewFrameContext'
+import { Box, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const LocalOfferOutlinedIcon = muiIcon('LocalOfferOutlined')
 
 /**
  * Matches mobile HomeOffersCarousel card (72% content width, 48×48 thumb).

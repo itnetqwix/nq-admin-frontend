@@ -1,18 +1,14 @@
 import React from 'react'
-import Grid from '@mui/material/Grid'
-import Typography from '@mui/material/Typography'
-import TextField from '@mui/material/TextField'
-import Box from '@mui/material/Box'
-import FormControlLabel from '@mui/material/FormControlLabel'
-import Switch from '@mui/material/Switch'
-import CheckIcon from '@mui/icons-material/Check'
 import { Controller, useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import toast from 'react-hot-toast'
 import { CustomButton } from '../common'
-import CancelPresentationIcon from '@mui/icons-material/CancelPresentation'
 import { updateTrainerCommission } from 'src/services/userAdminApi'
+import { Grid, Typography, TextField, Box, FormControlLabel, Switch } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const CheckIcon = muiIcon('Check')
+const CancelPresentationIcon = muiIcon('CancelPresentation')
 
 const defaultValues = {
   commission: '',

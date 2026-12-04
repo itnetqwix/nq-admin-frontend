@@ -1,6 +1,5 @@
+import { styled, Box } from 'src/components/ui/muiBridge'
 // ** MUI imports
-import { styled } from '@mui/material/styles'
-import Box from '@mui/material/Box'
 
 const DropzoneWrapper = styled(Box)(({ theme }) => ({
   '&.dropzone, & .dropzone': {

@@ -1,4 +1,3 @@
-import { Box, Button, MenuItem, TextField, Typography } from '@mui/material'
 import { useQuery } from '@tanstack/react-query'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
@@ -12,6 +11,7 @@ import AdminDataTable from 'src/layouts/components/AdminDataTable'
 import { listFailedJobs, retryFailedJob } from 'src/services/adminOpsApi'
 import { queryKeys } from 'src/services/queryKeys'
 import { useAppDispatch, useAppSelector } from 'src/store/hooks'
+import { Box, Button, MenuItem, TextField, Typography } from 'src/components/ui/muiBridge'
 import {
   fetchFailedJobsList,
   selectFailedJobs,

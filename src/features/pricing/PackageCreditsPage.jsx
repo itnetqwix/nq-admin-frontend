@@ -1,7 +1,7 @@
-import { Button, Chip, Stack } from '@mui/material'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 
+import { Button, Chip, Stack } from 'src/components/ui/muiBridge'
 import {
   AdminDataGrid,
   AdminGridContainer,

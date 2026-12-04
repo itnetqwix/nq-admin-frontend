@@ -1,6 +1,5 @@
+import { styled, Box } from 'src/components/ui/muiBridge'
 // ** MUI Imports
-import { styled } from '@mui/material/styles'
-import Box from '@mui/material/Box'
 
 // Styled component for Blank Layout component
 const BlankLayoutWrapper = styled(Box)(({ theme }) => ({

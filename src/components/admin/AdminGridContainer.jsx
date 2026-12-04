@@ -1,4 +1,4 @@
-import Box from '@mui/material/Box'
+import { Box } from 'src/components/ui/muiBridge'
 
 /** Standard height for full-page admin data tables */
 export const ADMIN_LIST_GRID_HEIGHT = { xs: 420, sm: 520, md: 'min(71vh, 760px)' }

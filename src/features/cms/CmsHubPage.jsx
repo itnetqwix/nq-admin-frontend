@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import NextLink from 'next/link'
 import { useRouter } from 'next/router'
-import { Alert, Box, Button, Chip, Grid, Stack, Typography } from '@mui/material'
-import WarningAmberIcon from '@mui/icons-material/WarningAmber'
 import toast from 'react-hot-toast'
 import moment from 'moment'
 
@@ -13,6 +11,9 @@ import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPa
 import ContentPlacementGuide from 'src/components/admin/content/ContentPlacementGuide'
 import { getCmsSummary, getCmsAssetHealth } from 'src/services/cmsApi'
 import { ops } from 'src/styles/opsSurface'
+import { Alert, Box, Button, Chip, Grid, Stack, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const WarningAmberIcon = muiIcon('WarningAmber')
 
 const fmtInt = v => new Intl.NumberFormat('en-US').format(Number(v) || 0)
 

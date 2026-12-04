@@ -1,8 +1,9 @@
-import { Box, Chip, IconButton, Stack, Switch, Tooltip, Typography } from '@mui/material'
-import EditIcon from '@mui/icons-material/Edit'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
 import { ops } from 'src/styles/opsSurface'
 import { APPLICATION_STATUSES, DEPARTMENTS, EMPLOYMENT_TYPES, JOB_STATUSES, LOCATION_TYPES, labelOf, statusChip } from './helpers'
+import { Box, Chip, IconButton, Stack, Switch, Tooltip, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const EditIcon = muiIcon('Edit')
+const DeleteOutlineIcon = muiIcon('DeleteOutline')
 
 export function buildJobColumns({ openEdit, requestDelete, handleToggle }) {
   return [

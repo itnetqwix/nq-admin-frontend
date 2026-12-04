@@ -1,7 +1,6 @@
-import Button from '@mui/material/Button'
 import Link from 'next/link'
-import Stack from '@mui/material/Stack'
 import toast from 'react-hot-toast'
+import { Button, Stack } from 'src/components/ui/muiBridge'
 import {
   disputeEscrowHold,
   refundEscrowHold,

@@ -1,6 +1,5 @@
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 /**
  * Ops Surface footer — mono caption, no Envato leftover links.

@@ -1,24 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import {
-  Alert,
-  Box,
-  Button,
-  Divider,
-  IconButton,
-  List,
-  ListItemButton,
-  ListItemText,
-  Stack,
-  TextField,
-  Typography
-} from '@mui/material'
-import AddIcon from '@mui/icons-material/Add'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined'
-import RefreshIcon from '@mui/icons-material/Refresh'
 import toast from 'react-hot-toast'
 import { AdminLoadingState, AdminMasterDetailSkeleton } from 'src/components/admin/AdminLoadingState'
 import { useAdminConfirm } from 'src/components/admin'
+import { Alert, Box, Button, Divider, IconButton, List, ListItemButton, ListItemText, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
 import {
   createClipCategory,
   createClipSubcategory,
@@ -28,6 +13,10 @@ import {
   updateClipCategory,
   updateClipSubcategory
 } from 'src/services/clipsAdminApi'
+const AddIcon = muiIcon('Add')
+const DeleteOutlineIcon = muiIcon('DeleteOutline')
+const EditOutlinedIcon = muiIcon('EditOutlined')
+const RefreshIcon = muiIcon('Refresh')
 
 function catId(cat) {
   return cat?.id || cat?._id

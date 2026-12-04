@@ -2,11 +2,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 // ** MUI Imports
-import List from '@mui/material/List'
-import Box from '@mui/material/Box'
-import TextField from '@mui/material/TextField'
-import InputAdornment from '@mui/material/InputAdornment'
-import { createTheme, responsiveFontSizes, styled, ThemeProvider } from '@mui/material/styles'
 
 // ** Third Party Components
 import PerfectScrollbar from 'react-perfect-scrollbar'
@@ -27,6 +22,7 @@ import themeOptions from 'src/@core/theme/ThemeOptions'
 
 // ** Util Import
 import { hexToRGBA } from 'src/@core/utils/hex-to-rgba'
+import { List, Box, TextField, InputAdornment, createTheme, responsiveFontSizes, styled, ThemeProvider } from 'src/components/ui/muiBridge'
 
 function filterNavItems(items, q) {
   if (!q) return items

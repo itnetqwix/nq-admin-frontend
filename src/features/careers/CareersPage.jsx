@@ -1,6 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Button, FormControl, InputLabel, MenuItem, Select } from '@mui/material'
-import AddIcon from '@mui/icons-material/Add'
 import { useRouter } from 'next/router'
 import toast from 'react-hot-toast'
 
@@ -11,6 +9,8 @@ import AdminTabs from 'src/components/admin/AdminTabs'
 import { useAdminConfirm } from 'src/components/admin'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
+import { Button, FormControl, InputLabel, MenuItem, Select } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
 import {
   createCareerJob,
   deleteCareerJob,
@@ -23,6 +23,7 @@ import { APPLICATION_STATUSES, DEPARTMENTS, EMPTY_JOB, FilterChip, JOB_STATUSES,
 import { buildApplicationColumns, buildJobColumns } from './columns'
 import JobEditor from './JobEditor'
 import ApplicationDrawer from './ApplicationDrawer'
+const AddIcon = muiIcon('Add')
 
 export default function CareersPage() {
   const router = useRouter()

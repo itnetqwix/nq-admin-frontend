@@ -1,15 +1,11 @@
 import { useMemo, useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import Grid from '@mui/material/Grid'
-import ToggleButton from '@mui/material/ToggleButton'
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
-import Typography from '@mui/material/Typography'
 import AreaTrend from 'src/components/admin/charts/AreaTrend'
 import ChartCard from 'src/components/admin/charts/ChartCard'
 import { getApiHistory, getGrowthHistory } from 'src/services/peopleApi'
 import { ops } from 'src/styles/opsSurface'
 import { apiCharts, apiSummary, businessCharts, gapNote, HISTORY_RANGES } from './historyView'
+import { Box, Grid, ToggleButton, ToggleButtonGroup, Typography } from 'src/components/ui/muiBridge'
 
 function RangeToggle({ value, onChange }) {
   return (

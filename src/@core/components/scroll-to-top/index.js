@@ -1,7 +1,5 @@
+import { Zoom, styled, useScrollTrigger } from 'src/components/ui/muiBridge'
 // ** MUI Imports
-import Zoom from '@mui/material/Zoom'
-import { styled } from '@mui/material/styles'
-import useScrollTrigger from '@mui/material/useScrollTrigger'
 
 const ScrollToTopStyled = styled('div')(({ theme }) => ({
   zIndex: 11,

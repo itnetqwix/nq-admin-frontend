@@ -1,23 +1,10 @@
 import { useState } from 'react'
-import Accordion from '@mui/material/Accordion'
-import AccordionDetails from '@mui/material/AccordionDetails'
-import AccordionSummary from '@mui/material/AccordionSummary'
-import Alert from '@mui/material/Alert'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
-import FormControlLabel from '@mui/material/FormControlLabel'
-import MenuItem from '@mui/material/MenuItem'
-import Stack from '@mui/material/Stack'
-import Switch from '@mui/material/Switch'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
-import AddIcon from '@mui/icons-material/Add'
 import toast from 'react-hot-toast'
 import { OpsSurfaceCard } from 'src/components/admin'
 import { ops } from 'src/styles/opsSurface'
 import { previewPricingQuote } from 'src/services/pricingApi'
+import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, Chip, FormControlLabel, MenuItem, Stack, Switch, TextField, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
 import {
   DEFAULT_LESSON_DOLLARS,
   PRODUCT_TYPES,
@@ -27,6 +14,8 @@ import {
   surgeCentsOnSubtotal
 } from 'src/constants/pricingAdmin'
 import SurgeRuleCard, { DemandRuleFields, TimeWindowFields } from './SurgeRuleCard'
+const ExpandMoreIcon = muiIcon('ExpandMore')
+const AddIcon = muiIcon('Add')
 
 const SESSION_PRODUCTS = PRODUCT_TYPES.filter(
   p => p.value === 'session_booking' || p.value === 'instant_lesson' || p.value === 'session_extension'

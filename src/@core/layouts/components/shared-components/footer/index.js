@@ -1,7 +1,6 @@
 // ** MUI Imports
-import Box from '@mui/material/Box'
-import { useTheme } from '@mui/material/styles'
 import FooterContent from './FooterContent'
+import { Box, useTheme } from 'src/components/ui/muiBridge'
 
 const Footer = props => {
   const { settings, footerStyles, footerContent: userFooterContent } = props

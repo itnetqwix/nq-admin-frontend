@@ -1,8 +1,8 @@
 import React from 'react'
-import { Box, Typography } from '@mui/material'
 
 import TipOffersCarouselPreview from './TipOffersCarouselPreview'
 import TipListRowPreview from './TipListRowPreview'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 /**
  * Both mobile tip surfaces — marketplace carousel + trainer list.

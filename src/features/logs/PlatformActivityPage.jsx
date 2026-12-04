@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Box, Button, Chip, Grid, Stack, TextField, Typography } from '@mui/material'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
 import moment from 'moment'
@@ -14,6 +13,7 @@ import { getPlatformActivity } from 'src/services/user360Api'
 import { SURFACE_FILTERS } from 'src/features/logs/clientSurface'
 import { CATEGORY_META, categoryChipSx, actionTone, ops } from 'src/styles/opsSurface'
 import { formatOpsDateTime } from 'src/utils/opsDateTime'
+import { Box, Button, Chip, Grid, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
 
 const CATEGORIES = Object.keys(CATEGORY_META)
 const fmtInt = v => new Intl.NumberFormat('en-US').format(Number(v) || 0)

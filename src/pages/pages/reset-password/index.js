@@ -1,16 +1,11 @@
 import { useState } from 'react'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
-import Button from '@mui/material/Button'
-import TextField from '@mui/material/TextField'
-import IconButton from '@mui/material/IconButton'
-import InputAdornment from '@mui/material/InputAdornment'
-import Typography from '@mui/material/Typography'
-import CircularProgress from '@mui/material/CircularProgress'
 import Icon from 'src/@core/components/icon'
 import BlankLayout from 'src/@core/layouts/BlankLayout'
 import toast from 'react-hot-toast'
 import { OpsAuthShell } from 'src/components/admin'
+import { Button, TextField, IconButton, InputAdornment, Typography, CircularProgress } from 'src/components/ui/muiBridge'
 
 const fieldSx = {
   bgcolor: 'rgba(15, 23, 42, 0.8)',

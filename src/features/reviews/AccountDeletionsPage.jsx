@@ -1,23 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import {
-  Box,
-  Button,
-  Chip,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  FormControl,
-  Grid,
-  InputLabel,
-  MenuItem,
-  Select,
-  TextField,
-  Tooltip,
-  Typography
-} from '@mui/material'
-import RestoreIcon from '@mui/icons-material/Restore'
-import NoteAddOutlinedIcon from '@mui/icons-material/NoteAddOutlined'
 import toast from 'react-hot-toast'
 
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
@@ -28,11 +9,15 @@ import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import { useAdminConfirm } from 'src/components/admin'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Tooltip, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
 import {
   listAccountDeletions,
   restoreAccountDeletion,
   addAccountDeletionNote
 } from 'src/services/accountDeletionsApi'
+const RestoreIcon = muiIcon('Restore')
+const NoteAddOutlinedIcon = muiIcon('NoteAddOutlined')
 
 const STATUS_COLOR = {
   pending: 'default',

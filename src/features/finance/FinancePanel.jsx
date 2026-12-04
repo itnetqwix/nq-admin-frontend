@@ -1,11 +1,4 @@
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
 import Link from 'next/link'
-import MenuItem from '@mui/material/MenuItem'
-import Stack from '@mui/material/Stack'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
-import Box from '@mui/material/Box'
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
 import AdminGridContainer from 'src/components/admin/AdminGridContainer'
 import AdminTabs from 'src/components/admin/AdminTabs'
@@ -14,6 +7,7 @@ import FinanceOverviewPanel from 'src/components/admin/finance/FinanceOverviewPa
 import FinanceTabGuide, { FinanceTabLegend } from 'src/components/admin/finance/FinanceTabGuide'
 import { ops } from 'src/styles/opsSurface'
 import { formatMinor, searchPlaceholder, TAB, tabLabels } from './constants'
+import { Button, Chip, MenuItem, Stack, TextField, Typography, Box } from 'src/components/ui/muiBridge'
 
 export default function FinancePanel(p) {
   const {

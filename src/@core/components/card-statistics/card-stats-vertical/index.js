@@ -1,12 +1,8 @@
 // ** MUI Imports
-import Box from '@mui/material/Box'
-import Card from '@mui/material/Card'
-import Typography from '@mui/material/Typography'
-import CardContent from '@mui/material/CardContent'
-import { useTheme } from '@mui/material/styles'
 
 // ** Icon Imports
 import Icon from 'src/@core/components/icon'
+import { Box, Card, Typography, CardContent, useTheme } from 'src/components/ui/muiBridge'
 
 const getColorStyles = (color, theme) => {
   const isDark = (theme?.palette?.mode ?? 'dark') === 'dark'

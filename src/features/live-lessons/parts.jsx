@@ -1,6 +1,6 @@
-import { Box, Chip, Stack, Typography } from '@mui/material'
 import moment from 'moment'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Chip, Stack, Typography } from 'src/components/ui/muiBridge'
 
 export function personLabel(p) {
   if (!p) return '—'

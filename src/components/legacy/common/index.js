@@ -1,6 +1,5 @@
-import { Button } from "@mui/material";
-import { styled } from "@mui/material/styles";
 import React from 'react'
+import { Button, styled } from 'src/components/ui/muiBridge'
 
 export const CustomButton = styled(Button)(({ theme }) => ({
     textTransform: "capitalize",

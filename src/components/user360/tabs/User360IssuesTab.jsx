@@ -1,9 +1,9 @@
 import Link from 'next/link'
-import { Button, Chip, Stack, Typography } from '@mui/material'
 import { AdminLoadingState } from 'src/components/admin'
 import { ops } from 'src/styles/opsSurface'
 
 import { SectionShell, EmptyHint, OpsSurfaceCard } from '../user360Shared'
+import { Button, Chip, Stack, Typography } from 'src/components/ui/muiBridge'
 
 export default function User360IssuesTab({ userId, opsItems = [], loadingOpsEvents = false }) {
   return (

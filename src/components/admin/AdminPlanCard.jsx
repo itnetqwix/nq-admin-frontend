@@ -1,7 +1,5 @@
-import Box from '@mui/material/Box'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Stack, Typography } from 'src/components/ui/muiBridge'
 
 /**
  * Selectable plan tile for Locker (or similar) plan pickers.

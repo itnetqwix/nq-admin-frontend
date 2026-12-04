@@ -1,16 +1,9 @@
 import Link from 'next/link'
-import Alert from '@mui/material/Alert'
-import Button from '@mui/material/Button'
-import FormControlLabel from '@mui/material/FormControlLabel'
-import Grid from '@mui/material/Grid'
-import IconButton from '@mui/material/IconButton'
-import Stack from '@mui/material/Stack'
-import Switch from '@mui/material/Switch'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
-import AddIcon from '@mui/icons-material/Add'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
 import { AdminPageSection } from 'src/layouts/components/AdminPageShell'
+import { Alert, Button, FormControlLabel, Grid, IconButton, Stack, Switch, TextField, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const AddIcon = muiIcon('Add')
+const DeleteOutlineIcon = muiIcon('DeleteOutline')
 
 const MAX_TIERS = 6
 const DEFAULT_TIERS = [

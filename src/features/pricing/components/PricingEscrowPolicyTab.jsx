@@ -1,11 +1,5 @@
-import Grid from '@mui/material/Grid'
-import Stack from '@mui/material/Stack'
-import Switch from '@mui/material/Switch'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
-import FormControlLabel from '@mui/material/FormControlLabel'
-import Alert from '@mui/material/Alert'
 import { AdminPageSection } from 'src/layouts/components/AdminPageShell'
+import { Grid, Stack, Switch, TextField, Typography, FormControlLabel, Alert } from 'src/components/ui/muiBridge'
 
 export default function PricingEscrowPolicyTab({ policy, canEdit, onPatch }) {
   const p = policy || {}

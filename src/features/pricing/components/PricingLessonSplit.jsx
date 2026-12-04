@@ -1,17 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import Box from '@mui/material/Box'
-import Chip from '@mui/material/Chip'
-import CircularProgress from '@mui/material/CircularProgress'
-import Grid from '@mui/material/Grid'
-import Slider from '@mui/material/Slider'
-import Stack from '@mui/material/Stack'
-import TextField from '@mui/material/TextField'
-import ToggleButton from '@mui/material/ToggleButton'
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
-import Typography from '@mui/material/Typography'
-import MenuItem from '@mui/material/MenuItem'
 import { OpsMetricTile, OpsSurfaceCard } from 'src/components/admin'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Chip, CircularProgress, Grid, Slider, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography, MenuItem } from 'src/components/ui/muiBridge'
 import {
   DEFAULT_LESSON_DOLLARS,
   LESSON_DURATION_MINUTES,

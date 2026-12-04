@@ -1,18 +1,3 @@
-import {
-  Box,
-  Breadcrumbs,
-  Button,
-  CircularProgress,
-  Container,
-  IconButton,
-  Link as MuiLink,
-  Stack,
-  Tooltip,
-  Typography
-} from '@mui/material'
-import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined'
-import PersonSearchOutlinedIcon from '@mui/icons-material/PersonSearchOutlined'
-import ContentCopyOutlinedIcon from '@mui/icons-material/ContentCopyOutlined'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -20,6 +5,11 @@ import toast from 'react-hot-toast'
 import AdminUser360Tabs from 'src/components/user360/AdminUser360Tabs'
 import ObservabilityLinks from 'src/layouts/components/ObservabilityLinks'
 import { getUser360, getUserAssets, getUserLessons, getUserReviews, getUserTimeline } from 'src/services/user360Api'
+import { Box, Breadcrumbs, Button, CircularProgress, Container, IconButton, Link as MuiLink, Stack, Tooltip, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const HomeOutlinedIcon = muiIcon('HomeOutlined')
+const PersonSearchOutlinedIcon = muiIcon('PersonSearchOutlined')
+const ContentCopyOutlinedIcon = muiIcon('ContentCopyOutlined')
 
 export default function User360Page() {
   const router = useRouter()

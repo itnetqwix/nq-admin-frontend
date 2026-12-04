@@ -1,5 +1,5 @@
-import Box from '@mui/material/Box'
 import { ops } from 'src/styles/opsSurface'
+import { Box } from 'src/components/ui/muiBridge'
 
 /** Tiny SVG sparkline — no chart lib. */
 export default function MiniSparkline({ values = [], width = 72, height = 22, color = ops.indigo }) {

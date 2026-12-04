@@ -1,9 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Typography from '@mui/material/Typography'
 import AdminSubTabs from 'src/components/admin/AdminSubTabs'
 import EntityLink from 'src/components/admin/EntityLink'
 import StatusPill from 'src/components/admin/StatusPill'
@@ -19,6 +16,7 @@ import { useAppDispatch } from 'src/store/hooks'
 import { ops } from 'src/styles/opsSurface'
 import { timeAgo } from 'src/utils/format'
 import { DrawerError, DrawerLoading, FactList, SectionTitle } from './shared'
+import { Box, Button, Typography } from 'src/components/ui/muiBridge'
 
 const OBJECT_ID_RE = /^[a-f0-9]{24}$/i
 const fmt = ms => (ms ? new Date(ms).toLocaleString() : null)

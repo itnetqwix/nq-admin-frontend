@@ -1,15 +1,13 @@
 import { useContext } from 'react'
 import { useRouter } from 'next/router'
 import { useQuery } from '@tanstack/react-query'
-import Badge from '@mui/material/Badge'
-import IconButton from '@mui/material/IconButton'
-import Tooltip from '@mui/material/Tooltip'
 import Icon from 'src/@core/components/icon'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
 import { useAdminRealtime } from 'src/context/AdminRealtimeContext'
 import { useInvalidateOnAdminEvent } from 'src/hooks/useAdminLive'
 import { getAlertCount } from 'src/services/commandApi'
 import { queryKeys } from 'src/services/queryKeys'
+import { Badge, IconButton, Tooltip } from 'src/components/ui/muiBridge'
 
 /** Open-alert count in the top bar. Hidden entirely for roles that cannot open the inbox. */
 export default function AlertBell() {

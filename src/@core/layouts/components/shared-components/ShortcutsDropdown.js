@@ -5,16 +5,6 @@ import { useState, Fragment } from 'react'
 import Link from 'next/link'
 
 // ** MUI Imports
-import Box from '@mui/material/Box'
-import Grid from '@mui/material/Grid'
-import Divider from '@mui/material/Divider'
-import Tooltip from '@mui/material/Tooltip'
-import IconButton from '@mui/material/IconButton'
-import Typography from '@mui/material/Typography'
-import { styled } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
-import MuiMenu from '@mui/material/Menu'
-import MuiMenuItem from '@mui/material/MenuItem'
 
 // ** Icon Imports
 import Icon from 'src/@core/components/icon'
@@ -24,6 +14,7 @@ import PerfectScrollbarComponent from 'react-perfect-scrollbar'
 
 // ** Custom Components Imports
 import CustomAvatar from 'src/@core/components/mui/avatar'
+import { Box, Grid, Divider, Tooltip, IconButton, Typography, styled, useMediaQuery, Menu as MuiMenu, MenuItem as MuiMenuItem } from 'src/components/ui/muiBridge'
 
 // ** Styled Menu component
 const Menu = styled(MuiMenu)(({ theme }) => ({

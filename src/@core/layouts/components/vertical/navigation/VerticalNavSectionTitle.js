@@ -1,13 +1,9 @@
-import Divider from '@mui/material/Divider'
-import Typography from '@mui/material/Typography'
-import Box from '@mui/material/Box'
-import { styled, useTheme } from '@mui/material/styles'
-import MuiListSubheader from '@mui/material/ListSubheader'
 
 // ** Custom Components Imports
 import Translations from 'src/layouts/components/Translations'
 import CanViewNavSectionTitle from 'src/layouts/components/acl/CanViewNavSectionTitle'
 import Icon from 'src/@core/components/icon'
+import { Divider, Typography, Box, styled, useTheme, ListSubheader as MuiListSubheader } from 'src/components/ui/muiBridge'
 
 // ** Styled Components
 const ListSubheader = styled(props => <MuiListSubheader component='li' {...props} />)(({ theme }) => ({

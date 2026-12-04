@@ -1,8 +1,8 @@
-import { FormControl, MenuItem, Select } from '@mui/material'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 import { statusColors, updateTicketBaseUrl } from 'src/utils/utils'
 import { patchRaiseConcernTicket, patchWriteUsTicket } from 'src/services/supportApi'
+import { FormControl, MenuItem, Select } from 'src/components/ui/muiBridge'
 
 const OPTIONS = [
   { value: 'open', label: 'Open' },

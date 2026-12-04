@@ -1,4 +1,3 @@
-import { Box, Button, Grid, Stack, TextField, Typography } from '@mui/material'
 import moment from 'moment'
 import { AdminDataGrid, AdminFilterBar, AdminGridContainer } from 'src/components/admin'
 import OpsMetricTile from 'src/components/admin/OpsMetricTile'
@@ -6,6 +5,7 @@ import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { ops } from 'src/styles/opsSurface'
 import { FilterChip, TYPE_CHIPS, STATUS_CHIPS, fmtInt } from './chips'
+import { Box, Button, Grid, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
 
 export default function DirectoryBody(p) {
   const {

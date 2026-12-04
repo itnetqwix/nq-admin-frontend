@@ -1,14 +1,10 @@
 import { useCallback, useContext, useEffect, useState } from 'react'
-import Alert from '@mui/material/Alert'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
 
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
 import AdminGridContainer from 'src/components/admin/AdminGridContainer'
 import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
+import { Alert, Box, Button, TextField, Typography } from 'src/components/ui/muiBridge'
 import {
   decideHeldReferral,
   decidePointsApproval,

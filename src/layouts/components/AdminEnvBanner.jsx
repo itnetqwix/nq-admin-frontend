@@ -1,6 +1,5 @@
-import Chip from '@mui/material/Chip'
-import Tooltip from '@mui/material/Tooltip'
 import { getAdminApiEnvBannerCopy } from 'src/configs/adminEnv'
+import { Chip, Tooltip } from 'src/components/ui/muiBridge'
 
 /** Compact API-env chip for the app bar (always visible, no page-content shift). */
 export default function AdminEnvBanner() {

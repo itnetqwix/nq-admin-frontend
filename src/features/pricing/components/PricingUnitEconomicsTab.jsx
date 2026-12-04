@@ -1,38 +1,10 @@
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import Accordion from '@mui/material/Accordion'
-import AccordionDetails from '@mui/material/AccordionDetails'
-import AccordionSummary from '@mui/material/AccordionSummary'
-import Alert from '@mui/material/Alert'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
-import CircularProgress from '@mui/material/CircularProgress'
-import Collapse from '@mui/material/Collapse'
-import Divider from '@mui/material/Divider'
-import FormControl from '@mui/material/FormControl'
-import FormControlLabel from '@mui/material/FormControlLabel'
-import Grid from '@mui/material/Grid'
-import IconButton from '@mui/material/IconButton'
-import InputAdornment from '@mui/material/InputAdornment'
-import InputLabel from '@mui/material/InputLabel'
-import MenuItem from '@mui/material/MenuItem'
-import Select from '@mui/material/Select'
-import Stack from '@mui/material/Stack'
-import Switch from '@mui/material/Switch'
-import Table from '@mui/material/Table'
-import TableBody from '@mui/material/TableBody'
-import TableCell from '@mui/material/TableCell'
-import TableHead from '@mui/material/TableHead'
-import TableRow from '@mui/material/TableRow'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { OpsSurfaceCard } from 'src/components/admin'
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
-import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp'
 import toast from 'react-hot-toast'
 import { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
+import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, Chip, CircularProgress, Collapse, Divider, FormControl, FormControlLabel, Grid, IconButton, InputAdornment, InputLabel, MenuItem, Select, Stack, Switch, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
 import {
   INFRA_CATEGORIES,
   DEFAULT_INFRA_FORM,
@@ -58,6 +30,9 @@ import {
   fetchUnitEconomicsDefaults,
   saveUnitEconomicsConfig
 } from 'src/services/pricingApi'
+const ExpandMoreIcon = muiIcon('ExpandMore')
+const KeyboardArrowDownIcon = muiIcon('KeyboardArrowDown')
+const KeyboardArrowUpIcon = muiIcon('KeyboardArrowUp')
 
 const DEFAULT_CUSTOM = {
   productType: 'session_booking',

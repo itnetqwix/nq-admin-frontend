@@ -1,5 +1,3 @@
-import { Box, Button, Grid, MenuItem, Stack, TextField, Typography } from '@mui/material'
-import { DataGrid } from '@mui/x-data-grid'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { useCallback, useEffect, useState } from 'react'
@@ -9,6 +7,7 @@ import { getCallDiagnostics } from 'src/services/user360Api'
 import moment from 'moment'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import ObservabilityLinks from 'src/layouts/components/ObservabilityLinks'
+import { Box, Button, Grid, MenuItem, Stack, TextField, Typography, DataGrid } from 'src/components/ui/muiBridge'
 
 const EVENT_TYPES = [
   { value: '', label: 'All events' },

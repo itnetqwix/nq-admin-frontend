@@ -1,22 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
-import {
-  Avatar,
-  Box,
-  Chip,
-  Grid,
-  IconButton,
-  Stack,
-  Tooltip,
-  Typography
-} from '@mui/material'
-import VisibilityIcon from '@mui/icons-material/Visibility'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
-import SaveAsIcon from '@mui/icons-material/SaveAs'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
 import moment from 'moment'
 
+import { Avatar, Box, Chip, Grid, IconButton, Stack, Tooltip, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
 import {
   AdminDataGrid,
   AdminFilterBar,
@@ -44,6 +33,9 @@ import {
   setUsersPage,
   setUsersSearch
 } from 'src/store/slices/usersListSlice'
+const VisibilityIcon = muiIcon('Visibility')
+const DeleteOutlineIcon = muiIcon('DeleteOutline')
+const SaveAsIcon = muiIcon('SaveAs')
 
 export default function ManageTrainer() {
   const router = useRouter()

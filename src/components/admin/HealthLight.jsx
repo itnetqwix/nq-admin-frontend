@@ -1,6 +1,5 @@
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 const LEVELS = {
   ok: { label: 'Healthy', color: ops.live },

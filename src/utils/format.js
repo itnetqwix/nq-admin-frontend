@@ -17,7 +17,8 @@ export function formatMinor(minor, { currency = 'USD', compact = false, signed =
     currency,
     ...(useCompact ? { notation: 'compact', maximumFractionDigits: 1 } : {})
   }).format(amount)
-  return signed && amount > 0 ? `+${formatted}` : formatted
+  const shown = useCompact ? formatted.replace(/\.0(?=\D|$)/, '') : formatted
+  return signed && amount > 0 ? `+${shown}` : shown
 }
 
 export function formatInt(value) {

@@ -1,23 +1,10 @@
-import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined'
-import {
-  Box,
-  Button,
-  CircularProgress,
-  Divider,
-  Paper,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography
-} from '@mui/material'
 
 import { SectionShell, EmptyHint, downloadCsv } from '../user360Shared'
 import { DeleteActions } from '../user360Parts'
 import { QueryToolbar, PaginationBar, ToolbarRefreshExport } from '../user360Toolbars'
+import { Box, Button, CircularProgress, Divider, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const FileDownloadOutlinedIcon = muiIcon('FileDownloadOutlined')
 
 export default function User360PlansTab({
   assets = {

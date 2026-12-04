@@ -1,9 +1,4 @@
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
@@ -14,6 +9,7 @@ import AdminRefreshButton from 'src/components/admin/AdminRefreshButton'
 import OpsMetricTile from 'src/components/admin/OpsMetricTile'
 import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
+import { Box, Button, Chip, Stack, Typography, Grid } from 'src/components/ui/muiBridge'
 import {
   assignAdminRole,
   createCustomRole,
@@ -26,7 +22,6 @@ import {
 } from 'src/services/adminLogsApi'
 import { ops } from 'src/styles/opsSurface'
 import { ALL_PERMISSION_KEYS, ROLE_MATRIX } from 'src/configs/adminRoleMatrix'
-import Grid from '@mui/material/Grid'
 import { buildAdminRoleColumns } from './columns'
 import PermissionMatrix from './PermissionMatrix'
 import RoleDialogs from './RoleDialogs'

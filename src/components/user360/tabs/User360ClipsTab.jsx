@@ -1,11 +1,12 @@
-import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined'
-import { Box, Button, Divider, Grid, Stack, Typography } from '@mui/material'
 import { AdminLoadingState } from 'src/components/admin'
 import { ops } from 'src/styles/opsSurface'
 
 import { SectionShell, EmptyHint, OpsSurfaceCard, downloadCsv } from '../user360Shared'
 import { DeleteActions, safeImg } from '../user360Parts'
 import { QueryToolbar, PaginationBar, ToolbarRefreshExport } from '../user360Toolbars'
+import { Box, Button, Divider, Grid, Stack, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const InboxOutlinedIcon = muiIcon('InboxOutlined')
 
 export default function User360ClipsTab({
   assets = {

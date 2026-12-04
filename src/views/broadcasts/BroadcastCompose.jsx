@@ -1,26 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
-import {
-  Alert,
-  Box,
-  Button,
-  FormControl,
-  Grid,
-  InputLabel,
-  MenuItem,
-  Select,
-  Stack,
-  Step,
-  StepLabel,
-  Stepper,
-  TextField,
-  ToggleButton,
-  ToggleButtonGroup,
-  Typography
-} from '@mui/material'
-import SendIcon from '@mui/icons-material/Send'
-import NavigateNextIcon from '@mui/icons-material/NavigateNext'
-import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore'
 import toast from 'react-hot-toast'
 import { EditorState, ContentState, convertToRaw } from 'draft-js'
 import draftToHtml from 'draftjs-to-html'
@@ -33,6 +12,11 @@ import ChannelPicker from './ChannelPicker'
 import MessagePreview from './MessagePreview'
 import { AUDIENCE_OPTIONS, MESSAGE_TEMPLATES, STATUS_FILTER_OPTIONS } from './constants'
 import { stripHtml } from './utils'
+import { Alert, Box, Button, FormControl, Grid, InputLabel, MenuItem, Select, Stack, Step, StepLabel, Stepper, TextField, ToggleButton, ToggleButtonGroup, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const SendIcon = muiIcon('Send')
+const NavigateNextIcon = muiIcon('NavigateNext')
+const NavigateBeforeIcon = muiIcon('NavigateBefore')
 
 const Editor = dynamic(() => import('react-draft-wysiwyg').then(mod => mod.Editor), { ssr: false })
 

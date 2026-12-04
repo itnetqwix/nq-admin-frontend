@@ -1,7 +1,7 @@
 import React from 'react'
-import { Box, Typography } from '@mui/material'
 import { resolveCmsImageUrl } from 'src/utils/cmsImageUrl'
 import { useMobilePreviewFrame } from './MobilePreviewFrameContext'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 /**
  * Mobile hero carousel card — uses admin image_height when set.

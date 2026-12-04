@@ -1,10 +1,6 @@
-import Box from '@mui/material/Box'
-import Stack from '@mui/material/Stack'
-import Tab from '@mui/material/Tab'
-import Tabs from '@mui/material/Tabs'
-import Typography from '@mui/material/Typography'
 import Icon from 'src/@core/components/icon'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Stack, Tab, Tabs, Typography } from 'src/components/ui/muiBridge'
 
 function TabLabel({ label, description, icon }) {
   if (!description && !icon) return label

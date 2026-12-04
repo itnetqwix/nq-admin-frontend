@@ -5,16 +5,6 @@ import { useState, useEffect, Fragment } from 'react'
 import { useRouter } from 'next/router'
 
 // ** MUI Imports
-import Box from '@mui/material/Box'
-import Chip from '@mui/material/Chip'
-import Fade from '@mui/material/Fade'
-import List from '@mui/material/List'
-import Paper from '@mui/material/Paper'
-import Typography from '@mui/material/Typography'
-import ListItemIcon from '@mui/material/ListItemIcon'
-import { styled, useTheme } from '@mui/material/styles'
-import ClickAwayListener from '@mui/material/ClickAwayListener'
-import MuiListItem from '@mui/material/ListItem'
 
 // ** Third Party Imports
 import clsx from 'clsx'
@@ -35,6 +25,7 @@ import CanViewNavGroup from 'src/layouts/components/acl/CanViewNavGroup'
 // ** Utils
 import { hexToRGBA } from 'src/@core/utils/hex-to-rgba'
 import { hasActiveChild } from 'src/@core/layouts/utils'
+import { Box, Chip, Fade, List, Paper, Typography, ListItemIcon, styled, useTheme, ClickAwayListener, ListItem as MuiListItem } from 'src/components/ui/muiBridge'
 
 // ** Styled Components
 const ListItem = styled(MuiListItem)(({ theme }) => ({

@@ -1,7 +1,6 @@
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import { ops } from 'src/styles/opsSurface'
 import { formatInt, formatPct } from 'src/utils/format'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 export const FUNNEL_LABELS = {
   trainer_profile_viewed: 'Viewed a coach',

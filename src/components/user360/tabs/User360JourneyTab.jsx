@@ -1,12 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import StatusPill from 'src/components/admin/StatusPill'
 import { STAGE_META } from 'src/features/growth/growthView'
 import { getUserTrajectory } from 'src/services/peopleApi'
 import { ops } from 'src/styles/opsSurface'
 import { formatInt, timeAgo } from 'src/utils/format'
 import { SectionShell } from '../user360Shared'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 const Stat = ({ label, value }) => (
   <Box sx={{ textAlign: 'center', flex: 1, minWidth: 70 }}>

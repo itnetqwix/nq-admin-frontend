@@ -1,14 +1,11 @@
 import { useState } from 'react'
 import { useRouter } from 'next/router'
-import Button from '@mui/material/Button'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
-import CircularProgress from '@mui/material/CircularProgress'
 import BlankLayout from 'src/@core/layouts/BlankLayout'
 import { useAuth } from 'src/hooks/useAuth'
 import { OpsAuthShell } from 'src/components/admin'
 import AdminErrorAlert from 'src/components/admin/AdminErrorAlert'
 import { ops } from 'src/styles/opsSurface'
+import { Button, TextField, Typography, CircularProgress } from 'src/components/ui/muiBridge'
 
 const MfaChallengePage = () => {
   const auth = useAuth()

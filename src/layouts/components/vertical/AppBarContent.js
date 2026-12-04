@@ -1,9 +1,5 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
-import Box from '@mui/material/Box'
-import IconButton from '@mui/material/IconButton'
-import Tooltip from '@mui/material/Tooltip'
-import Typography from '@mui/material/Typography'
 import Icon from 'src/@core/components/icon'
 import ModeToggler from 'src/@core/layouts/components/shared-components/ModeToggler'
 import UserDropdown from 'src/@core/layouts/components/shared-components/UserDropdown'
@@ -13,6 +9,7 @@ import AlertBell from 'src/components/admin/AlertBell'
 import { useAdminRealtime } from 'src/context/AdminRealtimeContext'
 import { findWorkspaceForPath } from 'src/navigation/workspaces'
 import { eyebrowForPath } from 'src/styles/opsPageEyebrows'
+import { Box, IconButton, Tooltip, Typography } from 'src/components/ui/muiBridge'
 
 const AppBarContent = props => {
   const { hidden, settings, saveSettings, toggleNavVisibility } = props

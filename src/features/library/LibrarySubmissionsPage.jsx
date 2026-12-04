@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Chip, Grid, Stack } from '@mui/material'
 import Link from 'next/link'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import OpsMetricTile from 'src/components/admin/OpsMetricTile'
 import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import LibrarySubmissionsPanel from 'src/components/clips/LibrarySubmissionsPanel'
 import { getLibrarySubmissions } from 'src/services/clipsAdminApi'
+import { Chip, Grid, Stack } from 'src/components/ui/muiBridge'
 
 const fmtInt = v => new Intl.NumberFormat('en-US').format(Number(v) || 0)
 

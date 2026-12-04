@@ -1,12 +1,7 @@
-import Box from '@mui/material/Box'
-import Checkbox from '@mui/material/Checkbox'
-import Chip from '@mui/material/Chip'
-import Grid from '@mui/material/Grid'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
 import Icon from 'src/@core/components/icon'
 import { ops } from 'src/styles/opsSurface'
 import { CHANNELS } from './constants'
+import { Box, Checkbox, Chip, Grid, Stack, Typography } from 'src/components/ui/muiBridge'
 
 export default function ChannelPicker({ selected, onChange, onSelectAll, onClear }) {
   const toggle = key => {

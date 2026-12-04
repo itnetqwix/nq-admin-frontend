@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
-import Box from '@mui/material/Box'
 import ReactApexcharts from 'src/@core/components/react-apexcharts'
 import useChartColors from 'src/hooks/useChartColors'
 import { buildTrendOptions } from './chartOptions'
+import { Box } from 'src/components/ui/muiBridge'
 
 /**
  * Trend chart adapter. `series` is [{ name, data: number[] }]; `categories` are the x labels.

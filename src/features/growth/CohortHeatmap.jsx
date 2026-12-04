@@ -1,9 +1,8 @@
 import NextLink from 'next/link'
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import { ops } from 'src/styles/opsSurface'
 import { formatInt } from 'src/utils/format'
 import { cohortUsersLink, heatBackground } from './growthView'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 /**
  * Retention heatmap: one row per signup week/month, one column per period since joining.

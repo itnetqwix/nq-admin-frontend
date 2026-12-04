@@ -1,9 +1,9 @@
-import { Box, Button, Chip, Stack, Typography } from '@mui/material'
 import toast from 'react-hot-toast'
 import moment from 'moment'
 import ObservabilityLinks from 'src/layouts/components/ObservabilityLinks'
 import { ops } from 'src/styles/opsSurface'
 import { copyText, PersonCard, personLabel, StoryRow } from './parts'
+import { Box, Button, Chip, Stack, Typography } from 'src/components/ui/muiBridge'
 
 export default function LessonStory(p) {
   const { detail, detailLoading, storyFilter, setStoryFilter, filteredStory, story, onCopyPack } = p

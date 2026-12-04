@@ -1,17 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Stack from '@mui/material/Stack'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
-import { DataGrid } from '@mui/x-data-grid'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import AdminErrorAlert from 'src/components/admin/AdminErrorAlert'
-import styles from 'styles/common.module.css'
+import { DataGrid } from 'src/components/ui/data-grid'
+import { Input } from 'src/components/ui/input'
+import { Button } from 'src/components/ui/button'
 
-/**
- * Shared admin table shell: debounced search, server pagination, empty/error/retry.
- * Callers own columns + fetch; this owns the chrome.
- */
 export default function AdminDataTable({
   rows,
   columns,
@@ -27,7 +19,6 @@ export default function AdminDataTable({
   searchDebounceMs = 350,
   onRetry,
   extraFilters = null,
-  height = 560,
   pageSizeOptions = [25, 50, 100],
   emptyMessage = 'No rows',
   onRowClick = null
@@ -50,25 +41,13 @@ export default function AdminDataTable({
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
-  const headerClass = styles['header-class']
-  const cols = useMemo(
-    () =>
-      (columns || []).map(c => ({
-        headerClassName: c.headerClassName || headerClass,
-        cellClassName: c.cellClassName || styles['cell-class'],
-        ...c
-      })),
-    [columns, headerClass]
-  )
-
   return (
-    <Box>
-      <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ mb: 2 }} alignItems={{ md: 'center' }}>
+    <div>
+      <div className='mb-3 flex flex-col gap-2 md:flex-row md:items-center'>
         {onSearchChange ? (
-          <TextField
-            size='small'
-            fullWidth
-            label={searchLabel}
+          <Input
+            aria-label={searchLabel}
+            placeholder={searchLabel}
             value={localSearch}
             onChange={e => {
               setLocalSearch(e.target.value)
@@ -84,45 +63,29 @@ export default function AdminDataTable({
         ) : null}
         {extraFilters}
         {onRetry ? (
-          <Button variant='outlined' onClick={onRetry} sx={{ flexShrink: 0 }}>
+          <Button variant='outline' onClick={onRetry} className='shrink-0'>
             Retry
           </Button>
         ) : null}
-      </Stack>
-
-      {error ? <AdminErrorAlert error={error} onRetry={onRetry} sx={{ mb: 2 }} /> : null}
-
-      <Box
-        className='admin-data-grid'
-        sx={{
-          height: { xs: Math.min(height, 440), sm: height },
-          width: '100%',
-          minWidth: 0,
-          overflowX: 'auto',
-          WebkitOverflowScrolling: 'touch'
-        }}
-      >
+      </div>
+      {error ? (
+        <div className='mb-3'>
+          <AdminErrorAlert error={error} onRetry={onRetry} />
+        </div>
+      ) : null}
+      <div className='admin-data-grid min-w-0 overflow-x-auto'>
         <DataGrid
           rows={rows}
-          columns={cols}
+          columns={columns}
           loading={loading}
-          paginationMode='server'
           rowCount={total}
           paginationModel={{ page, pageSize }}
           onPaginationModelChange={onPaginationModelChange}
           pageSizeOptions={pageSizeOptions}
-          disableRowSelectionOnClick
           onRowClick={onRowClick ? params => onRowClick(params.row) : undefined}
-          sx={onRowClick ? { '& .MuiDataGrid-row': { cursor: 'pointer' } } : undefined}
-          slots={{
-            noRowsOverlay: () => (
-              <Stack height='100%' alignItems='center' justifyContent='center'>
-                <Typography color='text.secondary'>{emptyMessage}</Typography>
-              </Stack>
-            )
-          }}
+          slots={{ noRowsOverlay: () => <span>{emptyMessage}</span> }}
         />
-      </Box>
-    </Box>
+      </div>
+    </div>
   )
 }

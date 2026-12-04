@@ -1,14 +1,10 @@
 import { useState } from 'react'
 import Link from 'next/link'
-import Button from '@mui/material/Button'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
-import CircularProgress from '@mui/material/CircularProgress'
 import Icon from 'src/@core/components/icon'
 import BlankLayout from 'src/@core/layouts/BlankLayout'
-import Alert from '@mui/material/Alert'
 import { OpsAuthShell } from 'src/components/admin'
 import AdminErrorAlert from 'src/components/admin/AdminErrorAlert'
+import { Button, TextField, Typography, CircularProgress, Alert } from 'src/components/ui/muiBridge'
 
 const fieldSx = {
   bgcolor: 'rgba(15, 23, 42, 0.8)',

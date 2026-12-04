@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
-import Stack from '@mui/material/Stack'
-import Button from '@mui/material/Button'
 import Link from 'next/link'
 import AdminPageShell from 'src/layouts/components/AdminPageShell'
 import AdminTabs from 'src/components/admin/AdminTabs'
 import AdminRefreshButton from 'src/components/admin/AdminRefreshButton'
 import { ops } from 'src/styles/opsSurface'
 import { useAppDispatch, useAppSelector } from 'src/store/hooks'
+import { Stack, Button } from 'src/components/ui/muiBridge'
 import {
   fetchFailedJobsList,
   fetchOpsEvents,

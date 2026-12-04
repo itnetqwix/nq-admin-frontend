@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { ThemeProvider, createTheme } from '@mui/material/styles'
 import { render } from '@testing-library/react'
+import { ThemeProvider, createTheme } from 'src/components/ui/muiBridge'
 
 /** A client that never retries or caches between tests, so a failing fetch fails the test fast. */
 export function createTestQueryClient() {

@@ -1,7 +1,4 @@
 import { useQuery } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import Grid from '@mui/material/Grid'
-import Typography from '@mui/material/Typography'
 import AdminEmptyState from 'src/components/admin/AdminEmptyState'
 import KpiTile from 'src/components/admin/KpiTile'
 import MiniSparkline from 'src/components/admin/MiniSparkline'
@@ -9,6 +6,7 @@ import StatusPill from 'src/components/admin/StatusPill'
 import { getPromoCodeStats } from 'src/services/promoStatsApi'
 import { ops } from 'src/styles/opsSurface'
 import { HEALTH, healthLine, reconciliationNote, statTiles } from './promoStatsView'
+import { Box, Grid, Typography } from 'src/components/ui/muiBridge'
 
 /** What one promo code has done: who used it, what it cost, what it brought in. */
 export default function PromoStatsPanel({ promoId }) {

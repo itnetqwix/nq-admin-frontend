@@ -1,9 +1,9 @@
 import React from 'react'
-import { Box } from '@mui/material'
 
 import BlogListCardPreview from './BlogListCardPreview'
 import BlogPostPreview from './BlogPostPreview'
 import StaticPagePreview from './StaticPagePreview'
+import { Box } from 'src/components/ui/muiBridge'
 
 export default function CmsPagePlacementPreview({ form, dark = false }) {
   const type = form?.type || 'blog'

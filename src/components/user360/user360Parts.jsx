@@ -1,25 +1,12 @@
-import CloseIcon from '@mui/icons-material/Close'
-import {
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  Grid,
-  IconButton,
-  Stack,
-  Typography,
-  useMediaQuery,
-  useTheme
-} from '@mui/material'
 import { useContext, useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
 import { deleteAdminEntity, getClipPlayUrl } from 'src/services/user360Api'
 import { getImageUrl } from 'src/utils/utils'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Button, Chip, CircularProgress, Dialog, DialogContent, DialogTitle, Grid, IconButton, Stack, Typography, useMediaQuery, useTheme } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const CloseIcon = muiIcon('Close')
 
 export const timelineDotColor = (typeOrCategory) => {
   const t = String(typeOrCategory || '').toLowerCase()

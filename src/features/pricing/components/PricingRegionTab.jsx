@@ -1,12 +1,7 @@
-import FormControlLabel from '@mui/material/FormControlLabel'
-import Grid from '@mui/material/Grid'
-import Stack from '@mui/material/Stack'
-import Switch from '@mui/material/Switch'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
 import AdminGridContainer from 'src/components/admin/AdminGridContainer'
 import { AdminPageSection } from 'src/layouts/components/AdminPageShell'
+import { FormControlLabel, Grid, Stack, Switch, TextField, Typography } from 'src/components/ui/muiBridge'
 import {
   CA_PAYMENT_METHODS,
   US_PAYMENT_METHODS,

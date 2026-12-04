@@ -1,16 +1,3 @@
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
-import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  Avatar,
-  Box,
-  Button,
-  Chip,
-  Grid,
-  Stack,
-  Typography
-} from '@mui/material'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
@@ -23,6 +10,9 @@ import User360AccountReviewActions from '../User360AccountReviewActions'
 import User360StoragePanel from '../User360StoragePanel'
 import { SectionShell, StatTile, OpsSurfaceCard } from '../user360Shared'
 import { KeyValueRow, NotificationPreferencesPanel, ExtraInfoTree, safeImg } from '../user360Parts'
+import { Accordion, AccordionDetails, AccordionSummary, Avatar, Box, Button, Chip, Grid, Stack, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const ExpandMoreIcon = muiIcon('ExpandMore')
 
 export default function User360OverviewTab({ userId, userData, onRefresh }) {
   const { confirm, ConfirmDialog } = useAdminConfirm()

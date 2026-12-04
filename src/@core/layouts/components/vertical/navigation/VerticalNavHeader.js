@@ -3,17 +3,13 @@ import Link from 'next/link'
 import Image from 'next/image'
 
 // ** MUI Imports
-import IconButton from '@mui/material/IconButton'
-import Box from '@mui/material/Box'
-import Tooltip from '@mui/material/Tooltip'
-import { styled, useTheme } from '@mui/material/styles'
-import Typography from '@mui/material/Typography'
 
 // ** Custom Icon Import
 import Icon from 'src/@core/components/icon'
 
 // ** Configs
 import themeConfig from 'src/configs/themeConfig'
+import { IconButton, Box, Tooltip, styled, useTheme, Typography } from 'src/components/ui/muiBridge'
 
 // ** Styled Components
 const MenuHeaderWrapper = styled(Box)(({ theme }) => ({

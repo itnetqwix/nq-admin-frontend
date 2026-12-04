@@ -1,17 +1,10 @@
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
-import Alert from '@mui/material/Alert'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import FormControlLabel from '@mui/material/FormControlLabel'
-import MenuItem from '@mui/material/MenuItem'
-import Switch from '@mui/material/Switch'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
 
 import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
 import { simulateImpact } from 'src/components/admin/pointsImpact'
 import { adjustUserPoints, getPointsConfig, updatePointsConfig } from 'src/services/referralAdminApi'
+import { Alert, Box, Button, FormControlLabel, MenuItem, Switch, TextField, Typography } from 'src/components/ui/muiBridge'
 
 const toDollars = minor => (Number(minor) || 0) / 100
 const newKey = () => (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `k${Date.now()}${Math.random().toString(36).slice(2, 10)}`)

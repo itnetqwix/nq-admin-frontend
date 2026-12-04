@@ -1,13 +1,14 @@
-import { Avatar, Box, Chip, IconButton, Stack, Tooltip, Typography } from '@mui/material'
-import VisibilityIcon from '@mui/icons-material/Visibility'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
-import ContentCopyIcon from '@mui/icons-material/ContentCopy'
 import { getImageUrl } from 'src/utils/utils'
 import { formatOpsDateTime } from 'src/utils/opsDateTime'
 import { ops } from 'src/styles/opsSurface'
 import moment from 'moment'
 import { fmtInt, STATUS_TONE } from './chips'
 import { lastBookedCell, spendCell } from './userMetricCells'
+import { Avatar, Box, Chip, IconButton, Stack, Tooltip, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const VisibilityIcon = muiIcon('Visibility')
+const DeleteOutlineIcon = muiIcon('DeleteOutline')
+const ContentCopyIcon = muiIcon('ContentCopy')
 
 export function buildUserColumns({ copyId, openPreview, requestDelete, metrics }) {
   return [

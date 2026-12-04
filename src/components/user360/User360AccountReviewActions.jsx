@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Button, Stack, TextField } from '@mui/material'
 import toast from 'react-hot-toast'
+import { Button, Stack, TextField } from 'src/components/ui/muiBridge'
 import {
   approveTraineeAccount,
   rejectTraineeAccount

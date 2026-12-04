@@ -1,10 +1,6 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
 import EntityLink from 'src/components/admin/EntityLink'
 import Money from 'src/components/admin/Money'
 import StatusPill from 'src/components/admin/StatusPill'
@@ -13,6 +9,7 @@ import { addDisputeNote, getDispute } from 'src/services/moneyApi'
 import { ops } from 'src/styles/opsSurface'
 import { timeAgo } from 'src/utils/format'
 import { DrawerError, DrawerLoading, FactList, SectionTitle } from './shared'
+import { Box, Button, TextField, Typography } from 'src/components/ui/muiBridge'
 
 const fmt = v => (v ? new Date(v).toLocaleString() : null)
 

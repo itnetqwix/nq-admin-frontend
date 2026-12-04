@@ -1,14 +1,6 @@
 import { useContext, useMemo } from 'react'
 import NextLink from 'next/link'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import Grid from '@mui/material/Grid'
-import Table from '@mui/material/Table'
-import TableBody from '@mui/material/TableBody'
-import TableCell from '@mui/material/TableCell'
-import TableHead from '@mui/material/TableHead'
-import TableRow from '@mui/material/TableRow'
-import Typography from '@mui/material/Typography'
 import AdminPageShell from 'src/layouts/components/AdminPageShell'
 import ApexChartWrapper from 'src/@core/styles/libs/react-apexcharts'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
@@ -31,6 +23,7 @@ import { formatDuration, formatInt, formatPct, timeAgo } from 'src/utils/format'
 import { ApiHistory } from 'src/features/history/LongRangeTrends'
 import PermissionRolloutCard from './PermissionRolloutCard'
 import { cronView, OVERALL, queueLabel, queueView, webhookView, workerView } from './healthView'
+import { Box, Grid, Table, TableBody, TableCell, TableHead, TableRow, Typography } from 'src/components/ui/muiBridge'
 
 const Th = ({ children, align }) => (
   <TableCell align={align} sx={{ fontFamily: ops.mono, fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.05em', color: ops.mute }}>

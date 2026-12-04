@@ -1,10 +1,8 @@
-import Box from '@mui/material/Box'
-import Chip from '@mui/material/Chip'
-import Typography from '@mui/material/Typography'
 import moment from 'moment'
 import { ops, categoryChipSx } from 'src/styles/opsSurface'
 import { formatOpsDateTime } from 'src/utils/opsDateTime'
 import { clientSurfaceFromRow } from './clientSurface'
+import { Box, Chip, Typography } from 'src/components/ui/muiBridge'
 
 function StatusChip({ status }) {
   if (status == null || status === '') return <Typography sx={{ color: ops.mute }}>—</Typography>

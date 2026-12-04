@@ -1,10 +1,9 @@
 import NextLink from 'next/link'
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import { ops } from 'src/styles/opsSurface'
 import EntityLink from 'src/components/admin/EntityLink'
 import StatusPill from 'src/components/admin/StatusPill'
 import { formatInt, timeAgo } from 'src/utils/format'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 export const LESSON_STATE = {
   live: { label: 'Live', tone: 'live', pulse: true },

@@ -1,5 +1,5 @@
 import React from 'react'
-import { ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
+import { ToggleButton, ToggleButtonGroup, Typography } from 'src/components/ui/muiBridge'
 
 const OPTIONS = [
   { value: 'guest', label: 'Guest' },

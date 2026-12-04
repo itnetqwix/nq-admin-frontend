@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react'
-import { Box, Typography } from '@mui/material'
 import { resolveCmsImageUrl } from 'src/utils/cmsImageUrl'
 import { useMobilePreviewFrame } from './MobilePreviewFrameContext'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 /** Matches mobile BlogPostScreen — hero + WebView body. */
 export default function BlogPostPreview({ form, dark = false }) {

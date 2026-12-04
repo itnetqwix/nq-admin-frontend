@@ -1,8 +1,6 @@
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
-import Skeleton from '@mui/material/Skeleton'
 import { ops } from 'src/styles/opsSurface'
 import AdminEmptyState from 'src/components/admin/AdminEmptyState'
+import { Box, Typography, Skeleton } from 'src/components/ui/muiBridge'
 
 /** Card frame for any chart: title, optional right-hand control, and loading / error / empty states. */
 export default function ChartCard({ title, subtitle, actions, loading, error, empty, emptyText = 'No data for this period', height = 260, children }) {

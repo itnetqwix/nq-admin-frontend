@@ -1,5 +1,4 @@
-import Button from '@mui/material/Button'
-import Stack from '@mui/material/Stack'
+import { Button, Stack } from 'src/components/ui/muiBridge'
 import {
   hasObservabilityLinks,
   logRocketSessionsUrl,

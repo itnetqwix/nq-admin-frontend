@@ -1,21 +1,7 @@
 import React from 'react'
-import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  Alert,
-  Box,
-  Chip,
-  Link,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-  Typography
-} from '@mui/material'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import NextLink from 'next/link'
+import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Chip, Link, Table, TableBody, TableCell, TableHead, TableRow, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
 import {
   BANNERS_PLACEMENT,
   BLOG_PLACEMENT,
@@ -23,6 +9,7 @@ import {
   LEGAL_PLACEMENT,
   TIPS_PLACEMENT
 } from './contentPlacementConfig'
+const ExpandMoreIcon = muiIcon('ExpandMore')
 
 const CONFIG = {
   tips: { rows: TIPS_PLACEMENT, otherHref: '/apps/banners', otherLabel: 'Banners', showPlacementKey: false },

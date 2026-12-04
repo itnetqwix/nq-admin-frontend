@@ -1,31 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import {
-  Box,
-  Button,
-  Chip,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  FormControl,
-  Grid,
-  IconButton,
-  InputLabel,
-  LinearProgress,
-  MenuItem,
-  Pagination,
-  Select,
-  Stack,
-  TextField,
-  Tooltip,
-  Typography
-} from '@mui/material'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
-import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined'
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined'
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import toast from 'react-hot-toast'
@@ -36,6 +9,8 @@ import OpsMetricTile from 'src/components/admin/OpsMetricTile'
 import { ClipPlayDialog, safeImg } from 'src/components/user360/user360Parts'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, Grid, IconButton, InputLabel, LinearProgress, MenuItem, Pagination, Select, Stack, TextField, Tooltip, Typography, useTheme, useMediaQuery } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
 import {
   confirmLibraryClip,
   deleteLibraryClip,
@@ -46,6 +21,10 @@ import {
   presignLibraryClip,
   updateLibraryClip
 } from 'src/services/clipsAdminApi'
+const DeleteOutlineIcon = muiIcon('DeleteOutline')
+const DownloadOutlinedIcon = muiIcon('DownloadOutlined')
+const EditOutlinedIcon = muiIcon('EditOutlined')
+const PlayArrowRoundedIcon = muiIcon('PlayArrowRounded')
 
 const MAX_BYTES = 50 * 1024 * 1024
 const MAX_BATCH = 5

@@ -1,4 +1,4 @@
-import Chip from '@mui/material/Chip'
+import { Chip } from 'src/components/ui/muiBridge'
 
 const MAP = {
   submitted: { label: 'New request', color: 'warning' },

@@ -12,7 +12,10 @@ vi.mock('next/link', () => ({ default: ({ href, children, shallow, scroll, prefe
 vi.mock('react-hot-toast', () => ({ default: { success: vi.fn(), error: vi.fn() } }))
 vi.mock('src/@core/components/icon', () => ({ default: () => <span /> }))
 vi.mock('src/hooks/useAuth', () => ({ useAuth: () => ({ user: { _id: 'me-1' } }), default: () => ({ user: { _id: 'me-1' } }) }))
-vi.mock('@mui/material/useMediaQuery', () => ({ default: () => true })) // desktop layout
+vi.mock('src/components/ui/muiBridge', async () => {
+  const actual = await vi.importActual('src/components/ui/muiBridge')
+  return { ...actual, useMediaQuery: () => true }
+})
 vi.mock('src/layouts/components/AdminPageShell', () => ({
   default: ({ title, actions, children }) => (
     <section>

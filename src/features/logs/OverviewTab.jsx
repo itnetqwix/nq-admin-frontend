@@ -1,10 +1,10 @@
-import { Box, Button, Chip, Grid, Stack, Typography } from '@mui/material'
 import Link from 'next/link'
 import OpsMetricTile from 'src/components/admin/OpsMetricTile'
 import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { ops, categoryChipSx } from 'src/styles/opsSurface'
 import { formatOpsDateTime } from 'src/utils/opsDateTime'
+import { Box, Button, Chip, Grid, Stack, Typography } from 'src/components/ui/muiBridge'
 
 export default function OverviewTab({ summary, jumpTo, router, setDetail }) {
   const kpis = summary?.kpis || {}

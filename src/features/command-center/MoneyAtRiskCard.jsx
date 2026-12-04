@@ -1,10 +1,9 @@
 import NextLink from 'next/link'
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import { ops } from 'src/styles/opsSurface'
 import Money from 'src/components/admin/Money'
 import { formatInt } from 'src/utils/format'
 import { financeLink } from 'src/features/money/financeLinks'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 const ROWS = [
   { key: 'heldMinor', label: 'Held in escrow', hint: 'Waiting for the lesson and clearance', href: financeLink({ tab: 'escrow', status: 'held' }) },

@@ -1,17 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import {
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Divider,
-  Drawer,
-  IconButton,
-  Stack,
-  Typography,
-  Alert
-} from '@mui/material'
-import CloseIcon from '@mui/icons-material/Close'
 import moment from 'moment'
 import toast from 'react-hot-toast'
 import Link from 'next/link'
@@ -20,6 +7,9 @@ import { getAdminBookingDetail, setAdminBookingMediaEngine } from 'src/services/
 import { releaseEscrowHold, refundEscrowHold, refundWalletSession } from 'src/services/financeApi'
 import SessionTimelinePanel from 'src/components/legacy/booking/SessionTimelinePanel'
 import { BookedSession, isCurrentDateBefore } from 'src/utils/utils'
+import { Box, Button, Chip, CircularProgress, Divider, Drawer, IconButton, Stack, Typography, Alert } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const CloseIcon = muiIcon('Close')
 
 function DetailRow({ label, value }) {
   if (value == null || value === '') return null

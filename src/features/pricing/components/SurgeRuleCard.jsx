@@ -1,13 +1,9 @@
-import Box from '@mui/material/Box'
-import IconButton from '@mui/material/IconButton'
-import Stack from '@mui/material/Stack'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
-import DeleteIcon from '@mui/icons-material/Delete'
-import MenuItem from '@mui/material/MenuItem'
 import { ops } from 'src/styles/opsSurface'
 import { fmtMoney, surgeCentsOnSubtotal } from 'src/constants/pricingAdmin'
 import DayOfWeekPicker from './DayOfWeekPicker'
+import { Box, IconButton, Stack, TextField, Typography, MenuItem } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const DeleteIcon = muiIcon('Delete')
 
 /**
  * Shared card chrome for surge time windows and demand rules.

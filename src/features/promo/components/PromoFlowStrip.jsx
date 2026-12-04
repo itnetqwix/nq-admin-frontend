@@ -1,10 +1,7 @@
-import Box from '@mui/material/Box'
-import Chip from '@mui/material/Chip'
 import Link from 'next/link'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
 import { OpsSurfaceCard } from 'src/components/admin'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Chip, Stack, Typography } from 'src/components/ui/muiBridge'
 
 export function PromoFlowStrip() {
   return (

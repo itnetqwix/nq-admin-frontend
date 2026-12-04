@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { Box, Button, Chip, Grid, Stack, Typography } from '@mui/material'
 import OpsMetricTile from 'src/components/admin/OpsMetricTile'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Button, Chip, Grid, Stack, Typography } from 'src/components/ui/muiBridge'
 
 function formatMinor(minor) {
   if (minor == null) return '—'

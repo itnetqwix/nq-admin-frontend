@@ -1,16 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import Box from '@mui/material/Box'
-import Table from '@mui/material/Table'
-import TableBody from '@mui/material/TableBody'
-import TableCell from '@mui/material/TableCell'
-import TableHead from '@mui/material/TableHead'
-import TableRow from '@mui/material/TableRow'
-import Typography from '@mui/material/Typography'
 import ChartCard from 'src/components/admin/charts/ChartCard'
 import { getGrowthPlanNudges } from 'src/services/peopleApi'
 import { ops } from 'src/styles/opsSurface'
 import { formatInt, formatPct } from 'src/utils/format'
 import { planNudgeNote, planNudgeRows } from './planNudgeView'
+import { Box, Table, TableBody, TableCell, TableHead, TableRow, Typography } from 'src/components/ui/muiBridge'
 
 /** Which upgrade prompts get seen, clicked, dismissed and lead to a purchase. */
 export default function PlanNudgeFunnelCard({ days }) {

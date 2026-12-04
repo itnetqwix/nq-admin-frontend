@@ -1,4 +1,3 @@
-import { Box, Button, Grid, Stack, TextField } from '@mui/material'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { useCallback, useEffect, useState } from 'react'
@@ -7,6 +6,7 @@ import { getAuditLogs } from 'src/services/user360Api'
 import moment from 'moment'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import AdminDataTable from 'src/layouts/components/AdminDataTable'
+import { Box, Button, Grid, Stack, TextField } from 'src/components/ui/muiBridge'
 
 export default function AuditLogsPage() {
   const router = useRouter()

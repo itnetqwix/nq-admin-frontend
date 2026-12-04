@@ -1,6 +1,5 @@
+import { Box, alpha, styled } from 'src/components/ui/muiBridge'
 // ** MUI imports
-import Box from '@mui/material/Box'
-import { alpha, styled } from '@mui/material/styles'
 
 const StepperWrapper = styled(Box)(({ theme }) => {
   return {

@@ -1,7 +1,5 @@
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Stack from '@mui/material/Stack'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Button, Stack } from 'src/components/ui/muiBridge'
 
 /**
  * Secondary pill nav inside a main tab — scrollable on narrow screens.

@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router'
-import Button from '@mui/material/Button'
 import Icon from 'src/@core/components/icon'
+import { Button } from 'src/components/ui/muiBridge'
 
 export default function LiveLessonsHistoryLink() {
   const router = useRouter()

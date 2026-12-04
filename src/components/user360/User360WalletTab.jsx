@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
-import { Button, Stack, Typography } from '@mui/material'
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
 import AdminGridContainer from 'src/components/admin/AdminGridContainer'
 import { getFinanceLedger } from 'src/services/financeApi'
+import { Button, Stack, Typography } from 'src/components/ui/muiBridge'
 
 const ledgerCols = [
   { field: 'entry_id', headerName: 'Entry', flex: 1, minWidth: 120 },

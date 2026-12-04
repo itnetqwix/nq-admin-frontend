@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
-import { Box, Typography } from '@mui/material'
 import { useMobilePreviewFrame } from './MobilePreviewFrameContext'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 /** Static CMS page — full WebView (About, Methodology, etc.). */
 export default function StaticPagePreview({ form, dark = false }) {

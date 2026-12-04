@@ -1,7 +1,7 @@
 import NextLink from 'next/link'
-import Box from '@mui/material/Box'
 import { ops } from 'src/styles/opsSurface'
 import { useEntityDrawer } from 'src/features/entity-drawers/EntityDrawerContext'
+import { Box } from 'src/components/ui/muiBridge'
 
 /**
  * Any id or name that has a detail view. Click opens it in the side drawer without leaving the

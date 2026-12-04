@@ -1,6 +1,5 @@
 import * as React from 'react'
-import Dialog from '@mui/material/Dialog'
-import DialogContent from '@mui/material/DialogContent'
+import { Dialog, DialogContent } from 'src/components/ui/muiBridge'
 
 /**
  * Legacy modal wrapper — styled to match the MUI admin theme (no heavy borders).

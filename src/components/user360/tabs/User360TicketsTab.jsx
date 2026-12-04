@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Box, Button, Chip, Stack, Typography } from '@mui/material'
 import toast from 'react-hot-toast'
 import { AdminLoadingState } from 'src/components/admin'
 import { ops } from 'src/styles/opsSurface'
 
 import { SectionShell, EmptyHint, OpsSurfaceCard } from '../user360Shared'
 import { getUserSupportTickets } from 'src/services/user360Api'
+import { Box, Button, Chip, Stack, Typography } from 'src/components/ui/muiBridge'
 
 export default function User360TicketsTab({ userId }) {
   const [loading, setLoading] = useState(true)

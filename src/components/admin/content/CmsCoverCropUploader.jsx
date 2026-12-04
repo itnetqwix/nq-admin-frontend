@@ -1,11 +1,11 @@
 import React, { useCallback, useRef, useState } from 'react'
-import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Slider, Stack, TextField, Typography } from '@mui/material'
 import Cropper from 'react-easy-crop'
 import toast from 'react-hot-toast'
 
 import { presignCmsAsset } from 'src/services/cmsAssetApi'
 import { putPresigned } from 'src/utils/presignedUpload'
 import { resolveCmsImageUrl } from 'src/utils/cmsImageUrl'
+import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Slider, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
 
 async function getCroppedBlob(imageSrc, pixelCrop) {
   const image = await new Promise((resolve, reject) => {

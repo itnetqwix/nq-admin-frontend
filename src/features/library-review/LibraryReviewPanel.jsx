@@ -2,16 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
-import CircularProgress from '@mui/material/CircularProgress'
-import MenuItem from '@mui/material/MenuItem'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
 import AdminEmptyState from 'src/components/admin/AdminEmptyState'
 import StatusPill from 'src/components/admin/StatusPill'
 import { useAdminConfirm } from 'src/components/admin'
+import { Box, Button, Chip, CircularProgress, MenuItem, TextField, Typography } from 'src/components/ui/muiBridge'
 import {
   approveLibrarySubmission,
   getClipPlayUrl,

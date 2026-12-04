@@ -1,13 +1,7 @@
 import { useState } from 'react'
-import Alert from '@mui/material/Alert'
-import AlertTitle from '@mui/material/AlertTitle'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Collapse from '@mui/material/Collapse'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
 import Icon from 'src/@core/components/icon'
 import { formatUserError } from 'src/utils/userFriendlyError'
+import { Alert, AlertTitle, Box, Button, Collapse, Stack, Typography } from 'src/components/ui/muiBridge'
 
 /**
  * Real-user friendly error alert with optional Retry button and collapsible technical details

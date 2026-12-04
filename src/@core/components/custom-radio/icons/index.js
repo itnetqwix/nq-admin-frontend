@@ -1,11 +1,8 @@
 // ** MUI Imports
-import Box from '@mui/material/Box'
-import Grid from '@mui/material/Grid'
-import Radio from '@mui/material/Radio'
-import Typography from '@mui/material/Typography'
 
 // ** Icon Imports
 import Icon from 'src/@core/components/icon'
+import { Box, Grid, Radio, Typography } from 'src/components/ui/muiBridge'
 
 const CustomRadioIcons = props => {
   // ** Props

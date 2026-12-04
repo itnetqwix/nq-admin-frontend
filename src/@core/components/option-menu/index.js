@@ -5,17 +5,13 @@ import { useState } from 'react'
 import Link from 'next/link'
 
 // ** MUI Imports
-import Box from '@mui/material/Box'
-import Menu from '@mui/material/Menu'
-import Divider from '@mui/material/Divider'
-import MenuItem from '@mui/material/MenuItem'
-import IconButton from '@mui/material/IconButton'
 
 // ** Icon Imports
 import Icon from 'src/@core/components/icon'
 
 // ** Hook Import
 import { useSettings } from 'src/@core/hooks/useSettings'
+import { Box, Menu, Divider, MenuItem, IconButton } from 'src/components/ui/muiBridge'
 
 const MenuItemWrapper = ({ children, option }) => {
   if (option.href) {

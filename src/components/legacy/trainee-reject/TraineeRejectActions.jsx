@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField } from '@mui/material'
 import toast from 'react-hot-toast'
 import { approveTraineeAccount, rejectTraineeAccount } from 'src/services/clipsAdminApi'
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField } from 'src/components/ui/muiBridge'
 
 export default function TraineeRejectActions({ userId, status, onUpdated }) {
   const [open, setOpen] = useState(false)

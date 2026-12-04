@@ -1,11 +1,5 @@
-import Alert from '@mui/material/Alert'
-import FormControlLabel from '@mui/material/FormControlLabel'
-import Grid from '@mui/material/Grid'
-import Stack from '@mui/material/Stack'
-import Switch from '@mui/material/Switch'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
 import { AdminPageSection } from 'src/layouts/components/AdminPageShell'
+import { Alert, FormControlLabel, Grid, Stack, Switch, TextField, Typography } from 'src/components/ui/muiBridge'
 
 const DEFAULTS = {
   enabled: false,

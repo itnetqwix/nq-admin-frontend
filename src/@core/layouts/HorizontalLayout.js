@@ -1,9 +1,4 @@
 // ** MUI Imports
-import Fab from '@mui/material/Fab'
-import AppBar from '@mui/material/AppBar'
-import { styled } from '@mui/material/styles'
-import Box from '@mui/material/Box'
-import MuiToolbar from '@mui/material/Toolbar'
 
 // ** Icon Imports
 import Icon from 'src/@core/components/icon'
@@ -20,6 +15,7 @@ import AppBarContent from './components/horizontal/app-bar-content'
 
 // ** Util Import
 import { hexToRGBA } from 'src/@core/utils/hex-to-rgba'
+import { Fab, AppBar, styled, Box, Toolbar as MuiToolbar } from 'src/components/ui/muiBridge'
 
 const HorizontalLayoutWrapper = styled('div')(({ theme }) => ({
   height: '100%',

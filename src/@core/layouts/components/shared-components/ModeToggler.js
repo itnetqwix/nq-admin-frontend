@@ -1,9 +1,8 @@
 // ** MUI Imports
-import IconButton from '@mui/material/IconButton'
-import Tooltip from '@mui/material/Tooltip'
 
 // ** Icon Imports
 import Icon from 'src/@core/components/icon'
+import { IconButton, Tooltip } from 'src/components/ui/muiBridge'
 
 const ModeToggler = props => {
   // ** Props

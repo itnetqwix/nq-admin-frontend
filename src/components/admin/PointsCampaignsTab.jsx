@@ -1,16 +1,11 @@
 import { useCallback, useContext, useEffect, useState } from 'react'
-import Alert from '@mui/material/Alert'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import MenuItem from '@mui/material/MenuItem'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
 
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
 import AdminGridContainer from 'src/components/admin/AdminGridContainer'
 import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
 import { createPointsCampaign, getPointsCampaigns, setPointsCampaignStatus } from 'src/services/referralAdminApi'
+import { Alert, Box, Button, MenuItem, TextField, Typography } from 'src/components/ui/muiBridge'
 
 const fmtWhen = v => (v ? new Date(v).toLocaleString() : '—')
 const toLocalInput = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16)

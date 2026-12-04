@@ -1,5 +1,5 @@
-import Box from '@mui/material/Box'
 import { ops } from 'src/styles/opsSurface'
+import { Box } from 'src/components/ui/muiBridge'
 
 const TONES = {
   success: { bg: ops.successBg, fg: ops.successFg, border: ops.successBorder },

@@ -2,13 +2,11 @@
 import Link from 'next/link'
 
 // ** MUI Imports
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
-import { styled, useTheme } from '@mui/material/styles'
 
 // ** Theme Config Import
 import themeConfig from 'src/configs/themeConfig'
 import Image from 'next/image'
+import { Box, Typography, styled, useTheme } from 'src/components/ui/muiBridge'
 
 const LinkStyled = styled(Link)(({ theme }) => ({
   display: 'flex',

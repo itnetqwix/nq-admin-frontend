@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Alert, Box, Chip, CircularProgress, Grid, Stack, Typography } from '@mui/material'
-import { DataGrid } from '@mui/x-data-grid'
 import moment from 'moment'
+import { Alert, Box, Chip, CircularProgress, Grid, Stack, Typography, DataGrid } from 'src/components/ui/muiBridge'
 import {
   Bar,
   BarChart,

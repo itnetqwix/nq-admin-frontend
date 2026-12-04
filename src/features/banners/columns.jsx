@@ -1,10 +1,11 @@
-import { Box, Chip, IconButton, Stack, Switch, Tooltip, Typography } from '@mui/material'
-import EditIcon from '@mui/icons-material/Edit'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
-import VisibilityIcon from '@mui/icons-material/Visibility'
 import { ops } from 'src/styles/opsSurface'
 import { computeScheduleStatus, scheduleStatusChip } from 'src/components/admin/content/scheduleStatus'
 import { severityChip } from './helpers'
+import { Box, Chip, IconButton, Stack, Switch, Tooltip, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const EditIcon = muiIcon('Edit')
+const DeleteOutlineIcon = muiIcon('DeleteOutline')
+const VisibilityIcon = muiIcon('Visibility')
 
 export function buildBannerColumns({ openEdit, setPreviewRow, requestDelete, handleToggle }) {
   return [

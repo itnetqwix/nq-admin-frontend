@@ -1,18 +1,5 @@
-import {
-  Button,
-  Checkbox,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  FormControlLabel,
-  FormGroup,
-  Stack,
-  Switch,
-  TextField,
-  Typography
-} from '@mui/material'
 import React, { useEffect, useState } from 'react'
+import { Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, FormGroup, Stack, Switch, TextField, Typography } from 'src/components/ui/muiBridge'
 
 const ROLES = ['Trainer', 'Trainee', 'guest']
 export const EMPTY_FLAG = { key: '', description: '', enabled: false, rollout_percent: 100, roles: [] }

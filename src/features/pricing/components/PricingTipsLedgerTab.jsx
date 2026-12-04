@@ -1,10 +1,4 @@
 import { useCallback, useEffect, useState } from 'react'
-import Button from '@mui/material/Button'
-import MenuItem from '@mui/material/MenuItem'
-import Stack from '@mui/material/Stack'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
 import toast from 'react-hot-toast'
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
 import AdminEmptyState from 'src/components/admin/AdminEmptyState'
@@ -13,6 +7,9 @@ import AdminRefreshButton from 'src/components/admin/AdminRefreshButton'
 import { OpsSurfaceCard, useAdminConfirm } from 'src/components/admin'
 import { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { fetchSessionTips, refundSessionTip } from 'src/services/pricingApi'
+import { Button, MenuItem, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const FavoriteBorderIcon = muiIcon('FavoriteBorder')
 
 const money = (minor, currency = 'USD') => {
   try {

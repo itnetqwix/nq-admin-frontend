@@ -1,16 +1,12 @@
 import { useCallback, useMemo } from 'react'
 import { useRouter } from 'next/router'
-import Box from '@mui/material/Box'
-import Drawer from '@mui/material/Drawer'
-import IconButton from '@mui/material/IconButton'
-import Tooltip from '@mui/material/Tooltip'
-import Typography from '@mui/material/Typography'
 import toast from 'react-hot-toast'
 import Icon from 'src/@core/components/icon'
 import { ops } from 'src/styles/opsSurface'
 import { DRAWER_QUERY_KEY, parseDrawerParam, withDrawerQuery } from 'src/lib/drawerParam'
 import { EntityDrawerContext } from './EntityDrawerContext'
 import { ENTITY_DRAWERS, isKnownDrawerType } from './registry'
+import { Box, Drawer, IconButton, Tooltip, Typography } from 'src/components/ui/muiBridge'
 
 /**
  * Mounts once in the layout. The drawer is driven entirely by the `drawer` query param, so it is

@@ -1,8 +1,9 @@
 import React from 'react'
-import { Box, Typography } from '@mui/material'
-import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 import { resolveCmsImageUrl } from 'src/utils/cmsImageUrl'
 import { useMobilePreviewFrame } from './MobilePreviewFrameContext'
+import { Box, Typography } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const ChevronRightIcon = muiIcon('ChevronRight')
 
 /** Matches mobile BlogsScreen list row (88×88 thumb). */
 export default function BlogListCardPreview({ form }) {

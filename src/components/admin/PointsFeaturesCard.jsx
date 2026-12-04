@@ -1,18 +1,9 @@
 import { useCallback, useContext, useEffect, useState } from 'react'
-import Alert from '@mui/material/Alert'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Checkbox from '@mui/material/Checkbox'
-import FormControlLabel from '@mui/material/FormControlLabel'
-import MenuItem from '@mui/material/MenuItem'
-import Slider from '@mui/material/Slider'
-import Switch from '@mui/material/Switch'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
 
 import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
 import { getPointsConfig, getPointsPreview, updatePointsConfig } from 'src/services/referralAdminApi'
+import { Alert, Box, Button, Checkbox, FormControlLabel, MenuItem, Slider, Switch, TextField, Typography } from 'src/components/ui/muiBridge'
 
 // Keep in sync with POINTS_FEATURE_KEYS in nq-backend-main/src/modules/points/pointsFeatureRules.ts
 const FEATURES = [

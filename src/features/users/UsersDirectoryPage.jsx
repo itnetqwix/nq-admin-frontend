@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
-import {
-  Chip,
-  Stack
-} from '@mui/material'
 import NextLink from 'next/link'
 import toast from 'react-hot-toast'
 
@@ -21,6 +17,7 @@ import { getUserMetrics } from 'src/services/peopleApi'
 import { buildUserColumns } from './columns'
 import { pageIds } from './userMetricCells'
 import DirectoryBody from './DirectoryBody'
+import { Chip, Stack } from 'src/components/ui/muiBridge'
 
 
 export default function UsersDirectoryPage() {

@@ -1,10 +1,9 @@
 import NextLink from 'next/link'
-import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import Icon from 'src/@core/components/icon'
 import { ops } from 'src/styles/opsSurface'
 import StatusPill from 'src/components/admin/StatusPill'
 import { formatInt, timeAgo } from 'src/utils/format'
+import { Box, Typography } from 'src/components/ui/muiBridge'
 
 const TONE = { critical: 'danger', warning: 'warning', info: 'info' }
 const BAR = { critical: ops.error, warning: ops.warningFg, info: ops.infoFg }

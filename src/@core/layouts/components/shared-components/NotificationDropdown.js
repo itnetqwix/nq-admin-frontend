@@ -3,16 +3,6 @@ import { useCallback, useEffect, useState, Fragment } from 'react'
 import { useRouter } from 'next/router'
 
 // ** MUI Imports
-import Box from '@mui/material/Box'
-import Badge from '@mui/material/Badge'
-import Button from '@mui/material/Button'
-import CircularProgress from '@mui/material/CircularProgress'
-import IconButton from '@mui/material/IconButton'
-import { styled } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
-import MuiMenu from '@mui/material/Menu'
-import MuiMenuItem from '@mui/material/MenuItem'
-import Typography from '@mui/material/Typography'
 
 // ** Icon Imports
 import Icon from 'src/@core/components/icon'
@@ -24,6 +14,7 @@ import PerfectScrollbarComponent from 'react-perfect-scrollbar'
 import CustomChip from 'src/@core/components/mui/chip'
 import CustomAvatar from 'src/@core/components/mui/avatar'
 import { fetchAdminActionAlerts } from 'src/services/adminAlertsApi'
+import { Box, Badge, Button, CircularProgress, IconButton, styled, useMediaQuery, Menu as MuiMenu, MenuItem as MuiMenuItem, Typography } from 'src/components/ui/muiBridge'
 
 // ** Styled Menu component
 const Menu = styled(MuiMenu)(({ theme }) => ({

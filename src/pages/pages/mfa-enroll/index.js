@@ -1,10 +1,5 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
-import Alert from '@mui/material/Alert'
 import BlankLayout from 'src/@core/layouts/BlankLayout'
 import { useAuth } from 'src/hooks/useAuth'
 import { adminFetch } from 'src/services/http'
@@ -12,6 +7,7 @@ import { readStoredToken } from 'src/utils/authStorage'
 import toast from 'react-hot-toast'
 import { OpsAuthShell } from 'src/components/admin'
 import { ops } from 'src/styles/opsSurface'
+import { Box, Button, TextField, Typography, Alert } from 'src/components/ui/muiBridge'
 
 const MfaEnrollPage = () => {
   const auth = useAuth()

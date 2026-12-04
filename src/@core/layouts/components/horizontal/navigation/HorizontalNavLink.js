@@ -6,13 +6,6 @@ import Link from 'next/link'
 import { useRouter } from 'next/router'
 
 // ** MUI Imports
-import Box from '@mui/material/Box'
-import Chip from '@mui/material/Chip'
-import List from '@mui/material/List'
-import { styled } from '@mui/material/styles'
-import Typography from '@mui/material/Typography'
-import ListItemIcon from '@mui/material/ListItemIcon'
-import MuiListItem from '@mui/material/ListItem'
 
 // ** Third Party Imports
 import clsx from 'clsx'
@@ -28,6 +21,7 @@ import CanViewNavLink from 'src/layouts/components/acl/CanViewNavLink'
 // ** Util Imports
 import { hexToRGBA } from 'src/@core/utils/hex-to-rgba'
 import { handleURLQueries } from 'src/@core/layouts/utils'
+import { Box, Chip, List, styled, Typography, ListItemIcon, ListItem as MuiListItem } from 'src/components/ui/muiBridge'
 
 const ListItem = styled(MuiListItem)(({ theme }) => ({
   width: 'auto',

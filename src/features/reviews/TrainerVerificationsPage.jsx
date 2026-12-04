@@ -1,20 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import {
-  Alert,
-  Avatar,
-  Box,
-  Button,
-  Checkbox,
-  Chip,
-  Divider,
-  Drawer,
-  FormControlLabel,
-  Grid,
-  MenuItem,
-  Stack,
-  TextField,
-  Typography
-} from '@mui/material'
 import moment from 'moment'
 import AdminDataGrid from 'src/components/admin/AdminDataGrid'
 import AdminFilterBar from 'src/components/admin/AdminFilterBar'
@@ -26,6 +10,7 @@ import toast from 'react-hot-toast'
 import Link from 'next/link'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { ops } from 'src/styles/opsSurface'
+import { Alert, Avatar, Box, Button, Checkbox, Chip, Divider, Drawer, FormControlLabel, Grid, MenuItem, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
 import {
   approveTrainerVerification,
   getTrainerVerificationDetail,

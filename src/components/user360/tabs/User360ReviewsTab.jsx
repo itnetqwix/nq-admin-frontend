@@ -1,21 +1,10 @@
-import EventNoteOutlinedIcon from '@mui/icons-material/EventNoteOutlined'
-import {
-  Box,
-  Chip,
-  CircularProgress,
-  Divider,
-  Paper,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow
-} from '@mui/material'
 
 import { SectionShell, EmptyHint, downloadCsv, lessonStatusColor } from '../user360Shared'
 import { renderParty, ReviewRatingsCell } from '../user360Parts'
 import { QueryToolbar, PaginationBar, ToolbarRefreshExport } from '../user360Toolbars'
+import { Box, Chip, CircularProgress, Divider, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from 'src/components/ui/muiBridge'
+import { muiIcon } from 'src/components/ui/icons'
+const EventNoteOutlinedIcon = muiIcon('EventNoteOutlined')
 
 export default function User360ReviewsTab({
   reviews = { items: [], pagination: { page: 1, limit: 20, total: 0 } },
