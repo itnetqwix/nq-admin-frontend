@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
 import Checkbox from '@mui/material/Checkbox'
 import Divider from '@mui/material/Divider'
@@ -15,6 +14,7 @@ import InputAdornment from '@mui/material/InputAdornment'
 import Typography from '@mui/material/Typography'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import CircularProgress from '@mui/material/CircularProgress'
+import Stack from '@mui/material/Stack'
 import Icon from 'src/@core/components/icon'
 import { showAdminMfaNotice } from 'src/configs/adminEnv'
 import * as yup from 'yup'
@@ -24,75 +24,52 @@ import { useAuth } from 'src/hooks/useAuth'
 import BlankLayout from 'src/@core/layouts/BlankLayout'
 import { OpsAuthShell } from 'src/components/admin'
 import AdminGoogleSignIn from 'src/components/admin/AdminGoogleSignIn'
+import AdminErrorAlert from 'src/components/admin/AdminErrorAlert'
 import { ops } from 'src/styles/opsSurface'
 import { isRememberMeEnabled } from 'src/utils/authStorage'
 
 const schema = yup.object().shape({
-  email: yup.string().email().required(),
-  password: yup.string().min(5).required()
+  email: yup
+    .string()
+    .trim()
+    .email('Please enter a valid email address.')
+    .required('Please enter your admin email address.'),
+  password: yup.string().min(5, 'Password must be at least 5 characters.').required('Please enter your password.')
 })
 
 const defaultValues = { password: '', email: '' }
 
 const fieldSx = {
-  bgcolor: 'rgba(15, 23, 42, 0.8)',
-  borderRadius: '12px',
+  bgcolor: 'rgba(15, 23, 42, 0.85)',
+  borderRadius: '11px',
   '& .MuiInputLabel-root': {
     color: '#94A3B8',
     fontSize: '14px',
-    '&.Mui-focused': {
-      color: '#818CF8'
-    },
-    '&.Mui-error': {
-      color: '#F43F5E'
-    }
+    '&.Mui-focused': { color: '#818CF8' },
+    '&.Mui-error': { color: '#F43F5E' }
   },
   '& .MuiOutlinedInput-root': {
-    bgcolor: 'rgba(15, 23, 42, 0.8)',
-    borderRadius: '12px',
+    bgcolor: 'rgba(15, 23, 42, 0.85)',
+    borderRadius: '11px',
     color: '#F8FAFC',
     transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
-    '& fieldset': {
-      borderColor: 'rgba(51, 65, 85, 0.6)',
-      borderWidth: '1px'
-    },
-    '&:hover fieldset': {
-      borderColor: 'rgba(71, 85, 105, 0.85)'
-    },
+    '& fieldset': { borderColor: 'rgba(71, 85, 105, 0.55)', borderWidth: '1px' },
+    '&:hover fieldset': { borderColor: 'rgba(100, 116, 139, 0.85)' },
     '&.Mui-focused fieldset': {
       borderColor: '#6366F1',
       borderWidth: '2px',
       boxShadow: '0 0 0 3px rgba(99, 102, 241, 0.2)'
     },
-    '&.Mui-error fieldset': {
-      borderColor: 'rgba(244, 63, 94, 0.85) !important'
-    }
+    '&.Mui-error fieldset': { borderColor: 'rgba(244, 63, 94, 0.85) !important' }
   },
   '& input': {
     fontSize: '14px',
     lineHeight: '20px',
     py: 1.5,
-    px: 2,
+    px: 1.75,
     color: '#F8FAFC',
     caretColor: '#6366F1',
-    '&::placeholder': {
-      color: '#64748B',
-      opacity: '1 !important',
-      WebkitTextFillColor: '#64748B'
-    },
-    '&::-webkit-input-placeholder': {
-      color: '#64748B',
-      opacity: '1 !important',
-      WebkitTextFillColor: '#64748B'
-    },
-    '&::-moz-placeholder': {
-      color: '#64748B',
-      opacity: '1 !important'
-    },
-    '&:-ms-input-placeholder': {
-      color: '#64748B',
-      opacity: '1 !important'
-    }
+    '&::placeholder': { color: '#64748B', opacity: '1 !important', WebkitTextFillColor: '#64748B' }
   },
   '& input:-webkit-autofill, & input:-webkit-autofill:hover, & input:-webkit-autofill:focus': {
     WebkitBoxShadow: '0 0 0 1000px #0F172A inset !important',
@@ -105,8 +82,9 @@ const fieldSx = {
 const LoginPage = () => {
   const [rememberMe, setRememberMe] = useState(true)
   const [showPassword, setShowPassword] = useState(false)
-  const [formError, setFormError] = useState('')
-  const [googleError, setGoogleError] = useState('')
+  const [capsLockOn, setCapsLockOn] = useState(false)
+  const [formError, setFormError] = useState(null)
+  const [googleError, setGoogleError] = useState(null)
   const auth = useAuth()
 
   useEffect(() => {
@@ -124,108 +102,96 @@ const LoginPage = () => {
   })
 
   const onSubmit = data => {
-    setFormError('')
-    auth.login({ email: data.email, password: data.password, rememberMe }, err => {
-      setFormError(err ?? 'Email or password is invalid')
+    setFormError(null)
+    auth.login({ email: data.email.trim(), password: data.password, rememberMe }, err => {
+      setFormError(err || { status: 401, message: 'Invalid email or password' })
     })
   }
 
   const onGoogle = async (payload, errMsg) => {
-    setGoogleError('')
+    setGoogleError(null)
     if (errMsg) {
       setGoogleError(errMsg)
       return
     }
     if (!payload) return
-    await auth.loginWithGoogle({ ...payload, rememberMe }, err => setGoogleError(err || 'Google sign-in failed'))
+    await auth.loginWithGoogle({ ...payload, rememberMe }, err =>
+      setGoogleError(err || 'Google sign-in could not be completed. Please try again.')
+    )
   }
 
   return (
     <OpsAuthShell
       eyebrow='Sign in'
-      title='Administrator login'
-      subtitle='Continue with Google or your invited admin email. Access is granted by a Super Admin — you cannot create an account here.'
+      title='Welcome back'
+      subtitle='Sign in with Google or your invited NetQwix staff email to continue.'
     >
       <AdminGoogleSignIn onCredential={onGoogle} disabled={auth.loading} />
-      {googleError ? (
-        <Alert
-          severity='error'
-          sx={{
-            mt: 2,
-            borderRadius: '10px',
-            bgcolor: 'rgba(239, 68, 68, 0.12)',
-            border: '1px solid rgba(239, 68, 68, 0.25)',
-            color: '#FCA5A5',
-            fontSize: 13,
-            '& .MuiAlert-icon': { color: '#F87171' }
-          }}
-        >
-          {googleError}
-        </Alert>
-      ) : null}
+      {googleError ? <AdminErrorAlert error={googleError} darkSurface sx={{ mt: 2 }} /> : null}
 
       <Divider sx={{ my: 2.5, '&::before, &::after': { borderColor: 'rgba(255, 255, 255, 0.08)' } }}>
-        <Typography sx={{ fontFamily: ops.mono, fontSize: 11, fontWeight: 600, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.08em', px: 1.5 }}>
-          or email
+        <Typography
+          sx={{
+            fontFamily: ops.mono,
+            fontSize: 11,
+            fontWeight: 600,
+            color: '#64748B',
+            textTransform: 'uppercase',
+            letterSpacing: '0.08em',
+            px: 1.5
+          }}
+        >
+          or continue with email
         </Typography>
       </Divider>
 
       <form noValidate autoComplete='on' onSubmit={handleSubmit(onSubmit)}>
-        {formError ? (
-          <Alert
-            severity='error'
-            sx={{
-              mb: 2.5,
-              borderRadius: '10px',
-              bgcolor: 'rgba(239, 68, 68, 0.12)',
-              border: '1px solid rgba(239, 68, 68, 0.25)',
-              color: '#FCA5A5',
-              fontSize: 13,
-              '& .MuiAlert-icon': { color: '#F87171' }
-            }}
-          >
-            {formError}
-          </Alert>
-        ) : null}
+        {formError ? <AdminErrorAlert error={formError} darkSurface sx={{ mb: 2.5 }} /> : null}
 
-        <FormControl fullWidth sx={{ mb: 2.5 }}>
+        <FormControl fullWidth sx={{ mb: 2.25 }}>
           <Controller
             name='email'
             control={control}
-            rules={{ required: true }}
             render={({ field: { value, onChange, onBlur } }) => (
               <TextField
-                label='Email'
+                label='Work email'
+                type='email'
                 value={value}
                 onBlur={onBlur}
                 onChange={onChange}
+                disabled={auth.loading}
                 error={Boolean(errors.email)}
-                placeholder='admin@netqwix.com'
+                placeholder='name@netqwix.com'
                 autoComplete='username'
                 sx={fieldSx}
               />
             )}
           />
           {errors.email ? (
-            <FormHelperText sx={{ color: '#F43F5E', mx: 0.5, mt: 0.5 }}>{errors.email.message}</FormHelperText>
+            <FormHelperText sx={{ color: '#FDA4AF', mx: 0.5, mt: 0.5 }}>{errors.email.message}</FormHelperText>
           ) : null}
         </FormControl>
 
         <FormControl fullWidth sx={{ mb: 1 }}>
-          <InputLabel htmlFor='auth-login-password' error={Boolean(errors.password)}>
+          <InputLabel
+            htmlFor='auth-login-password'
+            error={Boolean(errors.password)}
+            sx={{ color: '#94A3B8', '&.Mui-focused': { color: '#818CF8' } }}
+          >
             Password
           </InputLabel>
           <Controller
             name='password'
             control={control}
-            rules={{ required: true }}
             render={({ field: { value, onChange, onBlur } }) => (
               <OutlinedInput
                 value={value}
                 onBlur={onBlur}
                 label='Password'
-                placeholder='••••••••••••'
+                placeholder='Enter your password'
                 onChange={onChange}
+                onKeyUp={e => setCapsLockOn(Boolean(e.getModifierState?.('CapsLock')))}
+                disabled={auth.loading}
                 id='auth-login-password'
                 error={Boolean(errors.password)}
                 type={showPassword ? 'text' : 'password'}
@@ -236,9 +202,10 @@ const LoginPage = () => {
                     <IconButton
                       edge='end'
                       size='small'
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
                       onMouseDown={e => e.preventDefault()}
                       onClick={() => setShowPassword(v => !v)}
-                      sx={{ color: '#64748B', '&:hover': { color: '#F1F5F9', bgcolor: 'rgba(255, 255, 255, 0.08)' } }}
+                      sx={{ color: '#94A3B8', '&:hover': { color: '#F8FAFC', bgcolor: 'rgba(255, 255, 255, 0.08)' } }}
                     >
                       <Icon icon={showPassword ? 'mdi:eye-outline' : 'mdi:eye-off-outline'} fontSize={20} />
                     </IconButton>
@@ -248,22 +215,22 @@ const LoginPage = () => {
             )}
           />
           {errors.password ? (
-            <FormHelperText sx={{ color: '#F43F5E', mx: 0.5, mt: 0.5 }}>{errors.password.message}</FormHelperText>
+            <FormHelperText sx={{ color: '#FDA4AF', mx: 0.5, mt: 0.5 }}>{errors.password.message}</FormHelperText>
+          ) : capsLockOn ? (
+            <FormHelperText sx={{ color: '#FBBF24', mx: 0.5, mt: 0.5 }}>Caps Lock is on</FormHelperText>
           ) : null}
         </FormControl>
 
-        <Box sx={{ my: 2.5, display: 'flex', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'space-between', gap: 1 }}>
+        <Box sx={{ my: 2.25, display: 'flex', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'space-between', gap: 1 }}>
           <FormControlLabel
-            label='Remember me (2 weeks)'
+            label='Keep me signed in (14 days)'
             control={
               <Checkbox
                 checked={rememberMe}
+                disabled={auth.loading}
                 onChange={e => setRememberMe(e.target.checked)}
                 size='small'
-                sx={{
-                  color: 'rgba(255, 255, 255, 0.25)',
-                  '&.Mui-checked': { color: '#6366F1' }
-                }}
+                sx={{ color: 'rgba(255, 255, 255, 0.3)', '&.Mui-checked': { color: '#6366F1' } }}
               />
             }
             sx={{ '& .MuiFormControlLabel-label': { fontSize: 13, fontWeight: 500, color: '#94A3B8', userSelect: 'none' } }}
@@ -277,7 +244,6 @@ const LoginPage = () => {
               textDecoration: 'none',
               fontSize: 13,
               fontWeight: 600,
-              transition: 'color 0.15s ease',
               '&:hover': { color: '#A5B4FC', textDecoration: 'underline' }
             }}
           >
@@ -293,73 +259,43 @@ const LoginPage = () => {
           disabled={auth.loading}
           startIcon={auth.loading ? <CircularProgress size={18} sx={{ color: '#FFFFFF' }} /> : null}
           sx={{
-            height: 48,
-            mb: 2.5,
+            height: 46,
             background: 'linear-gradient(135deg, #6366F1 0%, #3B82F6 100%)',
             color: '#FFFFFF',
             fontSize: '14px',
             fontWeight: 600,
             letterSpacing: '-0.01em',
-            borderRadius: '12px',
+            borderRadius: '11px',
             textTransform: 'none',
-            boxShadow: '0 4px 14px 0 rgba(99, 102, 241, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2)',
-            transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+            boxShadow: '0 6px 18px rgba(99, 102, 241, 0.32)',
             '&:hover': {
               background: 'linear-gradient(135deg, #4F46E5 0%, #2563EB 100%)',
-              boxShadow: '0 6px 20px 0 rgba(99, 102, 241, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3)',
-              transform: 'translateY(-1px)'
+              boxShadow: '0 8px 24px rgba(99, 102, 241, 0.45)'
             },
-            '&:active': {
-              transform: 'translateY(0px)',
-              boxShadow: '0 2px 8px 0 rgba(99, 102, 241, 0.4)'
-            },
-            '&.Mui-disabled': {
-              background: 'rgba(255, 255, 255, 0.08)',
-              color: 'rgba(255, 255, 255, 0.35)',
-              boxShadow: 'none'
-            }
+            '&.Mui-disabled': { background: 'rgba(255, 255, 255, 0.08)', color: 'rgba(255, 255, 255, 0.4)' }
           }}
         >
-          {auth.loading ? 'Signing in…' : 'Sign in'}
+          {auth.loading ? 'Signing in…' : 'Sign in to console'}
         </Button>
 
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: 1.25,
-            p: 1.75,
-            borderRadius: '12px',
-            bgcolor: 'rgba(255, 255, 255, 0.03)',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
-            mb: 2
-          }}
-        >
-          <Box sx={{ color: '#818CF8', mt: 0.2, flexShrink: 0, display: 'flex' }}>
-            <Icon icon='mdi:information-outline' fontSize={18} />
-          </Box>
-          <Typography sx={{ fontSize: 12.5, color: '#94A3B8', lineHeight: 1.55 }}>
-            Need access? Ask a Super Admin to invite this email from Roles. Google works on the same
-            invited address — including trainers or trainees who were granted panel access.
-          </Typography>
-        </Box>
-
-        {showAdminMfaNotice() ? (
-          <Alert
-            severity='info'
+        {showAdminMfaNotice ? (
+          <Stack
+            direction='row'
+            spacing={1}
+            alignItems='center'
             sx={{
+              mt: 2.5,
+              p: 1.5,
               borderRadius: '10px',
-              bgcolor: 'rgba(99, 102, 241, 0.1)',
-              border: '1px solid rgba(99, 102, 241, 0.25)',
-              color: '#C7D2FE',
-              fontSize: 12.5,
-              lineHeight: 1.5,
-              '& .MuiAlert-icon': { color: '#818CF8' }
+              bgcolor: 'rgba(99, 102, 241, 0.08)',
+              border: '1px solid rgba(99, 102, 241, 0.2)'
             }}
           >
-            Your organization requires authenticator MFA for the main SuperAdmin only. Invited
-            sub-admins sign in with email and password or Google.
-          </Alert>
+            <Icon icon='mdi:shield-check-outline' fontSize={18} style={{ color: '#818CF8', flexShrink: 0 }} />
+            <Typography sx={{ fontSize: 12, color: '#CBD5E1', lineHeight: 1.45 }}>
+              Two-factor authentication is enforced on this environment. You may be prompted for your 6-digit code.
+            </Typography>
+          </Stack>
         ) : null}
       </form>
     </OpsAuthShell>

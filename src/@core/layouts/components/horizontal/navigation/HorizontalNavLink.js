@@ -60,7 +60,11 @@ const HorizontalNavLink = props => {
   const Wrapper = !hasParent ? List : Fragment
 
   const isNavLinkActive = () => {
-    if (router.pathname === item.path || handleURLQueries(router, item.path)) {
+    if (
+      router.pathname === item.path ||
+      handleURLQueries(router, item.path) ||
+      (Array.isArray(item.matchPaths) && item.matchPaths.includes(router.pathname))
+    ) {
       return true
     } else {
       return false

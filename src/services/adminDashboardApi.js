@@ -1,12 +1,4 @@
-import authConfig from 'src/configs/auth'
-import { requireApiBaseUrl } from 'src/utils/apiBase'
-
-const authHeaders = () => ({
-  'Content-Type': 'application/json',
-  Authorization: `Bearer ${window.localStorage.getItem(authConfig.storageTokenKeyName)}`
-})
-
-const apiUrl = path => `${requireApiBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`
+import { adminFetch } from 'src/services/http'
 
 /** Strip ResponseBuilder wrapper fields from `result` payloads. */
 export function unwrapAdminResult(payload) {
@@ -18,7 +10,7 @@ export function unwrapAdminResult(payload) {
 }
 
 export async function fetchDashboardMetrics() {
-  const res = await fetch(apiUrl('/admin/dashboard-metrics'), { headers: authHeaders() })
+  const res = await adminFetch('/admin/dashboard-metrics')
   const json = await res.json().catch(() => ({}))
   if (!res.ok) {
     throw new Error(json?.error || json?.message || 'Failed to load dashboard metrics')
@@ -27,7 +19,7 @@ export async function fetchDashboardMetrics() {
 }
 
 export async function fetchGlobalCommission() {
-  const res = await fetch(apiUrl('/admin/get-global-commission'), { headers: authHeaders() })
+  const res = await adminFetch('/admin/get-global-commission')
   const json = await res.json().catch(() => ({}))
   if (!res.ok) {
     throw new Error(json?.error || json?.message || 'Failed to load commission')
@@ -40,7 +32,7 @@ export async function fetchGlobalCommission() {
 }
 
 export async function fetchOnlineUsers() {
-  const res = await fetch(apiUrl('/admin/online-users'), { headers: authHeaders() })
+  const res = await adminFetch('/admin/online-users')
   const json = await res.json().catch(() => ({}))
   if (!res.ok) {
     throw new Error(json?.error || json?.message || 'Failed to load online users')

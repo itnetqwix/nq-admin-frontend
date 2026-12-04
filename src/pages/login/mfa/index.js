@@ -6,8 +6,8 @@ import Typography from '@mui/material/Typography'
 import CircularProgress from '@mui/material/CircularProgress'
 import BlankLayout from 'src/@core/layouts/BlankLayout'
 import { useAuth } from 'src/hooks/useAuth'
-import toast from 'react-hot-toast'
 import { OpsAuthShell } from 'src/components/admin'
+import AdminErrorAlert from 'src/components/admin/AdminErrorAlert'
 import { ops } from 'src/styles/opsSurface'
 
 const MfaChallengePage = () => {
@@ -15,23 +15,26 @@ const MfaChallengePage = () => {
   const router = useRouter()
   const [code, setCode] = useState('')
   const [busy, setBusy] = useState(false)
+  const [error, setError] = useState(null)
 
   const submit = (value = code) => {
     const trimmed = String(value || '').trim()
     if (busy || trimmed.length < 6) return
+    setError(null)
     setBusy(true)
     auth.completeTwoFactor(trimmed, err => {
       setBusy(false)
-      toast.error(err || 'Invalid code')
+      setError(err || 'That code is invalid or expired. Please try a fresh 6-digit code.')
     })
   }
 
   return (
     <OpsAuthShell
-      eyebrow='Verification'
-      title='Authenticator code'
-      subtitle='Enter the 6-digit code from your authenticator app, or a recovery code.'
+      eyebrow='Two-Factor Verification'
+      title='Enter authenticator code'
+      subtitle='Open your authenticator app and enter the 6-digit code, or use one of your saved recovery codes.'
     >
+      {error ? <AdminErrorAlert error={error} darkSurface sx={{ mb: 2.5 }} /> : null}
       <form
         onSubmit={e => {
           e.preventDefault()

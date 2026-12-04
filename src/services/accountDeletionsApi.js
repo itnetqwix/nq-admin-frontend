@@ -1,15 +1,4 @@
-import authConfig from 'src/configs/auth'
-import { requireApiBaseUrl } from 'src/utils/apiBase'
-
-const getAuthHeaders = () => {
-  const token = window.localStorage.getItem(authConfig.storageTokenKeyName)
-  return {
-    'Content-Type': 'application/json',
-    Authorization: `Bearer ${token}`
-  }
-}
-
-const apiUrl = path => `${requireApiBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`
+import { adminFetch } from 'src/services/http'
 
 const handleRes = async response => {
   const data = await response.json()
@@ -26,24 +15,21 @@ export const listAccountDeletions = async (query = {}) => {
     if (v != null && v !== '') params.set(k, String(v))
   })
   const qs = params.toString()
-  const url = apiUrl(`/admin/account-deletions${qs ? `?${qs}` : ''}`)
-  const res = await fetch(url, { method: 'GET', headers: getAuthHeaders() })
+  const res = await adminFetch(`/admin/account-deletions${qs ? `?${qs}` : ''}`, { method: 'GET' })
   return handleRes(res)
 }
 
 export const restoreAccountDeletion = async (id, note) => {
-  const res = await fetch(apiUrl(`/admin/account-deletions/${id}/restore`), {
+  const res = await adminFetch(`/admin/account-deletions/${id}/restore`, {
     method: 'POST',
-    headers: getAuthHeaders(),
     body: JSON.stringify({ note: note || undefined })
   })
   return handleRes(res)
 }
 
 export const addAccountDeletionNote = async (id, note) => {
-  const res = await fetch(apiUrl(`/admin/account-deletions/${id}/notes`), {
+  const res = await adminFetch(`/admin/account-deletions/${id}/notes`, {
     method: 'POST',
-    headers: getAuthHeaders(),
     body: JSON.stringify({ note })
   })
   return handleRes(res)

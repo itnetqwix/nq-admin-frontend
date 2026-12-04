@@ -18,7 +18,7 @@ import Link from 'next/link'
 import { useAdminConfirm } from 'src/components/admin'
 import { getAdminBookingDetail, setAdminBookingMediaEngine } from 'src/services/bookingApi'
 import { releaseEscrowHold, refundEscrowHold, refundWalletSession } from 'src/services/financeApi'
-import SessionTimelinePanel from 'src/pages/components/booking/SessionTimelinePanel'
+import SessionTimelinePanel from 'src/components/legacy/booking/SessionTimelinePanel'
 import { BookedSession, isCurrentDateBefore } from 'src/utils/utils'
 
 function DetailRow({ label, value }) {

@@ -34,13 +34,14 @@ export const hasActiveChild = (item, currentURL) => {
       }
     }
     const childPath = child.path
+    const matchPaths = Array.isArray(child.matchPaths) ? child.matchPaths : []
 
-    // Check if the child has a link and is active
+    // Check if the child has a link (or workspace sibling path) and is active
     if (
       child &&
-      childPath &&
       currentURL &&
-      (childPath === currentURL || (currentURL.includes(childPath) && childPath !== '/'))
+      ((childPath && (childPath === currentURL || (currentURL.includes(childPath) && childPath !== '/'))) ||
+        matchPaths.some(p => p === currentURL || (currentURL.startsWith(`${p}/`) && p !== '/')))
     ) {
       return true
     }

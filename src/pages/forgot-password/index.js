@@ -6,8 +6,9 @@ import Typography from '@mui/material/Typography'
 import CircularProgress from '@mui/material/CircularProgress'
 import Icon from 'src/@core/components/icon'
 import BlankLayout from 'src/@core/layouts/BlankLayout'
-import toast from 'react-hot-toast'
+import Alert from '@mui/material/Alert'
 import { OpsAuthShell } from 'src/components/admin'
+import AdminErrorAlert from 'src/components/admin/AdminErrorAlert'
 
 const fieldSx = {
   bgcolor: 'rgba(15, 23, 42, 0.8)',
@@ -80,21 +81,41 @@ const fieldSx = {
 const ForgotPassword = () => {
   const [email, setEmail] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState(null)
+  const [sentMessage, setSentMessage] = useState('')
 
   return (
     <OpsAuthShell
-      eyebrow='Recovery'
-      title='Reset password'
-      subtitle='Only Admin accounts receive a reset link. Enter the email on your admin profile.'
+      eyebrow='Account Recovery'
+      title='Reset your password'
+      subtitle='Enter the email address on your NetQwix admin profile and we will send reset instructions.'
     >
+      {error ? <AdminErrorAlert error={error} darkSurface sx={{ mb: 2.5 }} /> : null}
+      {sentMessage ? (
+        <Alert
+          severity='success'
+          sx={{
+            mb: 2.5,
+            borderRadius: '10px',
+            bgcolor: 'rgba(16, 185, 129, 0.12)',
+            border: '1px solid rgba(16, 185, 129, 0.28)',
+            color: '#A7F3D0',
+            fontSize: 13
+          }}
+        >
+          {sentMessage}
+        </Alert>
+      ) : null}
       <form
         noValidate
         autoComplete='off'
         onSubmit={async e => {
           e.preventDefault()
+          setError(null)
+          setSentMessage('')
           const em = email.trim()
-          if (!em) {
-            toast.error('Email is required')
+          if (!em || !em.includes('@')) {
+            setError('Please enter a valid admin email address.')
             return
           }
           setSubmitting(true)
@@ -106,11 +127,15 @@ const ForgotPassword = () => {
             })
             const data = await res.json().catch(() => ({}))
             if (!res.ok || String(data?.status).toLowerCase() === 'fail') {
-              throw new Error(data?.error || data?.message || 'Request failed')
+              const err = new Error(data?.error || data?.message || 'Unable to send reset email')
+              err.status = res.status
+              throw err
             }
-            toast.success(data?.msg || data?.result?.message || 'Check your email for reset instructions.')
+            setSentMessage(
+              data?.msg || data?.result?.message || 'If that email belongs to an admin account, a reset link is on its way.'
+            )
           } catch (err) {
-            toast.error(err?.message || 'Unable to send reset email')
+            setError(err)
           } finally {
             setSubmitting(false)
           }

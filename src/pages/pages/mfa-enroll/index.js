@@ -7,12 +7,11 @@ import Typography from '@mui/material/Typography'
 import Alert from '@mui/material/Alert'
 import BlankLayout from 'src/@core/layouts/BlankLayout'
 import { useAuth } from 'src/hooks/useAuth'
-import authConfig from 'src/configs/auth'
+import { adminFetch } from 'src/services/http'
+import { readStoredToken } from 'src/utils/authStorage'
 import toast from 'react-hot-toast'
 import { OpsAuthShell } from 'src/components/admin'
 import { ops } from 'src/styles/opsSurface'
-
-const api = process.env.NEXT_PUBLIC_API_BASE_URL
 
 const MfaEnrollPage = () => {
   const auth = useAuth()
@@ -24,8 +23,7 @@ const MfaEnrollPage = () => {
   const [busy, setBusy] = useState(false)
   const [setupError, setSetupError] = useState('')
 
-  const token =
-    typeof window !== 'undefined' ? window.localStorage.getItem(authConfig.storageTokenKeyName) : null
+  const token = readStoredToken()
 
   useEffect(() => {
     if (!auth.bootstrapped) return
@@ -35,10 +33,7 @@ const MfaEnrollPage = () => {
     }
     setBusy(true)
     setSetupError('')
-    fetch(`${api}/user/2fa/totp/setup`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}` }
-    })
+    adminFetch('/user/2fa/totp/setup', { method: 'POST' })
       .then(r => r.json())
       .then(body => {
         const data = body?.data ?? body?.result?.data ?? body?.result
@@ -58,12 +53,8 @@ const MfaEnrollPage = () => {
     e.preventDefault()
     if (!token) return
     setBusy(true)
-    fetch(`${api}/user/2fa/totp/confirm`, {
+    adminFetch('/user/2fa/totp/confirm', {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      },
       body: JSON.stringify({ code: code.trim() })
     })
       .then(r => r.json())

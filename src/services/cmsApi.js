@@ -1,12 +1,4 @@
-import authConfig from 'src/configs/auth'
-import { requireApiBaseUrl } from 'src/utils/apiBase'
-
-const headers = () => ({
-  'Content-Type': 'application/json',
-  Authorization: `Bearer ${window.localStorage.getItem(authConfig.storageTokenKeyName)}`
-})
-
-const api = path => `${requireApiBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`
+import { adminFetch } from 'src/services/http'
 
 const handle = async res => {
   const data = await res.json()
@@ -39,42 +31,33 @@ const qs = query => {
   return s ? `?${s}` : ''
 }
 
-export const getCmsSummary = () => fetch(api('/admin/cms/summary'), { headers: headers() }).then(handle)
+export const getCmsSummary = () => adminFetch('/admin/cms/summary').then(handle)
 
-export const getCmsAssetHealth = () =>
-  fetch(api('/admin/cms/asset-health'), { headers: headers() }).then(handle)
+export const getCmsAssetHealth = () => adminFetch('/admin/cms/asset-health').then(handle)
 
-export const listBanners = (query = {}) =>
-  fetch(api(`/admin/banners${qs(query)}`), { headers: headers() }).then(handle)
+export const listBanners = (query = {}) => adminFetch(`/admin/banners${qs(query)}`).then(handle)
 
 export const createBanner = body =>
-  fetch(api('/admin/banners'), { method: 'POST', headers: headers(), body: JSON.stringify(body) }).then(handle)
+  adminFetch('/admin/banners', { method: 'POST', body: JSON.stringify(body) }).then(handle)
 
 export const updateBanner = (id, body) =>
-  fetch(api(`/admin/banners/${id}`), { method: 'PATCH', headers: headers(), body: JSON.stringify(body) }).then(
-    handle
-  )
+  adminFetch(`/admin/banners/${id}`, { method: 'PATCH', body: JSON.stringify(body) }).then(handle)
 
-export const toggleBanner = id =>
-  fetch(api(`/admin/banners/${id}/toggle`), { method: 'PATCH', headers: headers() }).then(handle)
+export const toggleBanner = id => adminFetch(`/admin/banners/${id}/toggle`, { method: 'PATCH' }).then(handle)
 
-export const deleteBanner = id =>
-  fetch(api(`/admin/banners/${id}`), { method: 'DELETE', headers: headers() }).then(handle)
+export const deleteBanner = id => adminFetch(`/admin/banners/${id}`, { method: 'DELETE' }).then(handle)
 
-export const listTips = (query = {}) =>
-  fetch(api(`/admin/tips${qs(query)}`), { headers: headers() }).then(handle)
+export const listTips = (query = {}) => adminFetch(`/admin/tips${qs(query)}`).then(handle)
 
 export const createTip = body =>
-  fetch(api('/admin/tips'), { method: 'POST', headers: headers(), body: JSON.stringify(body) }).then(handle)
+  adminFetch('/admin/tips', { method: 'POST', body: JSON.stringify(body) }).then(handle)
 
 export const updateTip = (id, body) =>
-  fetch(api(`/admin/tips/${id}`), { method: 'PATCH', headers: headers(), body: JSON.stringify(body) }).then(handle)
+  adminFetch(`/admin/tips/${id}`, { method: 'PATCH', body: JSON.stringify(body) }).then(handle)
 
-export const toggleTip = id =>
-  fetch(api(`/admin/tips/${id}/toggle`), { method: 'PATCH', headers: headers() }).then(handle)
+export const toggleTip = id => adminFetch(`/admin/tips/${id}/toggle`, { method: 'PATCH' }).then(handle)
 
-export const deleteTip = id =>
-  fetch(api(`/admin/tips/${id}`), { method: 'DELETE', headers: headers() }).then(handle)
+export const deleteTip = id => adminFetch(`/admin/tips/${id}`, { method: 'DELETE' }).then(handle)
 
 /* ── Blog / CMS pages ─────────────────────────────────────────────── */
 
@@ -84,7 +67,7 @@ export const listCmsPages = async (query = {}) => {
     if (v !== undefined && v !== null && v !== '') q.set(k, String(v))
   })
   const suffix = q.toString() ? `?${q.toString()}` : ''
-  const envelope = await fetch(api(`/admin/cms/pages${suffix}`), { headers: headers() }).then(handleEnvelope)
+  const envelope = await adminFetch(`/admin/cms/pages${suffix}`).then(handleEnvelope)
   const payload = envelope?.data || {}
   return {
     items: payload.items || [],
@@ -96,96 +79,83 @@ export const listCmsPages = async (query = {}) => {
 }
 
 export const getCmsPage = async id => {
-  const envelope = await fetch(api(`/admin/cms/pages/${id}`), { headers: headers() }).then(handleEnvelope)
+  const envelope = await adminFetch(`/admin/cms/pages/${id}`).then(handleEnvelope)
   return envelope?.data
 }
 
 export const createCmsPage = async body =>
-  fetch(api('/admin/cms/pages'), {
+  adminFetch('/admin/cms/pages', {
     method: 'POST',
-    headers: headers(),
     body: JSON.stringify(body)
   }).then(handleEnvelope)
 
 export const updateCmsPage = async (id, body) =>
-  fetch(api(`/admin/cms/pages/${id}`), {
+  adminFetch(`/admin/cms/pages/${id}`, {
     method: 'PATCH',
-    headers: headers(),
     body: JSON.stringify(body)
   }).then(handleEnvelope)
 
 export const toggleCmsPage = async id =>
-  fetch(api(`/admin/cms/pages/${id}/toggle`), { method: 'PATCH', headers: headers() }).then(handleEnvelope)
+  adminFetch(`/admin/cms/pages/${id}/toggle`, { method: 'PATCH' }).then(handleEnvelope)
 
 export const deleteCmsPage = async id =>
-  fetch(api(`/admin/cms/pages/${id}`), { method: 'DELETE', headers: headers() }).then(handleEnvelope)
+  adminFetch(`/admin/cms/pages/${id}`, { method: 'DELETE' }).then(handleEnvelope)
 
 /* ── FAQ ──────────────────────────────────────────────────────────── */
 
-export const getAdminFaq = async () =>
-  fetch(api('/admin/cms/faq'), { headers: headers() }).then(handleEnvelope)
+export const getAdminFaq = async () => adminFetch('/admin/cms/faq').then(handleEnvelope)
 
 export const publishAdminFaq = async body =>
-  fetch(api('/admin/cms/faq'), {
+  adminFetch('/admin/cms/faq', {
     method: 'PUT',
-    headers: headers(),
     body: JSON.stringify(body)
   }).then(handleEnvelope)
 
 export const saveFaqDraft = async body =>
-  fetch(api('/admin/cms/faq/draft'), {
+  adminFetch('/admin/cms/faq/draft', {
     method: 'PATCH',
-    headers: headers(),
     body: JSON.stringify(body)
   }).then(handleEnvelope)
 
 export const publishFaq = async (body = {}) =>
-  fetch(api('/admin/cms/faq/publish'), {
+  adminFetch('/admin/cms/faq/publish', {
     method: 'POST',
-    headers: headers(),
     body: JSON.stringify(body)
   }).then(handleEnvelope)
 
 export const seedAdminFaq = async (body = {}) =>
-  fetch(api('/admin/cms/faq/seed'), {
+  adminFetch('/admin/cms/faq/seed', {
     method: 'POST',
-    headers: headers(),
     body: JSON.stringify(body)
   }).then(handleEnvelope)
 
 /* ── Legal ────────────────────────────────────────────────────────── */
 
-export const listLegalDocuments = async () =>
-  fetch(api('/admin/cms/legal'), { headers: headers() }).then(handleEnvelope)
+export const listLegalDocuments = async () => adminFetch('/admin/cms/legal').then(handleEnvelope)
 
 export const upsertLegalDocument = async (slug, body) =>
-  fetch(api(`/admin/cms/legal/${slug}`), {
+  adminFetch(`/admin/cms/legal/${slug}`, {
     method: 'PUT',
-    headers: headers(),
     body: JSON.stringify(body)
   }).then(handleEnvelope)
 
 export const saveLegalDraft = async (slug, body) =>
-  fetch(api(`/admin/cms/legal/${slug}/draft`), {
+  adminFetch(`/admin/cms/legal/${slug}/draft`, {
     method: 'PATCH',
-    headers: headers(),
     body: JSON.stringify(body)
   }).then(handleEnvelope)
 
-export const getLegalNotifyCount = async () =>
-  fetch(api('/admin/cms/legal/notify-count'), { headers: headers() }).then(handleEnvelope)
+export const getLegalNotifyCount = async () => adminFetch('/admin/cms/legal/notify-count').then(handleEnvelope)
 
 export const publishLegal = async (slug, body = {}) =>
-  fetch(api(`/admin/cms/legal/${slug}/publish`), {
+  adminFetch(`/admin/cms/legal/${slug}/publish`, {
     method: 'POST',
-    headers: headers(),
     body: JSON.stringify(body)
   }).then(handleEnvelope)
 
 export const seedLegalDocuments = async (body = {}) =>
-  fetch(api('/admin/cms/legal/seed'), {
+  adminFetch('/admin/cms/legal/seed', {
     method: 'POST',
-    headers: headers(),
     body: JSON.stringify(body)
   }).then(handleEnvelope)
 
@@ -204,9 +174,8 @@ export function uploadCmsAsset(file, kind = 'banners', onProgress) {
   // onProgress may be omitted when called as uploadCmsAsset(file, kind)
   const progressCb = typeof onProgress === 'function' ? onProgress : null
 
-  return fetch(api('/admin/cms/asset-presign'), {
+  return adminFetch('/admin/cms/asset-presign', {
     method: 'POST',
-    headers: headers(),
     body: JSON.stringify({
       kind,
       contentType: file.type,

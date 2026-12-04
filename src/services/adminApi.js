@@ -14,6 +14,7 @@
  * admin can quote it to engineering (it is also the `request_id` tag in Sentry).
  */
 import { adminFetch } from 'src/services/http'
+import { friendlyErrorMessage } from 'src/utils/userFriendlyError'
 
 export class AdminApiError extends Error {
   constructor(message, { status = 0, code = 'ERROR', requestId = null, body = null } = {}) {
@@ -23,6 +24,7 @@ export class AdminApiError extends Error {
     this.code = code
     this.requestId = requestId
     this.body = body
+    this.userMessage = friendlyErrorMessage({ message, status, code, requestId, body })
   }
 }
 

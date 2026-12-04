@@ -14,7 +14,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import { ops } from 'src/styles/opsSurface'
 import { formatOpsDateTime } from 'src/utils/opsDateTime'
-import { getUserStorageHistory, setUserStorage } from 'src/services/user360Api'
+import {
+  cancelUserStoragePlan,
+  getUserStorageHistory,
+  releaseUserScheduledChange,
+  resumeUserStoragePlan,
+  setUserStorage
+} from 'src/services/user360Api'
 import { useAdminConfirm } from 'src/components/admin/useAdminConfirm'
 import { OpsSurfaceCard } from './user360Shared'
 import { KeyValueRow } from './user360Parts'
@@ -25,6 +31,12 @@ const PLAN_OPTIONS = [
   { id: 'pro_10gb', label: 'Pro (200 GB)' },
   { id: 'max_25gb', label: 'Max (500 GB)' }
 ]
+
+function hasSubscriptionRenewLabel(storage) {
+  if (!storage?.plan || storage.plan === 'free') return '—'
+  if (storage.billingStatus === 'past_due') return 'Payment failing (grace period)'
+  return storage.stripeSubscriptionId ? 'Auto-renews' : 'Ends on its own (prepaid / comp)'
+}
 
 function formatGb(bytes) {
   if (bytes == null || !Number.isFinite(Number(bytes))) return '—'
@@ -60,6 +72,31 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
     [storage]
   )
 
+  const hasSub = !!storage?.stripeSubscriptionId
+
+  const runLifecycle = async (kind, title, message, run) => {
+    const decision = await confirm({
+      title,
+      message,
+      confirmLabel: kind,
+      variant: 'warning',
+      reasonRequired: true,
+      reasonLabel: 'Why?'
+    })
+    if (!decision?.confirmed || !decision?.reason) return
+    setBusy(true)
+    try {
+      await run(userId, decision.reason)
+      toast.success('Done')
+      onRefresh?.()
+      void loadHistory()
+    } catch (e) {
+      toast.error(e?.message || 'Action failed')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const save = async () => {
     const decision = await confirm({
       title: 'Update Locker & recording?',
@@ -71,15 +108,31 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
     })
     if (!decision?.confirmed || !decision?.reason) return
     setBusy(true)
+    const body = {
+      planId,
+      interval: planId === 'free' ? null : interval,
+      periodEnd: periodEnd || null,
+      syncQuotaFromCatalog: true,
+      sendEmail: planId !== 'free',
+      reason: decision.reason
+    }
     try {
-      await setUserStorage(userId, {
-        planId,
-        interval: planId === 'free' ? null : interval,
-        periodEnd: periodEnd || null,
-        syncQuotaFromCatalog: true,
-        sendEmail: planId !== 'free',
-        reason: decision.reason
-      })
+      try {
+        await setUserStorage(userId, body)
+      } catch (e) {
+        if (e?.code !== 'LIVE_SUBSCRIPTION') throw e
+        // The user pays by card. Setting a plan by hand would be overwritten or double-bill,
+        // so require a second, explicit confirmation to cancel the subscription first.
+        const replace = await confirm({
+          title: 'This user has an active subscription',
+          message:
+            'Continuing cancels their card subscription immediately (no refund) and replaces it with this manual plan.',
+          confirmLabel: 'Cancel subscription and replace',
+          variant: 'error'
+        })
+        if (!replace?.confirmed) return
+        await setUserStorage(userId, { ...body, replaceSubscription: true })
+      }
       toast.success('Locker & recording updated')
       onRefresh?.()
       void loadHistory()
@@ -110,6 +163,14 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
           )}
           {KeyValueRow('Billing', storage?.billingInterval || '—')}
           {KeyValueRow('Stripe sub', storage?.stripeSubscriptionId || '—')}
+          {KeyValueRow('Renewal', storage?.cancelAtPeriodEnd ? 'Cancelling at period end' : hasSubscriptionRenewLabel(storage))}
+          {storage?.scheduledPlan
+            ? KeyValueRow(
+                'Scheduled change',
+                `→ ${storage.scheduledPlan} on ${storage.scheduledAt ? formatOpsDateTime(storage.scheduledAt) : '?'}`
+              )
+            : null}
+          {storage?.disputeStatus ? KeyValueRow('Billing dispute', storage.disputeStatus) : null}
           {KeyValueRow(
             'Last payment',
             storage?.lastInvoiceAmountCents != null
@@ -167,6 +228,61 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
             {busy ? 'Saving…' : 'Save bundle'}
           </Button>
         </Box>
+        {hasSub ? (
+          <Stack direction='row' spacing={1} sx={{ mt: 1.5 }}>
+            {storage?.cancelAtPeriodEnd ? (
+              <Button
+                size='small'
+                variant='outlined'
+                disabled={busy}
+                onClick={() =>
+                  void runLifecycle(
+                    'Resume',
+                    'Resume this subscription?',
+                    'Renewal will continue as normal.',
+                    resumeUserStoragePlan
+                  )
+                }
+              >
+                Resume renewal
+              </Button>
+            ) : (
+              <Button
+                size='small'
+                color='error'
+                variant='outlined'
+                disabled={busy}
+                onClick={() =>
+                  void runLifecycle(
+                    'Cancel',
+                    'Cancel at period end?',
+                    'No refund. They keep the plan until the period ends, then revert to Free (files are kept).',
+                    cancelUserStoragePlan
+                  )
+                }
+              >
+                Cancel at period end
+              </Button>
+            )}
+            {storage?.scheduledPlan ? (
+              <Button
+                size='small'
+                variant='outlined'
+                disabled={busy}
+                onClick={() =>
+                  void runLifecycle(
+                    'Remove change',
+                    'Remove the scheduled plan change?',
+                    'They stay on their current plan at renewal.',
+                    releaseUserScheduledChange
+                  )
+                }
+              >
+                Remove scheduled change
+              </Button>
+            ) : null}
+          </Stack>
+        ) : null}
         {history.length > 0 ? (
           <Box sx={{ mt: 2 }}>
             <Typography sx={{ fontWeight: 600, fontSize: 13, mb: 0.5 }}>Plan change history</Typography>

@@ -1,10 +1,12 @@
 import { AbilityBuilder, Ability } from '@casl/ability'
+import { effectiveAdminPermissions } from 'src/configs/adminRoleMatrix'
 
 export const AppAbility = Ability
 
 /**
- * Admin menu + action rules. If `user.extraInfo.admin_permissions` is missing or empty,
- * admin has full access (`manage all`). Otherwise any key set to `false` removes that ability.
+ * Admin menu + action rules. Mirrors nq-backend-main `resolveAdminPermissions`:
+ * - SuperAdmin / unrestricted admin (`effectiveAdminPermissions(user) === null`) gets `manage all`.
+ * - Restricted admins (built-in role matrix or explicit overrides) are deny-by-default (`=== true`).
  */
 const defineRulesFor = (role, user) => {
   const { can, rules } = new AbilityBuilder(AppAbility)
@@ -13,10 +15,10 @@ const defineRulesFor = (role, user) => {
     return rules
   }
 
-  const p = user?.extraInfo?.admin_permissions
+  const p = effectiveAdminPermissions(user)
   const restricted = p && typeof p === 'object' && Object.keys(p).length > 0
 
-  const ok = key => !restricted || p[key] !== false
+  const ok = key => !restricted || p[key] === true
 
   if (!restricted) {
     can('manage', 'all')
@@ -54,6 +56,7 @@ const defineRulesFor = (role, user) => {
     ['nav_referrals', 'admin-nav-referrals'],
     ['nav_points', 'admin-nav-points'],
     ['nav_platform_health', 'admin-nav-platform-health'],
+    ['nav_integrations', 'admin-nav-integrations'],
     ['nav_growth', 'admin-nav-growth']
   ]
   nav.forEach(([key, subject]) => {
@@ -61,13 +64,13 @@ const defineRulesFor = (role, user) => {
   })
 
   if (ok('nav_user_feedback')) can('read', 'admin-nav-product-feedback')
-  if (ok('nav_kpis') || ok('nav_finance')) can('read', 'admin-nav-kpis')
-  if (ok('nav_feature_flags') || ok('nav_admin_settings')) can('read', 'admin-nav-feature-flags')
+  if (ok('nav_finance') || ok('nav_growth')) can('read', 'admin-nav-kpis')
+  if (ok('nav_admin_settings')) can('read', 'admin-nav-feature-flags')
   if (ok('nav_finance')) can('read', 'admin-nav-package-credits')
   if (ok('nav_trainer_verifications') || ok('nav_trainers')) {
     can('read', 'admin-nav-trainer-verifications')
   }
-  if (ok('nav_failed_jobs') || ok('nav_audit_logs') || ok('nav_ops_logs')) {
+  if (ok('nav_audit_logs') || ok('nav_ops_logs')) {
     can('read', 'admin-nav-failed-jobs')
   }
   if (ok('nav_cms') || ok('nav_cms_overview')) {

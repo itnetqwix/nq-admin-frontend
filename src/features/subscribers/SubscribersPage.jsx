@@ -38,7 +38,8 @@ const STATUS_FILTERS = [
   { value: 'all', label: 'Any status' },
   { value: 'past_due', label: 'Past due' },
   { value: 'canceling', label: 'Cancelling' },
-  { value: 'over_quota', label: 'Over quota' }
+  { value: 'over_quota', label: 'Over quota' },
+  { value: 'disputed', label: 'Billing dispute' }
 ]
 
 function formatGb(bytes) {
@@ -51,6 +52,9 @@ function formatGb(bytes) {
 function StatusChips({ row }) {
   const chips = []
   if (row.billingStatus === 'past_due') chips.push({ label: 'Past due', color: 'error' })
+  if (row.disputeStatus) chips.push({ label: `Dispute: ${row.disputeStatus}`, color: 'error' })
+  if (row.graceEndsAt) chips.push({ label: `Grace ends ${new Date(row.graceEndsAt).toLocaleDateString()}`, color: 'warning' })
+  if (row.scheduledPlan) chips.push({ label: `Moves to ${row.scheduledPlan}`, color: 'info' })
   if (row.cancelAtPeriodEnd && row.plan !== 'free') chips.push({ label: 'Cancelling', color: 'warning' })
   if (row.quotaBytes > 0 && row.usedBytes >= row.quotaBytes) chips.push({ label: 'Over quota', color: 'error' })
   else if (row.usagePct >= 90) chips.push({ label: 'Almost full', color: 'warning' })

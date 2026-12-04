@@ -1,15 +1,4 @@
-import authConfig from 'src/configs/auth'
-import { requireApiBaseUrl } from 'src/utils/apiBase'
-
-const getAuthHeaders = () => {
-  const token = window.localStorage.getItem(authConfig.storageTokenKeyName)
-  return {
-    'Content-Type': 'application/json',
-    Authorization: `Bearer ${token}`
-  }
-}
-
-const apiUrl = path => `${requireApiBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`
+import { adminFetch } from 'src/services/http'
 
 const handleRes = async response => {
   const data = await response.json()
@@ -30,76 +19,55 @@ const qs = query => {
 }
 
 export const listCareerJobs = async (query = {}) => {
-  const res = await fetch(apiUrl(`/admin/careers/jobs${qs(query)}`), {
-    method: 'GET',
-    headers: getAuthHeaders()
-  })
+  const res = await adminFetch(`/admin/careers/jobs${qs(query)}`, { method: 'GET' })
   return handleRes(res)
 }
 
 export const createCareerJob = async body => {
-  const res = await fetch(apiUrl('/admin/careers/jobs'), {
+  const res = await adminFetch('/admin/careers/jobs', {
     method: 'POST',
-    headers: getAuthHeaders(),
     body: JSON.stringify(body)
   })
   return handleRes(res)
 }
 
 export const updateCareerJob = async (id, body) => {
-  const res = await fetch(apiUrl(`/admin/careers/jobs/${id}`), {
+  const res = await adminFetch(`/admin/careers/jobs/${id}`, {
     method: 'PATCH',
-    headers: getAuthHeaders(),
     body: JSON.stringify(body)
   })
   return handleRes(res)
 }
 
 export const toggleCareerJob = async id => {
-  const res = await fetch(apiUrl(`/admin/careers/jobs/${id}/toggle`), {
-    method: 'PATCH',
-    headers: getAuthHeaders()
-  })
+  const res = await adminFetch(`/admin/careers/jobs/${id}/toggle`, { method: 'PATCH' })
   return handleRes(res)
 }
 
 export const deleteCareerJob = async id => {
-  const res = await fetch(apiUrl(`/admin/careers/jobs/${id}`), {
-    method: 'DELETE',
-    headers: getAuthHeaders()
-  })
+  const res = await adminFetch(`/admin/careers/jobs/${id}`, { method: 'DELETE' })
   return handleRes(res)
 }
 
 export const listCareerApplications = async (query = {}) => {
-  const res = await fetch(apiUrl(`/admin/careers/applications${qs(query)}`), {
-    method: 'GET',
-    headers: getAuthHeaders()
-  })
+  const res = await adminFetch(`/admin/careers/applications${qs(query)}`, { method: 'GET' })
   return handleRes(res)
 }
 
 export const getCareerApplication = async id => {
-  const res = await fetch(apiUrl(`/admin/careers/applications/${id}`), {
-    method: 'GET',
-    headers: getAuthHeaders()
-  })
+  const res = await adminFetch(`/admin/careers/applications/${id}`, { method: 'GET' })
   return handleRes(res)
 }
 
 export const updateCareerApplicationStatus = async (id, body) => {
-  const res = await fetch(apiUrl(`/admin/careers/applications/${id}/status`), {
+  const res = await adminFetch(`/admin/careers/applications/${id}/status`, {
     method: 'PATCH',
-    headers: getAuthHeaders(),
     body: JSON.stringify(body)
   })
   return handleRes(res)
 }
 
 export const getCareerApplicationResume = async id => {
-  const res = await fetch(apiUrl(`/admin/careers/applications/${id}/resume`), {
-    method: 'GET',
-    headers: getAuthHeaders()
-  })
+  const res = await adminFetch(`/admin/careers/applications/${id}/resume`, { method: 'GET' })
   return handleRes(res)
 }

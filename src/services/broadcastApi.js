@@ -1,15 +1,4 @@
-import authConfig from 'src/configs/auth'
-import { requireApiBaseUrl } from 'src/utils/apiBase'
-
-const getAuthHeaders = () => {
-  const token = window.localStorage.getItem(authConfig.storageTokenKeyName)
-  return {
-    'Content-Type': 'application/json',
-    Authorization: `Bearer ${token}`
-  }
-}
-
-const apiUrl = path => `${requireApiBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`
+import { adminFetch } from 'src/services/http'
 
 const handleRes = async response => {
   const data = await response.json().catch(() => ({}))
@@ -29,41 +18,30 @@ export const listBroadcasts = async (query = {}) => {
     if (v != null && v !== '') params.set(k, String(v))
   })
   const qs = params.toString()
-  const url = apiUrl(`/admin/broadcasts${qs ? `?${qs}` : ''}`)
-  const res = await fetch(url, { method: 'GET', headers: getAuthHeaders() })
+  const res = await adminFetch(`/admin/broadcasts${qs ? `?${qs}` : ''}`, { method: 'GET' })
   return handleRes(res)
 }
 
 export const getBroadcastById = async id => {
-  const res = await fetch(apiUrl(`/admin/broadcasts/${id}`), {
-    method: 'GET',
-    headers: getAuthHeaders()
-  })
+  const res = await adminFetch(`/admin/broadcasts/${id}`, { method: 'GET' })
   return handleRes(res)
 }
 
 export const createBroadcast = async body => {
-  const res = await fetch(apiUrl('/admin/broadcasts'), {
+  const res = await adminFetch('/admin/broadcasts', {
     method: 'POST',
-    headers: getAuthHeaders(),
     body: JSON.stringify(body)
   })
   return handleRes(res)
 }
 
 export const resendBroadcast = async id => {
-  const res = await fetch(apiUrl(`/admin/broadcasts/${id}/resend`), {
-    method: 'POST',
-    headers: getAuthHeaders()
-  })
+  const res = await adminFetch(`/admin/broadcasts/${id}/resend`, { method: 'POST' })
   return handleRes(res)
 }
 
 export const deleteBroadcast = async id => {
-  const res = await fetch(apiUrl(`/admin/broadcasts/${id}`), {
-    method: 'DELETE',
-    headers: getAuthHeaders()
-  })
+  const res = await adminFetch(`/admin/broadcasts/${id}`, { method: 'DELETE' })
   return handleRes(res)
 }
 
@@ -73,7 +51,6 @@ export const getRecipientPreviewCount = async (query = {}) => {
     if (v != null && v !== '') params.set(k, String(v))
   })
   const qs = params.toString()
-  const url = apiUrl(`/admin/broadcasts/preview-count${qs ? `?${qs}` : ''}`)
-  const res = await fetch(url, { method: 'GET', headers: getAuthHeaders() })
+  const res = await adminFetch(`/admin/broadcasts/preview-count${qs ? `?${qs}` : ''}`, { method: 'GET' })
   return handleRes(res)
 }

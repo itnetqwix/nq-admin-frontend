@@ -1,6 +1,6 @@
 import { Box, Button, Chip, CircularProgress, Stack, Typography } from '@mui/material'
 import Link from 'next/link'
-import MModal from 'src/pages/components/modal/Modal'
+import MModal from 'src/components/legacy/modal/Modal'
 
 export default function UserQuickPreviewModal({ open, handleClose, loading, user360Data, userId }) {
   const identity = user360Data?.overview?.identity || {}

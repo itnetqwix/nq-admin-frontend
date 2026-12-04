@@ -22,6 +22,7 @@ export const ACL_ROUTE_SUBJECTS = {
   '/apps/ops': 'admin-nav-ops-logs',
   '/apps/call-diagnostics': 'admin-nav-call-diagnostics',
   '/apps/live-lessons': 'admin-nav-call-diagnostics',
+  '/apps/live-lessons/history': 'admin-nav-call-diagnostics',
   '/apps/alerts': 'admin-nav-alerts',
   '/apps/system-health': 'admin-nav-platform-health',
   '/apps/failed-jobs': 'admin-nav-failed-jobs',
@@ -51,6 +52,8 @@ export const ACL_ROUTE_SUBJECTS = {
   '/apps/clip-taxonomy': 'admin-nav-clip-taxonomy',
   '/apps/library-submissions': 'admin-nav-library-submissions',
   '/apps/platform-health': 'admin-nav-platform-health',
+  '/apps/integrations': 'admin-nav-integrations',
+  '/apps/settings': 'admin-nav-home',
   '/apps/admin-roles': 'admin-nav-admin-settings'
 }
 

@@ -1,23 +1,11 @@
-import authConfig from 'src/configs/auth'
-import { requireApiBaseUrl } from 'src/utils/apiBase'
-
-const getAuthHeaders = () => {
-  const token = window.localStorage.getItem(authConfig.storageTokenKeyName)
-  return {
-    'Content-Type': 'application/json',
-    Authorization: `Bearer ${token}`
-  }
-}
-
-const apiUrl = path => `${requireApiBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`
+import { adminFetch } from 'src/services/http'
 
 /**
  * @param {{ kind: 'banners'|'tips'|'pages', fileName: string, contentType: string, fileSizeBytes: number }} body
  */
 export async function presignCmsAsset(body) {
-  const res = await fetch(apiUrl('/admin/cms/asset-presign'), {
+  const res = await adminFetch('/admin/cms/asset-presign', {
     method: 'POST',
-    headers: getAuthHeaders(),
     body: JSON.stringify(body)
   })
   const data = await res.json()

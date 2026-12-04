@@ -7,7 +7,7 @@ import {
   DialogTitle,
   Typography
 } from '@mui/material'
-import SessionTimelinePanel from 'src/pages/components/booking/SessionTimelinePanel'
+import SessionTimelinePanel from 'src/components/legacy/booking/SessionTimelinePanel'
 
 export default function LessonTimelineDialog({ open, bookingId, onClose }) {
   return (

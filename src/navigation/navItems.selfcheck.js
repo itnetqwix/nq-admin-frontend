@@ -1,5 +1,5 @@
 /**
- * Sidebar must list every real admin app page (not login/404/detail).
+ * Sidebar + workspace tab config must reach every real admin app page (not login/404/detail).
  * Run: node src/navigation/navItems.selfcheck.js
  */
 const fs = require('fs')
@@ -11,6 +11,8 @@ function assert(cond, msg) {
 
 const root = __dirname
 const nav = fs.readFileSync(path.join(root, 'navItems.js'), 'utf8')
+const workspaces = fs.readFileSync(path.join(root, 'workspaces.js'), 'utf8')
+const combinedNav = `${nav}\n${workspaces}`
 const vertical = fs.readFileSync(path.join(root, 'vertical/index.js'), 'utf8')
 const horizontal = fs.readFileSync(path.join(root, 'horizontal/index.js'), 'utf8')
 const acl = fs.readFileSync(path.join(root, '../configs/acl.js'), 'utf8')
@@ -69,10 +71,10 @@ const required = [
 ]
 
 for (const p of required) {
-  assert(nav.includes(`'${p}'`), `sidebar missing ${p}`)
+  assert(combinedNav.includes(`'${p}'`), `sidebar/workspaces missing ${p}`)
 }
 
-assert(nav.includes('Admin roles'), 'Invite sub-admins lives on Admin roles — must be in the sidebar')
+assert(combinedNav.includes('Admin roles'), 'Invite sub-admins lives on Admin roles — must be in navigation')
 assert(acl.includes('admin-nav-admin-settings'), 'acl.js must grant Admin roles')
 assert(acl.includes('admin-nav-users-directory'), 'acl.js must grant Users directory')
 assert(subjects.includes("'/apps/careers'"), 'aclRouteSubjects must map Careers')

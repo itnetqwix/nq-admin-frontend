@@ -1,13 +1,4 @@
-import authConfig from 'src/configs/auth'
-import { getApiBaseUrl } from 'src/utils/apiBase'
-
-const headers = () => {
-  const token = window.localStorage.getItem(authConfig.storageTokenKeyName)
-  return {
-    Authorization: `Bearer ${token}`,
-    'Content-Type': 'application/json'
-  }
-}
+import { adminFetch } from 'src/services/http'
 
 /** Server-paginated unified user directory (trainers + trainees). */
 export async function listUsers({
@@ -26,8 +17,6 @@ export async function listUsers({
   max_sessions = '',
   kyc = ''
 } = {}) {
-  const base = getApiBaseUrl()
-  if (!base) throw new Error('API base URL is not configured')
   const params = new URLSearchParams()
   params.set('page', String(page))
   params.set('limit', String(limit))
@@ -43,7 +32,7 @@ export async function listUsers({
   if (min_sessions !== '' && min_sessions != null) params.set('min_sessions', String(min_sessions))
   if (max_sessions !== '' && max_sessions != null) params.set('max_sessions', String(max_sessions))
   if (kyc) params.set('kyc', kyc)
-  const res = await fetch(`${base}/admin/users?${params.toString()}`, { headers: headers() })
+  const res = await adminFetch(`/admin/users?${params.toString()}`)
   const data = await res.json()
   if (!res.ok || data?.status === 'fail') {
     throw new Error(data?.error || data?.message || 'Failed to load users')
@@ -59,12 +48,9 @@ export async function listUsers({
 }
 
 export async function updateTrainerCommission(payload) {
-  const base = getApiBaseUrl()
-  if (!base) throw new Error('API base URL is not configured')
   const trainerId = payload.trainer_id
-  const res = await fetch(`${base}/admin/users/${trainerId}/commission`, {
+  const res = await adminFetch(`/admin/users/${trainerId}/commission`, {
     method: 'PUT',
-    headers: headers(),
     body: JSON.stringify(payload)
   })
   const data = await res.json().catch(() => ({}))
@@ -75,11 +61,8 @@ export async function updateTrainerCommission(payload) {
 }
 
 export async function updateTrainerStatus(trainerId, status) {
-  const base = getApiBaseUrl()
-  if (!base) throw new Error('API base URL is not configured')
-  const res = await fetch(`${base}/admin/users/${trainerId}/status`, {
+  const res = await adminFetch(`/admin/users/${trainerId}/status`, {
     method: 'PATCH',
-    headers: headers(),
     body: JSON.stringify({ status })
   })
   const data = await res.json().catch(() => ({}))
@@ -90,11 +73,7 @@ export async function updateTrainerStatus(trainerId, status) {
 }
 
 export async function deleteUser(userId) {
-  const base = getApiBaseUrl()
-  const res = await fetch(`${base}/admin/users/${userId}`, {
-    method: 'DELETE',
-    headers: headers()
-  })
+  const res = await adminFetch(`/admin/users/${userId}`, { method: 'DELETE' })
   const data = await res.json()
   if (!res.ok || data?.status === 'fail') {
     throw new Error(data?.error || 'Unable to delete user')

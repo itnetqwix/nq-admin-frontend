@@ -1,4 +1,6 @@
 import Box from '@mui/material/Box'
+import Chip from '@mui/material/Chip'
+import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import Image from 'next/image'
 import Icon from 'src/@core/components/icon'
@@ -7,460 +9,307 @@ import { ops } from 'src/styles/opsSurface'
 
 const HIGHLIGHTS = [
   {
-    icon: 'mdi:account-group-outline',
-    title: 'People & Access Control',
-    body: 'Manage trainers, trainees, and fine-grained role permissions.',
-    color: '#60A5FA',
-    bg: 'rgba(59, 130, 246, 0.12)',
-    border: 'rgba(59, 130, 246, 0.25)'
+    icon: 'mdi:shield-lock-outline',
+    title: 'Role-Based Access & MFA',
+    body: 'Granular permissions, trusted device controls, and audited admin sessions.'
   },
   {
-    icon: 'mdi:chart-timeline-variant-shimmer',
-    title: 'Live Desk Operations',
-    body: 'Real-time telemetry, active lessons, tickets, and session metrics.',
-    color: '#34D399',
-    bg: 'rgba(16, 185, 129, 0.12)',
-    border: 'rgba(16, 185, 129, 0.25)'
+    icon: 'mdi:broadcast',
+    title: 'Live Operations Desk',
+    body: 'Real-time lessons, alerts, finance ledger, and incident diagnostics in one console.'
   },
   {
-    icon: 'mdi:shield-check-outline',
-    title: 'Audit & Compliance',
-    body: 'Immutable activity logs, IP tracking, and enterprise RBAC.',
-    color: '#A78BFA',
-    bg: 'rgba(139, 92, 246, 0.12)',
-    border: 'rgba(139, 92, 246, 0.25)'
-  },
-  {
-    icon: 'mdi:lightning-bolt-outline',
-    title: 'High-Velocity Match Desk',
-    body: 'Edge-accelerated scheduling, auto-sync, and sub-second latency.',
-    color: '#FBBF24',
-    bg: 'rgba(245, 158, 11, 0.12)',
-    border: 'rgba(245, 158, 11, 0.25)'
+    icon: 'mdi:clipboard-check-outline',
+    title: 'Full Audit Trail',
+    body: 'Every sensitive action is logged with actor, timestamp, and request reference.'
   }
 ]
 
+function detectEnvLabel() {
+  const url = String(process.env.NEXT_PUBLIC_API_BASE_URL || '').toLowerCase()
+  if (url.includes('localhost') || url.includes('127.0.0.1')) return { label: 'Local Dev', color: '#F59E0B' }
+  if (url.includes('staging') || url.includes('.online')) return { label: 'Staging', color: '#38BDF8' }
+  return { label: 'Production', color: '#10B981' }
+}
+
 export default function OpsAuthShell({
-  eyebrow = 'Admin',
+  eyebrow = 'Admin Console',
   title,
   subtitle,
   children,
-  footerNote = 'Restricted · invite only'
+  footerNote = 'Invite-only · Protected by role-based access control'
 }) {
+  const env = detectEnvLabel()
+
   return (
     <Box
       sx={{
         minHeight: '100dvh',
         display: 'flex',
         flexDirection: { xs: 'column', lg: 'row' },
-        bgcolor: '#080B11',
+        bgcolor: '#090D16',
+        color: '#F8FAFC',
         position: 'relative',
-        overflow: 'hidden'
+        overflowX: 'hidden'
       }}
     >
-      {/* Background Ambient Glow & Grid Layer across entire viewport */}
+      {/* Subtle ambient background */}
       <Box
         sx={{
-          position: 'absolute',
+          position: 'fixed',
           inset: 0,
-          backgroundImage: `
-            radial-gradient(ellipse 70% 50% at 20% 15%, rgba(99, 102, 241, 0.14), transparent 70%),
-            radial-gradient(ellipse 60% 45% at 80% 85%, rgba(59, 130, 246, 0.12), transparent 65%),
-            radial-gradient(ellipse 50% 40% at 50% 100%, rgba(16, 185, 129, 0.08), transparent 60%)
-          `,
-          pointerEvents: 'none',
-          zIndex: 0
-        }}
-      />
-      <Box
-        sx={{
-          position: 'absolute',
-          inset: 0,
-          backgroundImage: `
-            linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px)
-          `,
-          backgroundSize: '36px 36px',
-          maskImage: 'radial-gradient(ellipse 85% 75% at 50% 50%, #000 40%, transparent 100%)',
+          backgroundImage:
+            'radial-gradient(ellipse 65% 45% at 15% 15%, rgba(99, 102, 241, 0.14), transparent 70%), radial-gradient(ellipse 55% 45% at 85% 85%, rgba(56, 189, 248, 0.08), transparent 65%)',
           pointerEvents: 'none',
           zIndex: 0
         }}
       />
 
-      {/* Left Showcase Pane (Desktop >= 1024px) */}
+      {/* Left Enterprise Showcase Pane (Desktop >= lg) */}
       <Box
         sx={{
           display: { xs: 'none', lg: 'flex' },
-          flex: { lg: '1 1 52%', xl: '1 1 55%' },
+          flex: '1 1 52%',
           flexDirection: 'column',
           justifyContent: 'space-between',
           p: { lg: 6, xl: 8 },
           position: 'relative',
           zIndex: 1,
-          borderRight: '1px solid rgba(255, 255, 255, 0.06)'
+          borderRight: '1px solid rgba(255, 255, 255, 0.07)'
         }}
       >
-        {/* Brand Header */}
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2.5 }}>
-          <Image
-            width={145}
-            height={36}
-            src='/images/netquix_logo.png'
-            alt='NetQwix'
-            style={{ objectFit: 'contain', objectPosition: 'left center', filter: 'brightness(1.15)' }}
-            priority
-          />
-          <Box
-            sx={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 1,
-              px: 1.5,
-              py: 0.45,
-              borderRadius: '999px',
-              bgcolor: 'rgba(255, 255, 255, 0.04)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              backdropFilter: 'blur(12px)'
-            }}
-          >
+        {/* Brand + Environment */}
+        <Stack direction='row' alignItems='center' justifyContent='space-between' spacing={2}>
+          <Stack direction='row' alignItems='center' spacing={1.5}>
             <Box
               sx={{
-                position: 'relative',
+                width: 40,
+                height: 40,
+                borderRadius: '11px',
+                bgcolor: 'rgba(255, 255, 255, 0.06)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                width: 8,
-                height: 8
+                overflow: 'hidden'
               }}
             >
-              <Box
-                sx={{
-                  position: 'absolute',
-                  width: '100%',
-                  height: '100%',
-                  borderRadius: '50%',
-                  bgcolor: ops.live,
-                  opacity: 0.75,
-                  animation: 'radarPing 2s cubic-bezier(0, 0, 0.2, 1) infinite',
-                  '@keyframes radarPing': {
-                    '0%': { transform: 'scale(1)', opacity: 0.8 },
-                    '75%, 100%': { transform: 'scale(2.6)', opacity: 0 }
-                  }
-                }}
-              />
-              <Box
-                sx={{
-                  width: 6,
-                  height: 6,
-                  borderRadius: '50%',
-                  bgcolor: ops.live,
-                  boxShadow: `0 0 8px ${ops.live}`
-                }}
-              />
+              <Image src='/images/logo.png' alt={themeConfig.templateName} width={28} height={28} />
             </Box>
-            <Typography
-              sx={{
-                fontFamily: ops.mono,
-                fontSize: 11,
-                fontWeight: 600,
-                color: 'rgba(255,255,255,0.9)',
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase'
-              }}
-            >
-              Match Desk
-            </Typography>
-          </Box>
-        </Box>
+            <Box>
+              <Typography sx={{ fontWeight: 700, fontSize: 17, letterSpacing: '-0.02em', color: '#F8FAFC', lineHeight: 1.2 }}>
+                {themeConfig.templateName}
+              </Typography>
+              <Typography sx={{ fontFamily: ops.mono, fontSize: 10.5, color: '#94A3B8', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                Operations Console
+              </Typography>
+            </Box>
+          </Stack>
 
-        {/* Center Hero Content */}
-        <Box sx={{ maxWidth: 580, my: 'auto', py: 4 }}>
-          <Box
+          <Chip
+            size='small'
+            label={env.label}
             sx={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 1,
-              px: 1.5,
-              py: 0.5,
-              borderRadius: '999px',
-              bgcolor: 'rgba(99, 102, 241, 0.12)',
-              border: '1px solid rgba(99, 102, 241, 0.25)',
-              mb: 2.5
+              height: 24,
+              fontSize: 11,
+              fontWeight: 600,
+              color: env.color,
+              bgcolor: 'rgba(255,255,255,0.04)',
+              border: `1px solid ${env.color}44`
             }}
-          >
-            <Typography
-              sx={{
-                fontFamily: ops.mono,
-                fontSize: 11,
-                fontWeight: 600,
-                color: '#818CF8',
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em'
-              }}
-            >
-              {eyebrow} Console
-            </Typography>
-          </Box>
+          />
+        </Stack>
 
+        {/* Hero Copy + Pillars */}
+        <Box sx={{ maxWidth: 500, my: 'auto', py: 5 }}>
           <Typography
             sx={{
-              fontFamily: ops.scoreboard,
+              fontFamily: ops.mono,
+              fontSize: 11,
+              fontWeight: 600,
+              color: '#818CF8',
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              mb: 1.5
+            }}
+          >
+            Enterprise Administration
+          </Typography>
+          <Typography
+            variant='h3'
+            sx={{
               fontWeight: 700,
-              fontSize: { lg: 38, xl: 46 },
-              letterSpacing: '-0.025em',
-              lineHeight: 1.12,
-              color: '#FFFFFF',
+              fontSize: { lg: 34, xl: 38 },
+              lineHeight: 1.15,
+              letterSpacing: '-0.03em',
+              color: '#F8FAFC',
               mb: 2
             }}
           >
-            {themeConfig.templateName} Operations
+            Run NetQwix operations with clarity and control.
+          </Typography>
+          <Typography sx={{ fontSize: 15, color: '#94A3B8', lineHeight: 1.65, mb: 4.5 }}>
+            Unified access to users, live lessons, finance ledger, support queues, content, and system security.
           </Typography>
 
-          <Typography
-            sx={{
-              fontSize: 15,
-              color: '#94A3B8',
-              lineHeight: 1.65,
-              mb: 4,
-              maxWidth: 500
-            }}
-          >
-            Sign in with an authorized administrator email. Secure session management, real-time diagnostic telemetry,
-            and RBAC enforcement.
-          </Typography>
-
-          {/* Feature Highlights: 2x2 Grid Layout with Glassmorphism */}
-          <Box
-            sx={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(2, 1fr)',
-              gap: 2.25
-            }}
-          >
-            {HIGHLIGHTS.map(h => (
-              <Box
-                key={h.title}
+          <Stack spacing={2.25}>
+            {HIGHLIGHTS.map(item => (
+              <Stack
+                key={item.title}
+                direction='row'
+                spacing={2}
+                alignItems='flex-start'
                 sx={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 1.25,
-                  p: 2.25,
-                  borderRadius: '14px',
-                  bgcolor: 'rgba(15, 23, 42, 0.5)',
-                  border: '1px solid rgba(255, 255, 255, 0.07)',
-                  backdropFilter: 'blur(12px)',
-                  transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
-                  '&:hover': {
-                    bgcolor: 'rgba(30, 41, 59, 0.6)',
-                    borderColor: 'rgba(99, 102, 241, 0.35)',
-                    transform: 'translateY(-2px)',
-                    boxShadow: '0 12px 24px -10px rgba(0, 0, 0, 0.5)'
-                  }
+                  p: 2,
+                  borderRadius: '12px',
+                  bgcolor: 'rgba(255, 255, 255, 0.025)',
+                  border: '1px solid rgba(255, 255, 255, 0.06)'
                 }}
               >
                 <Box
                   sx={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: '10px',
+                    width: 36,
+                    height: 36,
+                    borderRadius: '9px',
+                    bgcolor: 'rgba(99, 102, 241, 0.14)',
+                    border: '1px solid rgba(99, 102, 241, 0.25)',
+                    color: '#A5B4FC',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    bgcolor: h.bg,
-                    border: `1px solid ${h.border}`,
-                    color: h.color,
-                    flexShrink: 0
+                    flexShrink: 0,
+                    mt: 0.25
                   }}
                 >
-                  <Icon icon={h.icon} fontSize={20} />
+                  <Icon icon={item.icon} fontSize={19} />
                 </Box>
                 <Box>
-                  <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: '#FFFFFF', mb: 0.35, letterSpacing: '-0.01em' }}>
-                    {h.title}
+                  <Typography sx={{ fontWeight: 600, fontSize: 14, color: '#F1F5F9', mb: 0.35 }}>
+                    {item.title}
                   </Typography>
-                  <Typography sx={{ fontSize: 12.5, color: '#94A3B8', lineHeight: 1.5 }}>
-                    {h.body}
-                  </Typography>
+                  <Typography sx={{ fontSize: 13, color: '#94A3B8', lineHeight: 1.5 }}>{item.body}</Typography>
                 </Box>
-              </Box>
+              </Stack>
             ))}
-          </Box>
+          </Stack>
         </Box>
 
-        {/* Footer Security Badge */}
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            pt: 3,
-            borderTop: '1px solid rgba(255, 255, 255, 0.08)'
-          }}
-        >
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-            <Box
-              sx={{
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: 8,
-                height: 8
-              }}
-            >
-              <Box
-                sx={{
-                  position: 'absolute',
-                  width: '100%',
-                  height: '100%',
-                  borderRadius: '50%',
-                  bgcolor: ops.live,
-                  opacity: 0.75,
-                  animation: 'radarPing 2s cubic-bezier(0, 0, 0.2, 1) infinite'
-                }}
-              />
-              <Box
-                sx={{
-                  width: 6,
-                  height: 6,
-                  borderRadius: '50%',
-                  bgcolor: ops.live,
-                  boxShadow: `0 0 6px ${ops.live}`
-                }}
-              />
-            </Box>
-            <Typography sx={{ fontFamily: ops.mono, fontSize: 11.5, fontWeight: 500, color: '#94A3B8', letterSpacing: '0.04em' }}>
-              System Status: Operational
-            </Typography>
-          </Box>
-          <Typography sx={{ fontFamily: ops.mono, fontSize: 11.5, color: 'rgba(255, 255, 255, 0.45)' }}>
-            {footerNote}
-          </Typography>
-        </Box>
+        {/* Footer */}
+        <Typography sx={{ fontSize: 12, color: '#64748B' }}>
+          © {new Date().getFullYear()} {themeConfig.templateName}. Internal staff access only.
+        </Typography>
       </Box>
 
-      {/* Right Auth Card Area (Responsive full on mobile, split on desktop) */}
+      {/* Right Auth Form Pane */}
       <Box
         sx={{
-          flex: { xs: '1 1 100%', lg: '1 1 48%', xl: '1 1 45%' },
-          minHeight: { xs: '100dvh', lg: 'auto' },
+          flex: { xs: '1 1 auto', lg: '1 1 48%' },
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          p: { xs: 2.5, sm: 4, md: 6 },
+          px: { xs: 2, sm: 4 },
+          py: { xs: 4, sm: 6 },
           position: 'relative',
           zIndex: 1
         }}
       >
+        {/* Mobile Brand Header (< lg) */}
+        <Stack
+          direction='row'
+          alignItems='center'
+          justifyContent='space-between'
+          sx={{ display: { xs: 'flex', lg: 'none' }, width: '100%', maxWidth: 440, mb: 3 }}
+        >
+          <Stack direction='row' alignItems='center' spacing={1.25}>
+            <Box
+              sx={{
+                width: 34,
+                height: 34,
+                borderRadius: '9px',
+                bgcolor: 'rgba(255, 255, 255, 0.06)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}
+            >
+              <Image src='/images/logo.png' alt={themeConfig.templateName} width={22} height={22} />
+            </Box>
+            <Typography sx={{ fontWeight: 700, fontSize: 16, color: '#F8FAFC' }}>
+              {themeConfig.templateName} Admin
+            </Typography>
+          </Stack>
+          <Chip
+            size='small'
+            label={env.label}
+            sx={{
+              height: 22,
+              fontSize: 10.5,
+              fontWeight: 600,
+              color: env.color,
+              bgcolor: 'rgba(255,255,255,0.04)',
+              border: `1px solid ${env.color}44`
+            }}
+          />
+        </Stack>
+
+        {/* Auth Card */}
         <Box
           sx={{
             width: '100%',
-            maxWidth: 460,
-            bgcolor: 'rgba(15, 23, 42, 0.8)',
-            backdropFilter: 'blur(24px)',
-            borderRadius: { xs: '20px', sm: '24px' },
+            maxWidth: 440,
             p: { xs: 3, sm: 4.5 },
-            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
-            border: '1px solid rgba(255, 255, 255, 0.08)'
+            borderRadius: '16px',
+            bgcolor: 'rgba(15, 23, 42, 0.72)',
+            border: '1px solid rgba(255, 255, 255, 0.09)',
+            backdropFilter: 'blur(18px)',
+            boxShadow: '0 24px 48px -12px rgba(0, 0, 0, 0.55)'
           }}
         >
-          {/* Mobile Brand Header */}
-          <Box
+          <Typography
             sx={{
-              display: { xs: 'flex', lg: 'none' },
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              pb: 3,
-              mb: 3,
-              borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
+              fontFamily: ops.mono,
+              fontSize: 11,
+              fontWeight: 600,
+              color: '#818CF8',
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              mb: 1
             }}
           >
-            <Image
-              width={128}
-              height={30}
-              src='/images/netquix_logo.png'
-              alt='NetQwix'
-              style={{ objectFit: 'contain', objectPosition: 'left center', filter: 'brightness(1.15)' }}
-              priority
-            />
-            <Box
-              sx={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 0.75,
-                px: 1.25,
-                py: 0.35,
-                borderRadius: '999px',
-                bgcolor: 'rgba(255, 255, 255, 0.06)',
-                border: '1px solid rgba(255, 255, 255, 0.1)'
-              }}
-            >
-              <Box
-                sx={{
-                  position: 'relative',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: 6,
-                  height: 6
-                }}
-              >
-                <Box sx={{ width: 5, height: 5, borderRadius: '50%', bgcolor: ops.live, boxShadow: `0 0 6px ${ops.live}` }} />
-              </Box>
-              <Typography sx={{ fontFamily: ops.mono, fontSize: 10, fontWeight: 600, color: '#E2E8F0', letterSpacing: '0.04em' }}>
-                Admin
-              </Typography>
-            </Box>
-          </Box>
+            {eyebrow}
+          </Typography>
+          <Typography
+            variant='h5'
+            sx={{
+              fontWeight: 700,
+              fontSize: { xs: 22, sm: 25 },
+              letterSpacing: '-0.02em',
+              color: '#F8FAFC',
+              mb: 1
+            }}
+          >
+            {title}
+          </Typography>
+          {subtitle ? (
+            <Typography sx={{ fontSize: 13.5, color: '#94A3B8', lineHeight: 1.6, mb: 3 }}>{subtitle}</Typography>
+          ) : null}
 
-          {/* Form Header */}
-          <Box sx={{ mb: 3 }}>
-            <Box
-              sx={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                px: 1.5,
-                py: 0.4,
-                borderRadius: '999px',
-                bgcolor: 'rgba(99, 102, 241, 0.12)',
-                border: '1px solid rgba(99, 102, 241, 0.25)',
-                color: '#818CF8',
-                fontFamily: ops.mono,
-                fontSize: 11,
-                fontWeight: 600,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-                mb: 1.5
-              }}
-            >
-              {eyebrow}
-            </Box>
-
-            <Typography
-              component='h1'
-              sx={{
-                fontWeight: 700,
-                fontSize: { xs: 22, sm: 26 },
-                letterSpacing: '-0.025em',
-                color: '#FFFFFF',
-                lineHeight: 1.2,
-                mb: 1
-              }}
-            >
-              {title}
-            </Typography>
-
-            {subtitle ? (
-              <Typography sx={{ fontSize: 13.5, color: '#94A3B8', lineHeight: 1.55 }}>
-                {subtitle}
-              </Typography>
-            ) : null}
-          </Box>
-
-          {/* Body Content */}
           {children}
         </Box>
+
+        {footerNote ? (
+          <Stack
+            direction='row'
+            spacing={0.75}
+            alignItems='center'
+            sx={{ mt: 2.5, color: '#64748B', maxWidth: 440, textAlign: 'center' }}
+          >
+            <Icon icon='mdi:lock-outline' fontSize={14} />
+            <Typography sx={{ fontSize: 12, color: 'inherit' }}>{footerNote}</Typography>
+          </Stack>
+        ) : null}
       </Box>
     </Box>
   )

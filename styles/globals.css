@@ -1,6 +1,7 @@
 html,
 body {
   min-height: 100%;
+  overflow-x: clip;
   /* Follow the active theme; the dark fallbacks cover the first paint before ThemeComponent mounts. */
   background-color: var(--nq-page-tint, #0B0F19);
   color: var(--nq-ink, #F8FAFC);
@@ -9,6 +10,21 @@ body {
 #__next {
   height: 100%;
   background-color: inherit;
+}
+
+@media (max-width: 600px) {
+  .admin-data-grid .MuiTablePagination-toolbar {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    padding-left: 8px;
+    padding-right: 8px;
+    row-gap: 4px;
+  }
+
+  .admin-data-grid .MuiTablePagination-selectLabel,
+  .admin-data-grid .MuiTablePagination-displayedRows {
+    font-size: 0.75rem;
+  }
 }
 
 code {

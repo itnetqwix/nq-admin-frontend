@@ -36,6 +36,7 @@ export const ALL_PERMISSION_KEYS = [
   'nav_audit_logs',
   'nav_ops_logs',
   'nav_admin_settings',
+  'nav_integrations',
   'nav_business',
   'nav_finance',
   'nav_finance_connect',
@@ -324,7 +325,8 @@ export const PERM_GROUPS = [
       'nav_platform_activity',
       'nav_audit_logs',
       'nav_ops_logs',
-      'nav_admin_settings'
+      'nav_admin_settings',
+      'nav_integrations'
     ]
   },
   {

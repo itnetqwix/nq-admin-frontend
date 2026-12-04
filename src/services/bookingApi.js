@@ -1,18 +1,7 @@
-import authConfig from 'src/configs/auth'
-import { requireApiBaseUrl } from 'src/utils/apiBase'
-
-const getAuthHeaders = () => {
-  const token = window.localStorage.getItem(authConfig.storageTokenKeyName)
-  return {
-    'Content-Type': 'application/json',
-    Authorization: `Bearer ${token}`
-  }
-}
-
-const apiUrl = path => `${requireApiBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`
+import { adminFetch } from 'src/services/http'
 
 export async function getAdminBookingDetail(bookingId) {
-  const res = await fetch(apiUrl(`/admin/booking/${bookingId}`), { headers: getAuthHeaders() })
+  const res = await adminFetch(`/admin/booking/${bookingId}`)
   const data = await res.json()
   if (!res.ok) {
     throw new Error(data?.error || 'Failed to load booking detail')
@@ -21,9 +10,7 @@ export async function getAdminBookingDetail(bookingId) {
 }
 
 export async function getAdminSessionTimeline(bookingId) {
-  const res = await fetch(apiUrl(`/admin/booking/${bookingId}/timeline`), {
-    headers: getAuthHeaders()
-  })
+  const res = await adminFetch(`/admin/booking/${bookingId}/timeline`)
   const data = await res.json()
   if (!res.ok) {
     throw new Error(data?.error || 'Failed to load session timeline')
@@ -45,9 +32,8 @@ async function parseJson(res) {
 }
 
 export async function createAdminRefund({ bookingId, paymentIntentId, reason, refundPercent, destination }) {
-  const res = await fetch(apiUrl('/transaction/create-refund'), {
+  const res = await adminFetch('/transaction/create-refund', {
     method: 'POST',
-    headers: getAuthHeaders(),
     body: JSON.stringify({
       booking_id: bookingId,
       payment_intent_id: paymentIntentId || undefined,
@@ -61,9 +47,8 @@ export async function createAdminRefund({ bookingId, paymentIntentId, reason, re
 
 /** `split` = { refundPercent (0–100), destination ('original' | 'wallet') }; omit for a full refund to the original method. */
 export async function cancelAdminBooking(bookingId, reason, split = {}) {
-  const res = await fetch(apiUrl(`/admin/booking/${bookingId}/cancel`), {
+  const res = await adminFetch(`/admin/booking/${bookingId}/cancel`, {
     method: 'POST',
-    headers: getAuthHeaders(),
     body: JSON.stringify({
       reason,
       ...(split.refundPercent != null ? { refund_percent: split.refundPercent } : {}),
@@ -74,18 +59,16 @@ export async function cancelAdminBooking(bookingId, reason, split = {}) {
 }
 
 export async function setAdminBookingMediaEngine(bookingId, media, reason) {
-  const res = await fetch(apiUrl(`/admin/booking/${bookingId}/media-engine`), {
+  const res = await adminFetch(`/admin/booking/${bookingId}/media-engine`, {
     method: 'PATCH',
-    headers: getAuthHeaders(),
     body: JSON.stringify({ media, reason: reason || 'ops media hatch' })
   })
   return parseJson(res)
 }
 
 export async function getPaymentIntentDetails(paymentIntentId) {
-  const res = await fetch(apiUrl('/transaction/get-payment-intent'), {
+  const res = await adminFetch('/transaction/get-payment-intent', {
     method: 'POST',
-    headers: getAuthHeaders(),
     body: JSON.stringify({ payment_intent_id: paymentIntentId })
   })
   const data = await res.json().catch(() => ({}))

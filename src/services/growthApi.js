@@ -1,15 +1,7 @@
-import authConfig from 'src/configs/auth'
-import { requireApiBaseUrl } from 'src/utils/apiBase'
-
-const headers = () => ({
-  'Content-Type': 'application/json',
-  Authorization: `Bearer ${window.localStorage.getItem(authConfig.storageTokenKeyName)}`
-})
-
-const api = path => `${requireApiBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`
+import { adminFetch } from 'src/services/http'
 
 async function request(path, init = {}) {
-  const res = await fetch(api(path), { ...init, headers: headers() })
+  const res = await adminFetch(path, init)
   const data = await res.json().catch(() => ({}))
   if (!res.ok || String(data?.status || '').toLowerCase() === 'fail') {
     throw new Error(data?.error || data?.message || 'Request failed')

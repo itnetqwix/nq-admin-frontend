@@ -23,7 +23,7 @@ vi.mock('src/layouts/components/AdminPageShell', () => ({
     </section>
   )
 }))
-vi.mock('src/pages/components/tables/UsersTable', () => ({ default: () => <div data-testid='online-users' /> }))
+vi.mock('src/components/legacy/tables/UsersTable', () => ({ default: () => <div data-testid='online-users' /> }))
 vi.mock('src/features/command-center/GlobalCommissionCard', () => ({ default: () => <div data-testid='commission' /> }))
 vi.mock('src/services/commandApi', () => ({ getCommandCenter: vi.fn(), getSentryStats: vi.fn() }))
 

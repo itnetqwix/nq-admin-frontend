@@ -4,8 +4,8 @@ import Button from '@mui/material/Button'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import Alert from '@mui/material/Alert'
 import { DataGrid } from '@mui/x-data-grid'
+import AdminErrorAlert from 'src/components/admin/AdminErrorAlert'
 import styles from 'styles/common.module.css'
 
 /**
@@ -90,23 +90,18 @@ export default function AdminDataTable({
         ) : null}
       </Stack>
 
-      {error ? (
-        <Alert
-          severity='error'
-          sx={{ mb: 2 }}
-          action={
-            onRetry ? (
-              <Button color='inherit' size='small' onClick={onRetry}>
-                Retry
-              </Button>
-            ) : null
-          }
-        >
-          {error}
-        </Alert>
-      ) : null}
+      {error ? <AdminErrorAlert error={error} onRetry={onRetry} sx={{ mb: 2 }} /> : null}
 
-      <Box className='admin-data-grid' sx={{ height: { xs: Math.min(height, 480), sm: height }, width: '100%', minWidth: 0, overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+      <Box
+        className='admin-data-grid'
+        sx={{
+          height: { xs: Math.min(height, 440), sm: height },
+          width: '100%',
+          minWidth: 0,
+          overflowX: 'auto',
+          WebkitOverflowScrolling: 'touch'
+        }}
+      >
         <DataGrid
           rows={rows}
           columns={cols}

@@ -116,7 +116,7 @@ export default function AdminPageShell({
 
   if (bare) {
     return (
-      <Box sx={{ width: '100%', maxWidth: 1680, mx: 'auto', pb: 4 }}>
+      <Box sx={{ width: '100%', maxWidth: 1680, minWidth: 0, mx: 'auto', pb: { xs: 3, sm: 4 }, overflowX: 'clip' }}>
         {header}
         {loading ? <AdminLoadingState message={loadingMessage} minHeight={280} /> : children}
       </Box>
@@ -124,7 +124,7 @@ export default function AdminPageShell({
   }
 
   return (
-    <Box sx={{ width: '100%', maxWidth: 1680, mx: 'auto', pb: 4 }}>
+    <Box sx={{ width: '100%', maxWidth: 1680, minWidth: 0, mx: 'auto', pb: { xs: 3, sm: 4 }, overflowX: 'clip' }}>
       {header}
       <Paper
         elevation={0}
@@ -133,6 +133,7 @@ export default function AdminPageShell({
           border: theme => `1px solid ${theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)'}`,
           overflowX: 'auto',
           overflowY: 'visible',
+          WebkitOverflowScrolling: 'touch',
           bgcolor: 'background.paper',
           boxShadow: theme => theme.palette.mode === 'dark' ? '0 1px 3px 0 rgba(0, 0, 0, 0.35)' : ops.shadowCard,
           transition: 'border-color 0.2s ease, box-shadow 0.2s ease',

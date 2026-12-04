@@ -2,19 +2,7 @@
  * Shared helpers for admin paginated list API responses.
  * Shape: { items, total, page, limit, counts? }
  */
-import authConfig from 'src/configs/auth'
-import { requireApiBaseUrl } from 'src/utils/apiBase'
-
-export const adminAuthHeaders = (json = true) => {
-  const h = {
-    Authorization: `Bearer ${window.localStorage.getItem(authConfig.storageTokenKeyName)}`
-  }
-  if (json) h['Content-Type'] = 'application/json'
-  return h
-}
-
-export const adminApiUrl = path =>
-  `${requireApiBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`
+import { adminFetch } from 'src/services/http'
 
 export function toQueryString(params = {}) {
   const qs = new URLSearchParams()
@@ -27,9 +15,7 @@ export function toQueryString(params = {}) {
 }
 
 export async function fetchAdminList(path, params = {}) {
-  const res = await fetch(adminApiUrl(`${path}${toQueryString(params)}`), {
-    headers: adminAuthHeaders(false)
-  })
+  const res = await adminFetch(`${path}${toQueryString(params)}`)
   const data = await res.json().catch(() => ({}))
   if (!res.ok || String(data?.status || '').toLowerCase() === 'fail') {
     throw new Error(data?.error || data?.message || 'Failed to load list')

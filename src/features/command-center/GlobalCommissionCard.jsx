@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography'
 import Icon from 'src/@core/components/icon'
 import { ops } from 'src/styles/opsSurface'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
-import Modal from 'src/pages/components/modal/Modal'
+import Modal from 'src/components/legacy/modal/Modal'
 import CommissionForm from 'src/layouts/components/student/CommissionForm'
 import { adminApi } from 'src/services/adminApi'
 

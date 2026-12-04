@@ -17,6 +17,7 @@ export const OPS_PAGE_EYEBROWS = {
   '/apps/ops': 'Ops · center',
   '/apps/call-diagnostics': 'Operations · calls',
   '/apps/platform-health': 'Operations · health',
+  '/apps/integrations': 'Operations · external tools',
   '/apps/failed-jobs': 'Ops · jobs',
   '/apps/platform-activity': 'Logs · platform',
   '/apps/admin-roles': 'Admin access · RBAC',

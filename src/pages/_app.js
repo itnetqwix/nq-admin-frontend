@@ -48,12 +48,6 @@ import { initSentry } from 'src/lib/sentry'
 import AppErrorBoundary from 'src/components/admin/AppErrorBoundary'
 import { initClarity, reidentifyClarityPage } from 'src/lib/clarity'
 
-// ** Prismjs Styles
-import 'prismjs'
-import 'prismjs/themes/prism-tomorrow.css'
-import 'prismjs/components/prism-jsx'
-import 'prismjs/components/prism-tsx'
-
 // ** React Perfect Scrollbar Style
 import 'react-perfect-scrollbar/dist/css/styles.css'
 import 'src/iconify-bundle/icons-bundle-react'

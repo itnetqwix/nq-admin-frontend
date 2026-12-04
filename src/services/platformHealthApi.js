@@ -1,20 +1,9 @@
-import authConfig from 'src/configs/auth'
-import { requireApiBaseUrl } from 'src/utils/apiBase'
+import { adminFetch } from 'src/services/http'
 import { getFinanceOpsDashboard } from 'src/services/financeApi'
 import { getOpsStats } from 'src/services/opsApi'
 
-const getAuthHeaders = () => {
-  const token = window.localStorage.getItem(authConfig.storageTokenKeyName)
-  return {
-    'Content-Type': 'application/json',
-    Authorization: `Bearer ${token}`
-  }
-}
-
-const apiUrl = path => `${requireApiBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`
-
 export async function getMessagingHealth() {
-  const res = await fetch(apiUrl('/admin/messaging-health'), { headers: getAuthHeaders() })
+  const res = await adminFetch('/admin/messaging-health')
   const data = await res.json()
   if (!res.ok && res.status !== 503) {
     throw new Error(data?.message || 'Failed to load messaging health')

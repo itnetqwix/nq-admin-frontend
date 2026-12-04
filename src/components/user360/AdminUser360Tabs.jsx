@@ -1,7 +1,7 @@
 import { Box, Tab, Tabs } from '@mui/material'
 import { useMemo, useState } from 'react'
 
-import LessonTimelineDialog from 'src/pages/components/booking/LessonTimelineDialog'
+import LessonTimelineDialog from 'src/components/legacy/booking/LessonTimelineDialog'
 import { ops } from 'src/styles/opsSurface'
 
 import { USER360_TAB_LABELS } from './constants'

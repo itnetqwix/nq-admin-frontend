@@ -23,13 +23,15 @@ import { BusinessHistory } from 'src/features/history/LongRangeTrends'
 import AcquisitionCard from './AcquisitionCard'
 import PlanNudgeFunnelCard from './PlanNudgeFunnelCard'
 import PlanRenewalsCard from './PlanRenewalsCard'
+import PostHogTab from './PostHogTab'
 import CohortHeatmap from './CohortHeatmap'
 import { cohortTable, overviewTiles, signupTrend, stageRows } from './growthView'
 
 const TABS = [
   { value: 'overview', label: 'Overview' },
   { value: 'cohorts', label: 'Cohorts & retention' },
-  { value: 'coaches', label: 'Coach supply' }
+  { value: 'coaches', label: 'Coach supply' },
+  { value: 'posthog', label: 'Product analytics' }
 ]
 const one = v => (Array.isArray(v) ? v[0] : v)
 const pick = (v, allowed, fallback) => (allowed.includes(one(v)) ? one(v) : fallback)
@@ -187,7 +189,7 @@ function Coaches() {
 
 export default function GrowthPage() {
   const router = useRouter()
-  const tab = pick(router.query.tab, ['overview', 'cohorts', 'coaches'], 'overview')
+  const tab = pick(router.query.tab, ['overview', 'cohorts', 'coaches', 'posthog'], 'overview')
   const days = Number(pick(String(one(router.query.days) ?? ''), ['7', '30', '90'], '30'))
   const kind = pick(router.query.granularity, ['week', 'month'], 'week')
   const role = pick(router.query.role, ['Trainee', 'Trainer'], 'Trainee')
@@ -202,7 +204,7 @@ export default function GrowthPage() {
         <Toggle label='Who' value={role} onChange={v => set({ role: v })} options={[{ value: 'Trainee', label: 'Trainees' }, { value: 'Trainer', label: 'Coaches' }]} />
         <Toggle label='Measure' value={metric} onChange={v => set({ metric: v })} options={[{ value: 'retention', label: 'Retention' }, { value: 'revenue', label: 'Revenue' }]} />
       </>
-    ) : tab === 'overview' ? (
+    ) : tab === 'overview' || tab === 'posthog' ? (
       <Toggle label='Time range' value={days} onChange={v => set({ days: v })} options={[{ value: 7, label: '7 days' }, { value: 30, label: '30 days' }, { value: 90, label: '90 days' }]} />
     ) : null
 
@@ -214,7 +216,15 @@ export default function GrowthPage() {
     >
       <AdminTabs value={tab} onChange={v => set({ tab: v === 'overview' ? undefined : v })} tabs={TABS} />
       <ApexChartWrapper>
-        {tab === 'overview' ? <Overview days={days} /> : tab === 'cohorts' ? <Cohorts kind={kind} role={role} metric={metric} /> : <Coaches />}
+        {tab === 'overview' ? (
+          <Overview days={days} />
+        ) : tab === 'cohorts' ? (
+          <Cohorts kind={kind} role={role} metric={metric} />
+        ) : tab === 'posthog' ? (
+          <PostHogTab days={days} />
+        ) : (
+          <Coaches />
+        )}
       </ApexChartWrapper>
     </AdminPageShell>
   )

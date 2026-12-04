@@ -1,15 +1,4 @@
-import authConfig from 'src/configs/auth'
-import { requireApiBaseUrl } from 'src/utils/apiBase'
-
-const getAuthHeaders = () => {
-  const token = window.localStorage.getItem(authConfig.storageTokenKeyName)
-  return {
-    'Content-Type': 'application/json',
-    Authorization: `Bearer ${token}`
-  }
-}
-
-const apiUrl = path => `${requireApiBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`
+import { adminFetch } from 'src/services/http'
 
 const toQuery = (query = {}) => {
   const params = new URLSearchParams()
@@ -45,50 +34,43 @@ const parse = async res => {
 }
 
 export async function getDashboardSummary() {
-  const res = await fetch(apiUrl('/admin/dashboard/summary'), { headers: getAuthHeaders() })
+  const res = await adminFetch('/admin/dashboard/summary')
   return parse(res)
 }
 
 export async function getApiLogs(query = {}) {
-  const res = await fetch(apiUrl(`/admin/logs/api${toQuery(query)}`), { headers: getAuthHeaders() })
+  const res = await adminFetch(`/admin/logs/api${toQuery(query)}`)
   return parse(res)
 }
 
 export async function getSecurityLogs(query = {}) {
-  const res = await fetch(apiUrl(`/admin/logs/security${toQuery(query)}`), { headers: getAuthHeaders() })
+  const res = await adminFetch(`/admin/logs/security${toQuery(query)}`)
   return parse(res)
 }
 
 export async function getNotificationLogs(query = {}) {
-  const res = await fetch(apiUrl(`/admin/logs/notifications${toQuery(query)}`), {
-    headers: getAuthHeaders()
-  })
+  const res = await adminFetch(`/admin/logs/notifications${toQuery(query)}`)
   return parse(res)
 }
 
 export async function getFileLogs(query = {}) {
-  const res = await fetch(apiUrl(`/admin/logs/files${toQuery(query)}`), { headers: getAuthHeaders() })
+  const res = await adminFetch(`/admin/logs/files${toQuery(query)}`)
   return parse(res)
 }
 
 export async function getLoginHistory(query = {}) {
-  const res = await fetch(apiUrl(`/admin/logs/login-history${toQuery(query)}`), {
-    headers: getAuthHeaders()
-  })
+  const res = await adminFetch(`/admin/logs/login-history${toQuery(query)}`)
   return parse(res)
 }
 
 export async function getAdminAccessLogs(query = {}) {
-  const res = await fetch(apiUrl(`/admin/logs/admin-access${toQuery(query)}`), {
-    headers: getAuthHeaders()
-  })
+  const res = await adminFetch(`/admin/logs/admin-access${toQuery(query)}`)
   return parse(res)
 }
 
 export async function exportLogs(kind = 'activity', limit = 500, filters = {}) {
-  const res = await fetch(apiUrl('/admin/logs/export'), {
+  const res = await adminFetch('/admin/logs/export', {
     method: 'POST',
-    headers: getAuthHeaders(),
     body: JSON.stringify({ kind, limit, filters })
   })
   const csv = await parse(res)
@@ -101,19 +83,18 @@ export async function exportLogs(kind = 'activity', limit = 500, filters = {}) {
 }
 
 export async function getRolesMatrix() {
-  const res = await fetch(apiUrl('/admin/roles/matrix'), { headers: getAuthHeaders() })
+  const res = await adminFetch('/admin/roles/matrix')
   return parse(res)
 }
 
 export async function listAdminRoles() {
-  const res = await fetch(apiUrl('/admin/roles/admins'), { headers: getAuthHeaders() })
+  const res = await adminFetch('/admin/roles/admins')
   return parse(res)
 }
 
 export async function inviteAdmin({ email, fullname, admin_role }) {
-  const res = await fetch(apiUrl('/admin/roles/invite'), {
+  const res = await adminFetch('/admin/roles/invite', {
     method: 'POST',
-    headers: getAuthHeaders(),
     body: JSON.stringify({
       email: String(email || '').trim().toLowerCase(),
       fullname: String(fullname || '').trim() || undefined,
@@ -124,58 +105,52 @@ export async function inviteAdmin({ email, fullname, admin_role }) {
 }
 
 export async function assignAdminRole(userId, admin_role) {
-  const res = await fetch(apiUrl(`/admin/roles/admins/${userId}`), {
+  const res = await adminFetch(`/admin/roles/admins/${userId}`, {
     method: 'POST',
-    headers: getAuthHeaders(),
     body: JSON.stringify({ admin_role })
   })
   return parse(res)
 }
 
 export async function updateAdminPermissions(userId, permissions) {
-  const res = await fetch(apiUrl(`/admin/roles/admins/${userId}/permissions`), {
+  const res = await adminFetch(`/admin/roles/admins/${userId}/permissions`, {
     method: 'PATCH',
-    headers: getAuthHeaders(),
     body: JSON.stringify({ permissions })
   })
   return parse(res)
 }
 
 export async function createCustomRole({ name, label, permissions }) {
-  const res = await fetch(apiUrl('/admin/roles/custom'), {
+  const res = await adminFetch('/admin/roles/custom', {
     method: 'POST',
-    headers: getAuthHeaders(),
     body: JSON.stringify({ name, label, permissions })
   })
   return parse(res)
 }
 
 export async function updateCustomRole(name, { label, permissions, push_to_assigned = true }) {
-  const res = await fetch(apiUrl(`/admin/roles/custom/${encodeURIComponent(name)}`), {
+  const res = await adminFetch(`/admin/roles/custom/${encodeURIComponent(name)}`, {
     method: 'PATCH',
-    headers: getAuthHeaders(),
     body: JSON.stringify({ label, permissions, push_to_assigned })
   })
   return parse(res)
 }
 
 export async function deleteCustomRole(name) {
-  const res = await fetch(apiUrl(`/admin/roles/custom/${encodeURIComponent(name)}`), {
-    method: 'DELETE',
-    headers: getAuthHeaders()
+  const res = await adminFetch(`/admin/roles/custom/${encodeURIComponent(name)}`, {
+    method: 'DELETE'
   })
   return parse(res)
 }
 
 export async function getAdminNavPreferences() {
-  const res = await fetch(apiUrl('/admin/me/preferences'), { headers: getAuthHeaders() })
+  const res = await adminFetch('/admin/me/preferences')
   return parse(res)
 }
 
 export async function putAdminNavPreferences(nav_favorites) {
-  const res = await fetch(apiUrl('/admin/me/preferences'), {
+  const res = await adminFetch('/admin/me/preferences', {
     method: 'PUT',
-    headers: getAuthHeaders(),
     body: JSON.stringify({ nav_favorites })
   })
   return parse(res)
@@ -183,9 +158,8 @@ export async function putAdminNavPreferences(nav_favorites) {
 
 /** Partial preferences update — pass only keys you change. */
 export async function putAdminPreferences(partial) {
-  const res = await fetch(apiUrl('/admin/me/preferences'), {
+  const res = await adminFetch('/admin/me/preferences', {
     method: 'PUT',
-    headers: getAuthHeaders(),
     body: JSON.stringify(partial || {})
   })
   return parse(res)
