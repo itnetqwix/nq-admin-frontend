@@ -55,33 +55,89 @@ function paint(v) {
   return COLOR[v] || v
 }
 
-export function useTheme() {
-  const mode = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+const BP = { xs: 0, sm: 600, md: 900, lg: 1200, xl: 1536 }
+const SANS = '"Inter", "Source Sans 3", system-ui, -apple-system, sans-serif'
+
+function tone(main, contrast = '#fff') {
+  return { main, light: main, dark: main, contrastText: contrast }
+}
+
+/** Missing palette keys return another tone instead of throwing. Chart styles read grey[50], customColors, and contrastText. */
+function safePalette(obj) {
+  return new Proxy(obj, {
+    get(target, prop) {
+      if (typeof prop === 'symbol') return target[prop]
+      if (prop in target) {
+        const value = target[prop]
+        return value && typeof value === 'object' ? safePalette(value) : value
+      }
+      return safePalette(tone('var(--nq-mute)'))
+    }
+  })
+}
+
+function spacing(...args) {
+  return args.map(n => (typeof n === 'number' ? `${n * 8}px` : n)).join(' ')
+}
+
+function buildTheme(mode) {
+  const dark = mode !== 'light'
   return {
-    palette: {
-      mode,
-      primary: { main: 'var(--nq-accent)' },
-      secondary: { main: '#6B8CFF' },
-      error: { main: 'var(--nq-error)' },
-      success: { main: 'var(--nq-live)' },
-      warning: { main: 'var(--nq-warning)' },
+    direction: 'ltr',
+    palette: safePalette({
+      mode: dark ? 'dark' : 'light',
+      primary: tone(dark ? '#6B8CFF' : '#2B5FFF'),
+      secondary: tone('#6B8CFF'),
+      error: tone(dark ? '#F2555F' : '#E11D2E'),
+      success: tone(dark ? '#10C97A' : '#00B86B', '#04140C'),
+      warning: tone(dark ? '#E8814A' : '#C45C26', '#1A0E06'),
+      info: tone('#6B8CFF'),
+      grey: {
+        50: '#F8FAFC', 100: '#F1F5F9', 200: '#E2E8F0', 300: '#CBD5E1', 400: '#94A3B8',
+        500: '#64748B', 600: '#475569', 700: '#334155', 800: '#1E293B', 900: '#0F172A',
+        A100: '#F1F5F9', A200: '#E2E8F0', A400: '#94A3B8', A700: '#334155'
+      },
       text: { primary: 'var(--nq-ink)', secondary: 'var(--nq-mute)', disabled: 'var(--nq-mute)' },
       background: { paper: 'var(--nq-canvas)', default: 'var(--nq-page-tint)' },
       divider: 'var(--nq-hairline)',
-      action: { hover: 'rgba(255,255,255,0.06)', selected: 'rgba(255,255,255,0.08)' },
-      common: { white: '#fff', black: '#000' }
+      action: { hover: 'rgba(255,255,255,0.06)', selected: 'rgba(255,255,255,0.08)', disabled: 'rgba(255,255,255,0.3)' },
+      common: { white: '#fff', black: '#000' },
+      customColors: { bodyBg: 'var(--nq-page-tint)', main: 'var(--nq-ink)', trackBg: 'rgba(255,255,255,0.06)', tableHeaderBg: 'rgba(255,255,255,0.03)' }
+    }),
+    typography: {
+      fontFamily: SANS,
+      fontWeightLight: 400,
+      fontWeightRegular: 450,
+      fontWeightMedium: 550,
+      fontWeightBold: 650,
+      h4: { fontSize: '1.375rem', fontFamily: SANS },
+      h5: { fontSize: '1.125rem', fontFamily: SANS },
+      h6: { fontSize: '1rem', fontFamily: SANS },
+      body1: { fontSize: '0.9375rem', fontFamily: SANS },
+      body2: { fontSize: '0.8125rem', fontFamily: SANS },
+      subtitle1: { fontSize: '0.9375rem', fontFamily: SANS },
+      subtitle2: { fontSize: '0.8125rem', fontFamily: SANS },
+      caption: { fontSize: '0.75rem', fontFamily: SANS }
     },
     breakpoints: {
-      down: key => `(max-width: ${{ xs: 0, sm: 600, md: 900, lg: 1200, xl: 1536 }[key] || 1200}px)`,
-      up: key => `(min-width: ${{ xs: 0, sm: 600, md: 900, lg: 1200, xl: 1536 }[key] || 0}px)`,
-      values: { xs: 0, sm: 600, md: 900, lg: 1200, xl: 1536 }
+      values: BP,
+      down: key => `(max-width: ${(BP[key] || 1200) - 0.05}px)`,
+      up: key => `(min-width: ${BP[key] || 0}px)`,
+      between: (a, b) => `(min-width: ${BP[a] || 0}px) and (max-width: ${(BP[b] || 1536) - 0.05}px)`,
+      only: key => `(min-width: ${BP[key] || 0}px)`
     },
-    spacing: n => n * 8,
+    mixins: { toolbar: { minHeight: 64 } },
+    spacing,
     shape: { borderRadius: 8 },
     shadows: Array(25).fill('none'),
-    transitions: { create: () => 'all .15s ease', duration: { short: 150 } },
-    zIndex: { modal: 1300, drawer: 1200, tooltip: 1500 }
+    transitions: { create: () => 'all .15s ease', duration: { short: 150, standard: 200 }, easing: { easeInOut: 'ease' } },
+    zIndex: { modal: 1300, drawer: 1200, tooltip: 1500, appBar: 1100 }
   }
+}
+
+export function useTheme() {
+  const mode = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+  return buildTheme(mode)
 }
 
 export function useMediaQuery(query) {
@@ -111,22 +167,8 @@ export const lighten = c => c
 export const emphasize = c => c
 
 export function createTheme(options = {}) {
-  const palette = {
-    mode: 'dark',
-    primary: { main: '#6B8CFF' },
-    text: { primary: '#F8FAFC', secondary: '#94A3B8' },
-    background: { paper: '#121826', default: '#0B0F19' },
-    divider: 'rgba(255,255,255,0.08)',
-    ...(options.palette || {})
-  }
-  return {
-    ...options,
-    palette,
-    spacing: n => (typeof n === 'number' ? n * 8 : n),
-    breakpoints: { values: { xs: 0, sm: 600, md: 900, lg: 1200, xl: 1536 }, down: () => '(max-width:1200px)', up: () => '(min-width:0px)' },
-    shape: { borderRadius: 8 },
-    shadows: Array(25).fill('none')
-  }
+  const theme = buildTheme(options.palette?.mode === 'light' ? 'light' : 'dark')
+  return { ...theme, ...options, palette: { ...theme.palette, ...(options.palette || {}) } }
 }
 export const responsiveFontSizes = t => t
 export function ThemeProvider({ children }) {
@@ -234,20 +276,27 @@ export function styled(Base) {
       const theme = useTheme()
       const width = useWidth()
       const Comp = Base || 'div'
-      const extra = toStyle(typeof styleArg === 'function' ? styleArg({ theme, ...props }) : styleArg, theme, width)
+      let extra = {}
+      try {
+        extra = toStyle(typeof styleArg === 'function' ? styleArg({ theme, ...props }) : styleArg, theme, width)
+      } catch {
+        extra = {}
+      }
       return <Comp {...props} style={{ ...extra, ...props.style }} />
     }
 }
 
-export function Stack({ direction = 'column', spacing = 0, alignItems, justifyContent, sx, children, ...rest }) {
+export function Stack({ direction = 'column', spacing = 0, alignItems, justifyContent, flexWrap, sx, children, ...rest }) {
+  const width = useWidth()
   return (
     <div
       style={{
         display: 'flex',
-        flexDirection: typeof direction === 'object' ? 'column' : direction,
+        flexDirection: pick(direction, width) || 'column',
         gap: space(spacing),
-        alignItems,
-        justifyContent,
+        alignItems: pick(alignItems, width),
+        justifyContent: pick(justifyContent, width),
+        flexWrap: pick(flexWrap, width),
         ...useSx(sx)
       }}
       {...clean(rest)}
@@ -257,13 +306,39 @@ export function Stack({ direction = 'column', spacing = 0, alignItems, justifyCo
   )
 }
 
+const TYPE = {
+  h1: { fontSize: 32, fontWeight: 650, lineHeight: 1.15, letterSpacing: '-0.03em' },
+  h2: { fontSize: 26, fontWeight: 650, lineHeight: 1.2, letterSpacing: '-0.025em' },
+  h3: { fontSize: 22, fontWeight: 640, lineHeight: 1.25, letterSpacing: '-0.02em' },
+  h4: { fontSize: 18, fontWeight: 620, lineHeight: 1.3, letterSpacing: '-0.018em' },
+  h5: { fontSize: 16, fontWeight: 600, lineHeight: 1.35, letterSpacing: '-0.014em' },
+  h6: { fontSize: 15, fontWeight: 600, lineHeight: 1.4, letterSpacing: '-0.011em' },
+  subtitle1: { fontSize: 15, fontWeight: 600, lineHeight: 1.4, letterSpacing: '-0.011em' },
+  subtitle2: { fontSize: 13, fontWeight: 600, lineHeight: 1.45, letterSpacing: '-0.006em' },
+  body1: { fontSize: 15, fontWeight: 450, lineHeight: 1.55, letterSpacing: '-0.011em' },
+  body2: { fontSize: 13, fontWeight: 450, lineHeight: 1.5, letterSpacing: '-0.006em' },
+  caption: { fontSize: 12, fontWeight: 500, lineHeight: 1.45, letterSpacing: '0' },
+  button: { fontSize: 14, fontWeight: 600, lineHeight: 1.2, letterSpacing: '-0.011em' },
+  overline: { fontSize: 11, fontWeight: 600, lineHeight: 1.4, letterSpacing: '0.08em' }
+}
+
 export function Typography({ variant, component, sx, children, noWrap, align, color, ...rest }) {
   const tag = component || (variant === 'h1' || variant === 'h2' || variant === 'h3' || variant === 'h4' || variant === 'h5' || variant === 'h6' ? variant : 'p')
-  const sizes = { h1: 32, h2: 28, h3: 24, h4: 20, h5: 18, h6: 16, body1: 14, body2: 13, caption: 12, subtitle1: 15, subtitle2: 13 }
+  const look = TYPE[variant] || TYPE.body1
   return (
     <BoxBase
       component={tag}
-      sx={{ fontSize: sizes[variant] || 14, color: color || 'text.primary', textAlign: align, whiteSpace: noWrap ? 'nowrap' : undefined, overflow: noWrap ? 'hidden' : undefined, textOverflow: noWrap ? 'ellipsis' : undefined, ...sx }}
+      sx={{
+        margin: 0,
+        fontFamily: SANS,
+        ...look,
+        color: color || 'text.primary',
+        textAlign: align,
+        whiteSpace: noWrap ? 'nowrap' : undefined,
+        overflow: noWrap ? 'hidden' : undefined,
+        textOverflow: noWrap ? 'ellipsis' : undefined,
+        ...sx
+      }}
       {...rest}
     >
       {children}
@@ -289,9 +364,13 @@ export function Button({ variant = 'contained', startIcon, endIcon, href, sx, ch
         justifyContent: 'center',
         gap: 8,
         borderRadius: 8,
-        padding: size === 'small' ? '4px 10px' : '8px 14px',
-        fontSize: 13,
+        minHeight: size === 'small' ? 32 : size === 'large' ? 44 : 36,
+        padding: size === 'small' ? '6px 12px' : size === 'large' ? '10px 16px' : '8px 14px',
+        fontFamily: SANS,
+        fontSize: size === 'small' ? 13 : 14,
         fontWeight: 600,
+        letterSpacing: '-0.011em',
+        lineHeight: 1.2,
         width: fullWidth ? '100%' : undefined,
         textDecoration: 'none',
         cursor: 'pointer',
@@ -342,7 +421,10 @@ export function TextField({ label, helperText, error, select, children, sx, full
     color: 'var(--nq-ink)',
     borderRadius: 8,
     padding: size === 'small' ? '8px 10px' : '10px 12px',
-    fontSize: 14
+    fontFamily: SANS,
+    fontSize: 14,
+    lineHeight: 1.45,
+    color: 'var(--nq-ink)'
   }
   const Shell = select ? 'div' : 'label'
   return (
@@ -458,17 +540,25 @@ export function AlertTitle({ children }) {
 }
 
 export function Grid({ container, item, spacing = 2, xs = 12, sm, md, lg, xl, sx, children, ...rest }) {
+  const viewport = useWidth()
+  const spec = { xs: xs ?? 12 }
+  if (sm != null) spec.sm = sm
+  if (md != null) spec.md = md
+  if (lg != null) spec.lg = lg
+  if (xl != null) spec.xl = xl
   if (container) {
     return (
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: space(spacing), ...useSx(sx) }} {...clean(rest)}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: space(spacing), '--nq-grid-gap': space(spacing), ...useSx(sx) }} {...clean(rest)}>
         {children}
       </div>
     )
   }
-  const span = xl || lg || md || sm || xs || 12
-  const width = `${(Number(span) / 12) * 100}%`
+  const chosen = pick(spec, viewport)
+  const span = chosen === true || chosen == null ? 12 : Number(chosen) || 12
+  const share = span / 12
+  const width = `calc(${share * 100}% - var(--nq-grid-gap, 16px) * ${(1 - share).toFixed(4)})`
   return (
-    <div style={{ width, maxWidth: width, boxSizing: 'border-box', ...useSx(sx) }} {...clean(rest)}>
+    <div style={{ width, maxWidth: width, minWidth: 0, boxSizing: 'border-box', ...useSx(sx) }} {...clean(rest)}>
       {children}
     </div>
   )
@@ -476,7 +566,7 @@ export function Grid({ container, item, spacing = 2, xs = 12, sm, md, lg, xl, sx
 
 export function Paper({ sx, children, ...rest }) {
   return (
-    <div style={{ background: 'var(--nq-canvas)', border: '1px solid var(--nq-hairline)', borderRadius: 12, ...useSx(sx) }} {...clean(rest)}>
+    <div style={{ background: 'var(--nq-canvas)', color: 'var(--nq-ink)', border: '1px solid var(--nq-hairline)', borderRadius: 12, ...useSx(sx) }} {...clean(rest)}>
       {children}
     </div>
   )
@@ -667,7 +757,7 @@ export function TableRow({ children, ...rest }) {
 }
 export function TableCell({ children, sx, ...rest }) {
   return (
-    <td style={{ padding: '8px 10px', borderBottom: '1px solid var(--nq-hairline)', fontSize: 13, ...useSx(sx) }} {...clean(rest)}>
+    <td style={{ padding: '10px 12px', borderBottom: '1px solid var(--nq-hairline)', fontSize: 13, lineHeight: 1.45, color: 'var(--nq-ink)', ...useSx(sx) }} {...clean(rest)}>
       {children}
     </td>
   )

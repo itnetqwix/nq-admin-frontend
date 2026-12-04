@@ -55,12 +55,12 @@ export function DataGrid({
     <div className='flex min-w-0 flex-col' style={autoHeight ? undefined : { minHeight: 280 }}>
       <div className='min-w-0 overflow-x-auto rounded-xl border border-border'>
         <table className='w-full border-collapse text-left text-sm'>
-          <thead className='bg-white/[0.03] text-xs uppercase tracking-wide text-muted'>
+          <thead className='bg-white/[0.03] text-[12px] font-medium tracking-normal text-muted'>
             <tr>
               {columns.map(col => (
                 <th
                   key={col.field}
-                  className='whitespace-nowrap px-3 py-2 font-medium'
+                  className='whitespace-nowrap px-3 py-2.5 font-medium'
                   style={{ minWidth: col.minWidth || col.width || 120 }}
                 >
                   {col.headerName || col.field}
