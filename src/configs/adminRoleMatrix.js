@@ -179,7 +179,7 @@ const FULL_OPS = {
 
 const ROLE_MATRIX = {
   SuperAdmin: null,
-  Admin: perms(FULL_OPS),
+  Admin: perms({ ...FULL_OPS, nav_integrations: true }),
   Manager: perms({ ...FULL_OPS, can_hard_delete: false, users_delete: false, can_assign_admin_roles: false }),
   Operator: perms({
     nav_home: true,
