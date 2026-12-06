@@ -8,8 +8,26 @@ import { shortDay } from 'src/features/command-center/chartData'
 import { getGrowthPosthog } from 'src/services/peopleApi'
 import { ops } from 'src/styles/opsSurface'
 import { formatInt, formatPct, timeAgo } from 'src/utils/format'
-import { dailyTrend, eventLabel, funnelRows, isEmptyPosthog, posthogTiles, screenLabel, sourceLabel } from './posthogView'
-import { Box, Button, Grid, Table, TableBody, TableCell, TableHead, TableRow, Typography } from 'src/components/ui/muiBridge'
+import {
+  aiSummary,
+  dailyTrend,
+  errorSummary,
+  eventLabel,
+  funnelRows,
+  isEmptyPosthog,
+  posthogTiles,
+  screenLabel,
+  sourceLabel,
+  webVitalRows
+} from './posthogView'
+import { Box, Button, Chip, Grid, Table, TableBody, TableCell, TableHead, TableRow, Typography } from 'src/components/ui/muiBridge'
+
+const VITAL_CHIP_SX = {
+  good: { bgcolor: ops.successBg, color: ops.successFg },
+  'needs-improvement': { bgcolor: ops.warningBg, color: ops.warningFg },
+  poor: { bgcolor: ops.errorSoft, color: ops.dangerFg },
+  empty: { bgcolor: ops.canvasSoft2, color: ops.mute }
+}
 
 function MiniTable({ label, headers, rows }) {
   return (
@@ -41,6 +59,9 @@ export default function PostHogTab({ days }) {
   const tiles = useMemo(() => posthogTiles(data), [data])
   const trend = useMemo(() => dailyTrend(data?.daily), [data])
   const funnel = useMemo(() => funnelRows(data?.funnel), [data])
+  const vitals = useMemo(() => webVitalRows(data?.webVitals), [data?.webVitals])
+  const errors = useMemo(() => errorSummary(data?.errors), [data?.errors])
+  const ai = useMemo(() => aiSummary(data?.ai), [data?.ai])
 
   if (data && !data.configured) {
     return (
@@ -59,7 +80,22 @@ export default function PostHogTab({ days }) {
         <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
           {data?.generatedAt ? `Updated ${timeAgo(data.generatedAt)}. Cached for 10 minutes.` : q.error ? '' : 'Loading…'}
         </Typography>
-        <Box sx={{ display: 'flex', gap: 1 }}>
+        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+          {data?.webVitalsUrl ? (
+            <Button size='small' variant='outlined' href={data.webVitalsUrl} target='_blank' rel='noopener noreferrer'>
+              Web vitals
+            </Button>
+          ) : null}
+          {data?.errorTrackingUrl ? (
+            <Button size='small' variant='outlined' href={data.errorTrackingUrl} target='_blank' rel='noopener noreferrer'>
+              Errors
+            </Button>
+          ) : null}
+          {data?.aiUrl ? (
+            <Button size='small' variant='outlined' href={data.aiUrl} target='_blank' rel='noopener noreferrer'>
+              AI traces
+            </Button>
+          ) : null}
           {data?.replayUrl ? (
             <Button size='small' variant='outlined' href={data.replayUrl} target='_blank' rel='noopener noreferrer'>
               Watch recordings
@@ -142,6 +178,92 @@ export default function PostHogTab({ days }) {
       <Grid item xs={12} lg={6}>
         <ChartCard title='Most common actions' subtitle='Page views and tracked app events' loading={q.isLoading} empty={data && !data.topEvents.length}>
           <MiniTable label='Top events' headers={['Event', 'Times', 'People']} rows={(data?.topEvents || []).map(e => ({ key: e.event, cells: [eventLabel(e.event), formatInt(e.total), formatInt(e.users)] }))} />
+        </ChartCard>
+      </Grid>
+
+      <Grid item xs={12} lg={6}>
+        <ChartCard
+          title='Core Web Vitals (p75)'
+          subtitle={data ? `${formatInt(data.webVitals?.samples)} samples · Website` : 'Website performance'}
+          actions={
+            data?.webVitalsUrl ? (
+              <Button size='small' href={data.webVitalsUrl} target='_blank' rel='noopener noreferrer'>
+                Details
+              </Button>
+            ) : null
+          }
+          loading={q.isLoading}
+          empty={data && !data.webVitals?.samples}
+          emptyText='No Web Vitals samples yet'
+        >
+          <Grid container spacing={1.5}>
+            {vitals.map(v => (
+              <Grid item xs={6} key={v.key}>
+                <Box sx={{ p: 1.5, borderRadius: ops.radiusMd, bgcolor: ops.canvasSoft, border: `1px solid ${ops.hairline}` }}>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
+                    <Typography sx={{ fontFamily: ops.mono, fontSize: 11, color: ops.mute, textTransform: 'uppercase' }}>{v.label}</Typography>
+                    <Chip size='small' label={v.statusLabel} sx={{ height: 20, fontSize: 10.5, fontFamily: ops.mono, ...VITAL_CHIP_SX[v.status] }} />
+                  </Box>
+                  <Typography sx={{ mt: 0.75, fontFamily: ops.scoreboard, fontSize: 26, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{v.value}</Typography>
+                  <Typography sx={{ fontSize: 11.5, color: ops.mute }}>{v.hint}</Typography>
+                </Box>
+              </Grid>
+            ))}
+          </Grid>
+        </ChartCard>
+      </Grid>
+
+      <Grid item xs={12} lg={6}>
+        <ChartCard
+          title='Error tracking'
+          subtitle={
+            data
+              ? `${formatInt(errors.total)} errors · ${formatInt(errors.issues)} issues · ${formatInt(errors.users)} people affected`
+              : 'Web, API, and mobile exceptions'
+          }
+          actions={
+            data?.errorTrackingUrl ? (
+              <Button size='small' href={data.errorTrackingUrl} target='_blank' rel='noopener noreferrer'>
+                Open issues
+              </Button>
+            ) : null
+          }
+          loading={q.isLoading}
+          empty={data && !errors.total}
+          emptyText='No exceptions captured in this period'
+        >
+          <MiniTable
+            label='Top exceptions'
+            headers={['Error', 'Events', 'People']}
+            rows={errors.top.map(err => ({ key: err.key, cells: [err.label, err.totalLabel, err.usersLabel] }))}
+          />
+        </ChartCard>
+      </Grid>
+
+      <Grid item xs={12}>
+        <ChartCard
+          title='AI & OpenAI usage'
+          subtitle={
+            data
+              ? `${ai.callsLabel} calls · ${ai.tokensLabel} tokens · ${ai.costLabel} est. cost · ${ai.latencyLabel} avg latency · ${ai.errorsLabel} errors`
+              : 'LLM completions, embeddings, and transcriptions'
+          }
+          actions={
+            data?.aiUrl ? (
+              <Button size='small' href={data.aiUrl} target='_blank' rel='noopener noreferrer'>
+                LLM analytics
+              </Button>
+            ) : null
+          }
+          loading={q.isLoading}
+          empty={data && !ai.calls}
+          emptyText='No AI calls tracked yet'
+        >
+          <MiniTable
+            label='AI usage by feature'
+            headers={['Feature', 'Model', 'Calls', 'Cost', 'Errors']}
+            rows={ai.byFeature.map(f => ({ key: f.key, cells: [f.feature, f.model, f.callsLabel, f.costLabel, f.errorsLabel] }))}
+          />
         </ChartCard>
       </Grid>
     </Grid>

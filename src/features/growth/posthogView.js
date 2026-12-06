@@ -69,3 +69,101 @@ export function funnelRows(funnel = []) {
 export function isEmptyPosthog(data) {
   return Boolean(data?.configured) && !data.totals?.events
 }
+
+export function formatUsd(usd) {
+  if (usd === null || usd === undefined || usd === '' || !Number.isFinite(Number(usd))) return '—'
+  const n = Number(usd)
+  if (n === 0) return '$0.00'
+  return Math.abs(n) < 0.01 ? `$${n.toFixed(4)}` : `$${n.toFixed(2)}`
+}
+
+export function formatMs(ms) {
+  if (ms === null || ms === undefined || ms === '' || !Number.isFinite(Number(ms))) return '—'
+  const n = Number(ms)
+  return Math.abs(n) >= 1000 ? `${(n / 1000).toFixed(2)} s` : `${Math.round(n)} ms`
+}
+
+function vitalStatus(value, goodMax, needsWorkMax) {
+  if (value === null || value === undefined || !Number.isFinite(Number(value))) {
+    return { status: 'empty', statusLabel: 'No data' }
+  }
+  const n = Number(value)
+  if (n <= goodMax) return { status: 'good', statusLabel: 'Good' }
+  if (n <= needsWorkMax) return { status: 'needs-improvement', statusLabel: 'Needs work' }
+  return { status: 'poor', statusLabel: 'Poor' }
+}
+
+/** Core Web Vitals p75 cards with Google/PostHog good / needs-work / poor thresholds. */
+export function webVitalRows(webVitals = {}) {
+  const clsVal =
+    webVitals.cls === null || webVitals.cls === undefined || !Number.isFinite(Number(webVitals.cls))
+      ? '—'
+      : Number(webVitals.cls).toFixed(3)
+  return [
+    {
+      key: 'lcp',
+      label: 'LCP (load)',
+      hint: 'Good <= 2.50 s',
+      value: formatMs(webVitals.lcpMs),
+      ...vitalStatus(webVitals.lcpMs, 2500, 4000)
+    },
+    {
+      key: 'inp',
+      label: 'INP (responsiveness)',
+      hint: 'Good <= 200 ms',
+      value: formatMs(webVitals.inpMs),
+      ...vitalStatus(webVitals.inpMs, 200, 500)
+    },
+    {
+      key: 'cls',
+      label: 'CLS (visual stability)',
+      hint: 'Good <= 0.100',
+      value: clsVal,
+      ...vitalStatus(webVitals.cls, 0.1, 0.25)
+    },
+    {
+      key: 'fcp',
+      label: 'FCP (first paint)',
+      hint: 'Good <= 1.80 s',
+      value: formatMs(webVitals.fcpMs),
+      ...vitalStatus(webVitals.fcpMs, 1800, 3000)
+    }
+  ]
+}
+
+export function errorSummary(errors = {}) {
+  return {
+    total: Number(errors.total || 0),
+    users: Number(errors.users || 0),
+    issues: Number(errors.issues || 0),
+    top: (errors.top || []).map((row, idx) => ({
+      key: `${row.issueId || row.type}-${idx}`,
+      label: row.type ? `${row.type}: ${row.message || 'Unknown error'}` : row.message || 'Unknown error',
+      totalLabel: formatInt(row.total),
+      usersLabel: formatInt(row.users),
+      lastSeen: row.lastSeen || ''
+    }))
+  }
+}
+
+export function aiSummary(ai = {}) {
+  const input = Number(ai.inputTokens || 0)
+  const output = Number(ai.outputTokens || 0)
+  const calls = Number(ai.calls || 0)
+  return {
+    calls,
+    callsLabel: formatInt(calls),
+    tokensLabel: formatInt(input + output),
+    costLabel: formatUsd(ai.costUsd ?? 0),
+    latencyLabel: calls > 0 ? formatMs(ai.avgLatencyMs) : '—',
+    errorsLabel: formatInt(ai.errors ?? 0),
+    byFeature: (ai.byFeature || []).map((row, idx) => ({
+      key: `${row.feature}-${row.model}-${idx}`,
+      feature: eventLabel(row.feature),
+      model: row.model || 'unknown',
+      callsLabel: formatInt(row.calls),
+      costLabel: formatUsd(row.costUsd),
+      errorsLabel: formatInt(row.errors ?? 0)
+    }))
+  }
+}
