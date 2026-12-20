@@ -79,6 +79,7 @@ export const WORKSPACES = {
     tabs: [
       tab('Promo codes', '/apps/promo-codes', 'admin-nav-promo-codes', 'mdi:tag-multiple-outline'),
       tab('Referrals', '/apps/referrals', 'admin-nav-referrals', 'mdi:gift-outline'),
+      tab('Affiliates', '/apps/affiliates', 'admin-nav-affiliates', 'mdi:handshake-outline'),
       tab('Points', '/apps/points', 'admin-nav-points', 'mdi:star-circle-outline')
     ]
   },

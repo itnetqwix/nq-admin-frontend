@@ -39,6 +39,7 @@ export const ACL_ROUTE_SUBJECTS = {
   '/apps/subscribers': 'admin-nav-pricing',
   '/apps/promo-codes': 'admin-nav-promo-codes',
   '/apps/referrals': 'admin-nav-referrals',
+  '/apps/affiliates': 'admin-nav-affiliates',
   '/apps/points': 'admin-nav-points',
   '/apps/broadcasts': 'admin-nav-broadcasts',
   '/apps/banners': 'admin-nav-banners',

@@ -57,7 +57,8 @@ const defineRulesFor = (role, user) => {
     ['nav_points', 'admin-nav-points'],
     ['nav_platform_health', 'admin-nav-platform-health'],
     ['nav_integrations', 'admin-nav-integrations'],
-    ['nav_growth', 'admin-nav-growth']
+    ['nav_growth', 'admin-nav-growth'],
+    ['nav_affiliates', 'admin-nav-affiliates']
   ]
   nav.forEach(([key, subject]) => {
     if (ok(key)) can('read', subject)
@@ -92,6 +93,10 @@ const defineRulesFor = (role, user) => {
 
   // Points: viewing needs nav_points; changing settings / adjusting balances needs points_write.
   if (ok('points_write')) can('update', 'admin-nav-points')
+  // Affiliates: write/approve/export are separate keys, mirrored as CASL actions on dedicated subjects.
+  if (ok('affiliate_write')) can('update', 'admin-nav-affiliates')
+  if (ok('affiliate_approve')) can('update', 'admin-action-affiliate-approve')
+  if (ok('affiliate_export')) can('export', 'admin-action-affiliate-export')
   if (ok('support_write')) can('update', 'admin-nav-support-tickets')
   if (ok('can_manage_commission')) can('update', 'admin-action-commission')
   if (ok('can_process_refund') || ok('finance_refund')) can('update', 'admin-action-refund')

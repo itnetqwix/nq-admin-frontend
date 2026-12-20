@@ -41,6 +41,7 @@ const required = [
   '/apps/subscribers',
   '/apps/promo-codes',
   '/apps/referrals',
+  '/apps/affiliates',
   '/apps/points',
   '/apps/cms',
   '/apps/banners',
