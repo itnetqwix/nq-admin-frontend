@@ -9,12 +9,16 @@ import createEmotionServer from '@emotion/server/create-instance'
 
 // ** Utils Imports
 import { createEmotionCache } from 'src/@core/utils/create-emotion-cache'
+import { themeStyleSheet } from 'src/theme/tokens'
+import { themeBootScript } from 'src/design-system/theme/themeMode'
 
 class CustomDocument extends Document {
   render() {
     return (
       <Html lang='en'>
         <Head>
+          <style id='nq-theme-vars' dangerouslySetInnerHTML={{ __html: themeStyleSheet() }} />
+          <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
           <link rel='preconnect' href='https://fonts.googleapis.com' />
           <link rel='preconnect' href='https://fonts.gstatic.com' />
           <link
@@ -23,7 +27,8 @@ class CustomDocument extends Document {
           />
           <link rel='apple-touch-icon' sizes='180x180' href='/images/apple-touch-icon.png' />
           <link rel='shortcut icon' href='/images/favicon.png' />
-          <meta name='theme-color' content='#ffffff' />
+          <meta name='theme-color' content='#ffffff' media='(prefers-color-scheme: light)' />
+          <meta name='theme-color' content='#0B0F19' media='(prefers-color-scheme: dark)' />
           <meta name='mobile-web-app-capable' content='yes' />
         </Head>
         <body>

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import toast from 'react-hot-toast'
 import Icon from 'src/@core/components/icon'
 import { useSettings } from 'src/@core/hooks/useSettings'
+import { useThemeMode } from 'src/design-system/theme/ThemeProvider'
 import { useAuth } from 'src/hooks/useAuth'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
 import AdminPageShell from 'src/layouts/components/AdminPageShell'
@@ -47,6 +48,7 @@ export default function SettingsCenterPage() {
   const router = useRouter()
   const { user } = useAuth()
   const { settings, saveSettings } = useSettings()
+  const { preference: themePreference, setPreference: setThemePreference } = useThemeMode()
   const ability = useContext(AbilityContext)
 
   const sectionParam = String(router.query.section || '')
@@ -148,12 +150,14 @@ export default function SettingsCenterPage() {
   }
 
   const handlePreferenceChange = async patch => {
-    const nextSettings = { ...settings, ...patch }
+    const { mode, ...layoutPatch } = patch
+    if (mode) setThemePreference(mode)
+    if (!Object.keys(layoutPatch).length) return // theme is stored on this device only
+    const nextSettings = { ...settings, ...layoutPatch }
     saveSettings(nextSettings)
     setSavingPrefs(true)
     try {
       await putAdminPreferences({
-        theme_mode: nextSettings.mode,
         nav_collapsed: Boolean(nextSettings.navCollapsed),
         content_width: nextSettings.contentWidth,
         toast_position: nextSettings.toastPosition
@@ -534,13 +538,13 @@ export default function SettingsCenterPage() {
                   <Select
                     labelId='pref-theme-mode'
                     label='Color theme'
-                    value={settings.mode || 'dark'}
+                    value={themePreference}
                     disabled={savingPrefs}
                     onChange={e => void handlePreferenceChange({ mode: e.target.value })}
                   >
-                    <MenuItem value='dark'>Dark (Recommended for Ops)</MenuItem>
+                    <MenuItem value='system'>System (match my device)</MenuItem>
                     <MenuItem value='light'>Light</MenuItem>
-                    <MenuItem value='semi-dark'>Semi-dark sidebar</MenuItem>
+                    <MenuItem value='dark'>Dark</MenuItem>
                   </Select>
                 </FormControl>
               </Grid>

@@ -10,8 +10,9 @@ export function SheetContent({ className, side = 'left', children, ...props }) {
     side === 'right' ? 'right-0 top-0 h-full w-80' : 'left-0 top-0 h-full w-72'
   return (
     <Dialog.Portal>
-      <Dialog.Overlay className='fixed inset-0 z-40 bg-black/50' />
-      <Dialog.Content className={cn('fixed z-50 border-border bg-[#0E131F] text-foreground', sideClass, className)} {...props}>
+      <Dialog.Overlay className='fixed inset-0 z-40 bg-overlay' />
+      <Dialog.Content className={cn('fixed z-50 border-r border-sidebar-border bg-sidebar text-sidebar-fg shadow-drawer', sideClass, className)} aria-describedby={undefined} {...props}>
+        <Dialog.Title className='sr-only'>Navigation</Dialog.Title>
         {children}
       </Dialog.Content>
     </Dialog.Portal>

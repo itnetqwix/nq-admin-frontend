@@ -55,7 +55,7 @@ export function DataGrid({
     <div className='flex min-w-0 flex-col' style={autoHeight ? undefined : { minHeight: 280 }}>
       <div className='min-w-0 overflow-x-auto rounded-xl border border-border'>
         <table className='w-full border-collapse text-left text-sm'>
-          <thead className='bg-white/[0.03] text-[12px] font-medium tracking-normal text-muted'>
+          <thead className='bg-hover text-[12px] font-medium tracking-normal text-muted'>
             <tr>
               {columns.map(col => (
                 <th
@@ -88,7 +88,7 @@ export function DataGrid({
               return (
                 <tr
                   key={id}
-                  className={`border-t border-border ${onRowClick ? 'cursor-pointer hover:bg-white/[0.03]' : ''}`}
+                  className={`border-t border-border ${onRowClick ? 'cursor-pointer hover:bg-hover' : ''}`}
                   onClick={onRowClick ? () => onRowClick({ row, id }) : undefined}
                 >
                   {columns.map(col => {

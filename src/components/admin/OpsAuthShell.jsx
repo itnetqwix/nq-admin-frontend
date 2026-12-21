@@ -26,15 +26,15 @@ export default function OpsAuthShell({
 }) {
   const env = detectEnvLabel()
   return (
-    <div className='relative flex min-h-[100dvh] flex-col overflow-x-hidden bg-[#090D16] text-[#F8FAFC] lg:flex-row'>
-      <section className='relative hidden w-[46%] flex-col justify-between overflow-hidden border-r border-white/10 p-10 lg:flex'>
+    <div data-theme='dark' className='relative flex min-h-[100dvh] flex-col overflow-x-hidden bg-background text-foreground lg:flex-row'>
+      <section className='relative hidden w-[46%] flex-col justify-between overflow-hidden border-r border-border p-10 lg:flex'>
         <GridBg />
         <div className='relative'>
           <div className='mb-8 flex items-center gap-3'>
             <Image src='/images/favicon.png' alt='' width={36} height={36} />
             <div>
               <div className='text-sm font-semibold'>{themeConfig.templateName || 'NetQwix'}</div>
-              <div className='font-mono text-[10px] uppercase tracking-[0.16em] text-[#94A3B8]'>Admin</div>
+              <div className='font-mono text-[10px] uppercase tracking-[0.16em] text-muted'>Admin</div>
             </div>
           </div>
           <Badge variant='live'>{env}</Badge>
@@ -43,10 +43,10 @@ export default function OpsAuthShell({
         <ul className='relative space-y-4'>
           {HIGHLIGHTS.map(item => (
             <li key={item.title} className='flex gap-3'>
-              <span className='mt-0.5 text-[#6B8CFF]'><Icon icon={item.icon} fontSize={18} /></span>
+              <span className='mt-0.5 text-accent'><Icon icon={item.icon} fontSize={18} /></span>
               <span>
                 <div className='text-sm font-medium'>{item.title}</div>
-                <div className='text-sm text-[#94A3B8]'>{item.body}</div>
+                <div className='text-sm text-muted'>{item.body}</div>
               </span>
             </li>
           ))}
@@ -58,11 +58,11 @@ export default function OpsAuthShell({
             <div className='text-sm font-semibold'>{themeConfig.templateName || 'NetQwix'}</div>
             <Badge className='mt-2' variant='live'>{env}</Badge>
           </div>
-          <div className='font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8]'>{eyebrow}</div>
+          <div className='font-mono text-[11px] uppercase tracking-[0.12em] text-muted'>{eyebrow}</div>
           <h1 className='mt-2 text-2xl font-semibold tracking-tight'>{title}</h1>
-          {subtitle ? <p className='mt-2 text-sm text-[#94A3B8]'>{subtitle}</p> : null}
+          {subtitle ? <p className='mt-2 text-sm text-muted'>{subtitle}</p> : null}
           <div className='mt-6'>{children}</div>
-          <p className='mt-8 text-xs text-[#64748B]'>{footerNote}</p>
+          <p className='mt-8 text-xs text-muted'>{footerNote}</p>
         </div>
       </section>
     </div>

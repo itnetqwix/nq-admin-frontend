@@ -23,7 +23,7 @@ export function DropdownMenuItem({ className, ...props }) {
   return (
     <Menu.Item
       className={cn(
-        'flex cursor-pointer select-none items-center gap-2 rounded-md px-2 py-2 outline-none data-[highlighted]:bg-white/5',
+        'flex cursor-pointer select-none items-center gap-2 rounded-md px-2 py-2 outline-none data-[highlighted]:bg-hover',
         className
       )}
       {...props}

@@ -1,5 +1,5 @@
-import AdminShell from 'src/layouts/AdminShell'
+import AppShell from 'src/app-shell/AppShell'
 
-const UserLayout = ({ children }) => <AdminShell>{children}</AdminShell>
+const UserLayout = ({ children }) => <AppShell>{children}</AppShell>
 
 export default UserLayout

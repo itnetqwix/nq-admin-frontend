@@ -3,14 +3,14 @@ import { cva } from 'class-variance-authority'
 import { cn } from 'src/lib/cn'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        default: 'bg-accent text-white hover:bg-accent/90',
-        outline: 'border border-border bg-transparent text-foreground hover:bg-white/5',
-        ghost: 'text-foreground hover:bg-white/5',
-        destructive: 'bg-red-500/15 text-red-300 hover:bg-red-500/25'
+        default: 'bg-accent text-on-accent hover:bg-accent/90',
+        outline: 'border border-border bg-transparent text-foreground hover:bg-hover',
+        ghost: 'text-foreground hover:bg-hover',
+        destructive: 'border border-danger-border bg-danger-bg text-danger-fg hover:bg-danger-bg hover:brightness-95'
       },
       size: {
         default: 'h-9 px-3',

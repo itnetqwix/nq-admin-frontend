@@ -2,7 +2,7 @@
  * Multi-screen domain workspaces.
  *
  * Each workspace groups closely related routes under one sidebar entry and renders
- * a top WorkspaceNavBar so admins can switch tabs in 1 click without losing deep-linked URLs.
+ * a top WorkspaceTabs so admins can switch tabs in 1 click without losing deep-linked URLs.
  * Every tab subject must match src/configs/acl.js and src/configs/aclRouteSubjects.js.
  */
 

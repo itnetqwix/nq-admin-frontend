@@ -1,6 +1,7 @@
 import { Children, cloneElement, forwardRef, useEffect, useState } from 'react'
 import NextLink from 'next/link'
 import { DataGrid } from 'src/components/ui/data-grid'
+import { useThemeMode } from 'src/design-system/theme/ThemeProvider'
 
 const SPACE = new Set([
   'p', 'px', 'py', 'pt', 'pr', 'pb', 'pl', 'm', 'mx', 'my', 'mt', 'mr', 'mb', 'ml', 'gap',
@@ -100,9 +101,9 @@ function buildTheme(mode) {
       text: { primary: 'var(--nq-ink)', secondary: 'var(--nq-mute)', disabled: 'var(--nq-mute)' },
       background: { paper: 'var(--nq-canvas)', default: 'var(--nq-page-tint)' },
       divider: 'var(--nq-hairline)',
-      action: { hover: 'rgba(255,255,255,0.06)', selected: 'rgba(255,255,255,0.08)', disabled: 'rgba(255,255,255,0.3)' },
+      action: { hover: 'var(--nq-hover)', selected: 'var(--nq-selected)', disabled: 'var(--nq-mute)' },
       common: { white: '#fff', black: '#000' },
-      customColors: { bodyBg: 'var(--nq-page-tint)', main: 'var(--nq-ink)', trackBg: 'rgba(255,255,255,0.06)', tableHeaderBg: 'rgba(255,255,255,0.03)' }
+      customColors: { bodyBg: 'var(--nq-page-tint)', main: 'var(--nq-ink)', trackBg: 'var(--nq-hover)', tableHeaderBg: 'var(--nq-hover)' }
     }),
     typography: {
       fontFamily: SANS,
@@ -136,8 +137,9 @@ function buildTheme(mode) {
 }
 
 export function useTheme() {
-  const mode = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
-  return buildTheme(mode)
+  // Subscribes to ThemeProvider so components re-render on a mode change.
+  const { resolved } = useThemeMode()
+  return buildTheme(resolved)
 }
 
 export function useMediaQuery(query) {

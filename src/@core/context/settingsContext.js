@@ -6,7 +6,6 @@ import themeConfig from 'src/configs/themeConfig'
 
 const initialSettings = {
   themeColor: 'primary',
-  mode: themeConfig.mode,
   skin: themeConfig.skin,
   footer: themeConfig.footer,
   layout: themeConfig.layout,
@@ -78,9 +77,6 @@ export const SettingsProvider = ({ children, pageSettings }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pageSettings])
   useEffect(() => {
-    if (settings.layout === 'horizontal' && settings.mode === 'semi-dark') {
-      saveSettings({ ...settings, mode: 'light' })
-    }
     if (settings.layout === 'horizontal' && settings.appBar === 'hidden') {
       saveSettings({ ...settings, appBar: 'fixed' })
     }

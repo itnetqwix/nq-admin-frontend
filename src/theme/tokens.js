@@ -16,8 +16,6 @@
 const shared = {
   night: '#0B0F19',
   nightLift: '#121826',
-  sidebarBg: '#0E131F',
-  topbarBg: 'rgba(14, 19, 31, 0.90)',
   borderDark: 'rgba(255, 255, 255, 0.08)',
   borderDarkHover: 'rgba(255, 255, 255, 0.16)',
   indigoSoft: 'rgba(99, 102, 241, 0.15)',
@@ -41,9 +39,26 @@ const fixed = {
 
 export const lightTokens = {
   ...shared,
+  // App chrome (sidebar / topbar) follows the mode.
+  sidebarBg: '#FFFFFF',
+  sidebarFg: '#3D4450',
+  sidebarFgStrong: '#12161C',
+  sidebarFgMuted: '#667085',
+  sidebarBorder: '#D8DCE3',
+  sidebarHover: 'rgba(18, 22, 28, 0.05)',
+  sidebarActive: 'rgba(43, 95, 255, 0.10)',
+  topbarBg: 'rgba(255, 255, 255, 0.92)',
+  // Interaction overlays that stay visible on the surface of their mode.
+  hover: 'rgba(18, 22, 28, 0.05)',
+  pressed: 'rgba(18, 22, 28, 0.09)',
+  selected: 'rgba(43, 95, 255, 0.10)',
+  overlay: 'rgba(18, 22, 28, 0.45)',
+  focusRing: 'rgba(43, 95, 255, 0.45)',
+  onAccent: '#FFFFFF',
+  skeleton: 'rgba(18, 22, 28, 0.08)',
   ink: '#12161C',
   body: '#3D4450',
-  mute: '#7A8190',
+  mute: '#667085',
   hairline: '#D8DCE3',
   canvas: '#FFFFFF',
   canvasSoft: '#F3F4F6',
@@ -87,6 +102,21 @@ export const lightTokens = {
 
 export const darkTokens = {
   ...shared,
+  sidebarBg: '#0E131F',
+  sidebarFg: '#CBD5E1',
+  sidebarFgStrong: '#F8FAFC',
+  sidebarFgMuted: '#94A3B8',
+  sidebarBorder: 'rgba(255, 255, 255, 0.08)',
+  sidebarHover: 'rgba(255, 255, 255, 0.05)',
+  sidebarActive: 'rgba(107, 140, 255, 0.16)',
+  topbarBg: 'rgba(14, 19, 31, 0.90)',
+  hover: 'rgba(255, 255, 255, 0.06)',
+  pressed: 'rgba(255, 255, 255, 0.10)',
+  selected: 'rgba(107, 140, 255, 0.16)',
+  overlay: 'rgba(0, 0, 0, 0.60)',
+  focusRing: 'rgba(107, 140, 255, 0.55)',
+  onAccent: '#FFFFFF',
+  skeleton: 'rgba(255, 255, 255, 0.10)',
   ink: '#F8FAFC',
   body: '#CBD5E1',
   mute: '#94A3B8',
@@ -144,6 +174,46 @@ export function tokenCssVars(mode) {
     vars[tokenVarName(key)] = source[key]
   })
   return vars
+}
+
+/** "r g b" for a #rgb / #rrggbb / rgb() / rgba() color, or null (gradients, shadows, fonts). */
+export function colorToRgbTriplet(value) {
+  const v = String(value).trim()
+  let m = /^#([0-9a-f]{6})$/i.exec(v)
+  if (m) {
+    const n = parseInt(m[1], 16)
+    return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`
+  }
+  m = /^#([0-9a-f]{3})$/i.exec(v)
+  if (m) return m[1].split('').map(c => parseInt(c + c, 16)).join(' ')
+  m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(v)
+  return m ? `${m[1]} ${m[2]} ${m[3]}` : null
+}
+
+/**
+ * Extra `--nq-<token>-rgb` triplets so Tailwind opacity modifiers (`bg-accent/15`) can work.
+ * Kept apart from tokenCssVars so that map stays one-variable-per-token.
+ */
+export function tokenRgbVars(mode) {
+  const source = mode === 'dark' ? darkTokens : lightTokens
+  const vars = {}
+  Object.keys(source).forEach(key => {
+    const triplet = colorToRgbTriplet(source[key])
+    if (triplet) vars[`${tokenVarName(key)}-rgb`] = triplet
+  })
+  return vars
+}
+
+const cssBlock = vars =>
+  Object.entries(vars)
+    .map(([k, v]) => `${k}:${v};`)
+    .join('')
+
+/** Full stylesheet of theme variables; injected in <head> by _document so first paint is already themed. */
+export function themeStyleSheet() {
+  const light = { ...tokenCssVars('light'), ...tokenRgbVars('light') }
+  const dark = { ...tokenCssVars('dark'), ...tokenRgbVars('dark') }
+  return `:root,[data-theme='light']{color-scheme:light;${cssBlock(light)}}[data-theme='dark']{color-scheme:dark;${cssBlock(dark)}}`
 }
 
 /** Literal token values for the given MUI palette mode — for charts and other non-CSS consumers. */

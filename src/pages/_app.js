@@ -35,6 +35,7 @@ import Spinner from 'src/@core/components/spinner'
 import { AuthProvider } from 'src/context/AuthContext'
 import { AdminRealtimeProvider } from 'src/context/AdminRealtimeContext'
 import { SettingsConsumer, SettingsProvider } from 'src/@core/context/settingsContext'
+import { ThemeProvider } from 'src/design-system/theme/ThemeProvider'
 import { Provider as ReduxProvider } from 'react-redux'
 import { store } from 'src/store'
 
@@ -127,6 +128,7 @@ const App = props => {
       <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <AdminRealtimeProvider>
+          <ThemeProvider>
           <SettingsProvider {...(setConfig ? { pageSettings: setConfig() } : {})}>
             <SettingsConsumer>
               {({ settings }) => {
@@ -145,6 +147,7 @@ const App = props => {
               }}
             </SettingsConsumer>
           </SettingsProvider>
+          </ThemeProvider>
         </AdminRealtimeProvider>
       </AuthProvider>
       </QueryClientProvider>

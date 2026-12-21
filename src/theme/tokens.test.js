@@ -1,7 +1,19 @@
 import fs from 'fs'
 import path from 'path'
 import { describe, expect, it } from 'vitest'
-import { darkTokens, lightTokens, ops, rawTokens, tokenCssVars, tokens, tokensForMode, tokenVarName } from './tokens'
+import {
+  colorToRgbTriplet,
+  darkTokens,
+  lightTokens,
+  ops,
+  rawTokens,
+  themeStyleSheet,
+  tokenCssVars,
+  tokenRgbVars,
+  tokens,
+  tokensForMode,
+  tokenVarName
+} from './tokens'
 
 describe('token maps', () => {
   it('define exactly the same keys in light and dark', () => {
@@ -62,6 +74,35 @@ describe('tokenCssVars', () => {
 
   it('treats anything other than "dark" as light (semi-dark content is light)', () => {
     expect(tokenCssVars('semi-dark')['--nq-ink']).toBe(lightTokens.ink)
+  })
+})
+
+describe('rgb triplets and stylesheet', () => {
+  it('parses hex and rgba colors, and skips non-colors', () => {
+    expect(colorToRgbTriplet('#2B5FFF')).toBe('43 95 255')
+    expect(colorToRgbTriplet('#fff')).toBe('255 255 255')
+    expect(colorToRgbTriplet('rgba(18, 22, 28, 0.05)')).toBe('18 22 28')
+    expect(colorToRgbTriplet('0 1px 3px 0 rgba(0,0,0,0.1)')).toBeNull()
+    expect(colorToRgbTriplet('"Inter", sans-serif')).toBeNull()
+  })
+
+  it('emits triplets for the tokens Tailwind uses with opacity modifiers', () => {
+    ;['accent', 'live', 'canvas', 'hairline', 'sidebarBg', 'hover'].forEach(key => {
+      expect(tokenRgbVars('light')[`${tokenVarName(key)}-rgb`], key).toBeTruthy()
+      expect(tokenRgbVars('dark')[`${tokenVarName(key)}-rgb`], key).toBeTruthy()
+    })
+  })
+
+  it('stylesheet carries both modes so first paint needs no JS', () => {
+    const css = themeStyleSheet()
+    expect(css).toContain(":root,[data-theme='light']{color-scheme:light;")
+    expect(css).toContain("[data-theme='dark']{color-scheme:dark;")
+    expect(css).toContain(`--nq-ink:${darkTokens.ink}`)
+  })
+
+  it('app chrome follows the mode (no fixed dark sidebar in light)', () => {
+    expect(lightTokens.sidebarBg).not.toBe(darkTokens.sidebarBg)
+    expect(lightTokens.sidebarFg).not.toBe(darkTokens.sidebarFg)
   })
 })
 

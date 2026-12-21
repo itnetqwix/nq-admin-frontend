@@ -6,7 +6,7 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: 'border-border bg-white/5 text-body',
+        default: 'border-border bg-hover text-body',
         accent: 'border-accent/40 bg-accent/15 text-accent',
         live: 'border-live/40 bg-live/15 text-live'
       }

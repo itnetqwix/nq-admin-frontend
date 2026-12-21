@@ -12,7 +12,7 @@ export function TooltipContent({ children, ...props }) {
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
         sideOffset={6}
-        className='z-50 rounded-md bg-black px-2 py-1 text-xs text-white'
+        className='z-50 rounded-md border border-border bg-card px-2 py-1 text-xs text-foreground shadow-card'
         {...props}
       >
         {children}

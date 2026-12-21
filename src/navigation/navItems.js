@@ -3,7 +3,7 @@
  *
  * Organized into 6 domain hubs (~21 crisp links instead of 45 scattered routes).
  * Multi-screen workflows use `workspaceLink(...)` backed by src/navigation/workspaces.js,
- * which renders a top WorkspaceNavBar and keeps every legacy deep link working.
+ * which renders a top WorkspaceTabs and keeps every legacy deep link working.
  * Subjects must match src/configs/acl.js (admin-nav-*).
  */
 import { WORKSPACES, resolveWorkspaceLanding } from 'src/navigation/workspaces'
