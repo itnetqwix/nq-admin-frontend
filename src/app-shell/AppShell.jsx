@@ -7,7 +7,7 @@ import AdminCommandPalette from 'src/app-shell/AdminCommandPalette'
 import Sidebar, { NavList, SidebarBrand } from 'src/app-shell/Sidebar'
 import Topbar from 'src/app-shell/Topbar'
 import WorkspaceTabs from 'src/app-shell/WorkspaceTabs'
-import { cleanPath } from 'src/app-shell/navActive'
+import { cleanPath, findActiveEntry } from 'src/app-shell/navActive'
 import { Sheet, SheetContent } from 'src/components/ui/sheet'
 import { useAdminRealtime } from 'src/context/AdminRealtimeContext'
 import { findWorkspaceForPath } from 'src/navigation/workspaces'
@@ -30,7 +30,7 @@ export default function AppShell({ children }) {
   const pathname = cleanPath(router.pathname || '')
   const ws = findWorkspaceForPath(pathname)
   const tab = ws?.tabs?.find(t => t.path === pathname)
-  const crumb = ws ? (tab ? `${ws.title} / ${tab.label}` : ws.title) : eyebrowForPath(pathname) || 'Command Center'
+
 
   const groups = useMemo(
     () =>
@@ -39,6 +39,24 @@ export default function AppShell({ children }) {
         .filter(group => group.children.length),
     [ability]
   )
+
+  const crumbs = useMemo(() => {
+    const entry = findActiveEntry(groups, pathname)
+    const out = []
+    if (entry) {
+      if (groups.length > 1 && entry.group.title !== entry.item.title) out.push({ label: entry.group.title })
+      out.push({ label: entry.item.title, href: tab ? entry.item.path : undefined })
+    } else {
+      out.push({ label: eyebrowForPath(pathname) || 'Admin' })
+    }
+    if (tab && tab.label !== entry?.item.title) out.push({ label: tab.label })
+    return out
+  }, [groups, pathname, tab])
+
+  useEffect(() => {
+    const last = crumbs[crumbs.length - 1]?.label
+    document.title = last ? `${last} · NetQwix Admin` : 'NetQwix Admin'
+  }, [crumbs])
 
   // The mobile drawer closes on any navigation, however it was triggered.
   useEffect(() => {
@@ -75,7 +93,7 @@ export default function AppShell({ children }) {
         </Sheet>
         <div className='flex min-w-0 flex-1 flex-col'>
           <Topbar
-            crumb={crumb}
+            crumbs={crumbs}
             socketConnected={socketConnected}
             onOpenNav={() => setDrawerOpen(true)}
             onOpenSearch={() => setPalette(true)}

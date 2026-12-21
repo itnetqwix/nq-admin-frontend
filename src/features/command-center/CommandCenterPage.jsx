@@ -9,7 +9,6 @@ import AdminRefreshButton from 'src/components/admin/AdminRefreshButton'
 import AreaTrend from 'src/components/admin/charts/AreaTrend'
 import ChartCard from 'src/components/admin/charts/ChartCard'
 import KpiTile from 'src/components/admin/KpiTile'
-import StatusPill from 'src/components/admin/StatusPill'
 import { useAdminRealtime } from 'src/context/AdminRealtimeContext'
 import { useInvalidateOnAdminEvent } from 'src/hooks/useAdminLive'
 import ActiveUsersTable from 'src/components/legacy/tables/UsersTable'
@@ -89,9 +88,6 @@ export default function CommandCenterPage() {
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
-      <StatusPill tone={socketConnected ? 'live' : 'warning'} pulse={socketConnected} size='sm'>
-        {socketConnected ? 'Live' : 'Polling'}
-      </StatusPill>
       <AdminRefreshButton onClick={() => query.refetch()} loading={query.isFetching} label='Refresh' />
     </>
   )
@@ -111,6 +107,7 @@ export default function CommandCenterPage() {
 
   return (
     <AdminPageShell
+      bare
       title='Command Center'
       subtitle='What needs you, what is happening right now, and how the business is trending.'
       actions={actions}
@@ -172,8 +169,8 @@ export default function CommandCenterPage() {
               <Section
                 title='Top errors, last 24h'
                 subtitle={
-                  sentry.data
-                    ? `${sentry.data.unresolvedIssues} unresolved · ${sentry.data.newOrRegressed} new or regressed`
+                  sentry.data && sentry.data.unresolvedIssues != null
+                    ? `${sentry.data.unresolvedIssues} unresolved · ${sentry.data.newOrRegressed ?? 0} new or regressed`
                     : 'From Sentry, ranked by people affected'
                 }
               >
@@ -215,7 +212,7 @@ export default function CommandCenterPage() {
       </ApexChartWrapper>
 
       <Box sx={{ mt: 3 }}>
-        <ActiveUsersTable />
+        <ActiveUsersTable embedded />
       </Box>
     </AdminPageShell>
   )

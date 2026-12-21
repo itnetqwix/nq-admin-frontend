@@ -1,11 +1,12 @@
-import { Menu, Search } from 'lucide-react'
+import Link from 'next/link'
+import { ChevronRight, Menu, Search } from 'lucide-react'
 import AdminEnvBanner from 'src/app-shell/AdminEnvBanner'
 import AlertBell from 'src/components/admin/AlertBell'
 import ThemeToggle from 'src/app-shell/ThemeToggle'
 import UserMenu from 'src/app-shell/UserMenu'
 import { cn } from 'src/lib/cn'
 
-export default function Topbar({ crumb, socketConnected, onOpenNav, onOpenSearch }) {
+export default function Topbar({ crumbs = [], socketConnected, onOpenNav, onOpenSearch }) {
   return (
     <header className='sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-border bg-topbar px-3 backdrop-blur'>
       <button
@@ -26,16 +27,34 @@ export default function Topbar({ crumb, socketConnected, onOpenNav, onOpenSearch
         <span className='hidden sm:inline'>Search</span>
         <kbd className='hidden rounded border border-border px-1 text-[10px] md:inline'>⌘K</kbd>
       </button>
-      <div className='hidden min-w-0 truncate text-sm text-body md:block' aria-live='polite'>
-        {crumb}
-      </div>
+      <nav aria-label='Breadcrumb' className='hidden min-w-0 items-center gap-1.5 truncate text-sm md:flex'>
+        {crumbs.map((c, i) => {
+          const last = i === crumbs.length - 1
+          return (
+            <span key={`${c.label}-${i}`} className='flex min-w-0 items-center gap-1.5'>
+              {i > 0 ? <ChevronRight size={14} className='shrink-0 text-muted' aria-hidden /> : null}
+              {c.href && !last ? (
+                <Link href={c.href} className='truncate text-muted hover:text-foreground'>
+                  {c.label}
+                </Link>
+              ) : (
+                <span className={cn('truncate', last ? 'font-semibold text-foreground' : 'text-muted')} aria-current={last ? 'page' : undefined}>
+                  {c.label}
+                </span>
+              )}
+            </span>
+          )
+        })}
+      </nav>
       <div className='ml-auto flex items-center gap-2'>
         <span
+          title={socketConnected ? 'Realtime updates connected' : 'Realtime disconnected — refreshing every 30s'}
           className={cn(
-            'hidden rounded-full px-2 py-0.5 text-[10px] font-semibold sm:inline',
-            socketConnected ? 'bg-live/15 text-live' : 'bg-hover text-muted'
+            'hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold sm:inline-flex',
+            socketConnected ? 'bg-live/15 text-live' : 'bg-warning-bg text-warning-fg'
           )}
         >
+          <span className={cn('h-1.5 w-1.5 rounded-full bg-current', socketConnected && 'animate-pulse')} aria-hidden />
           {socketConnected ? 'Live' : 'Polling'}
         </span>
         <AdminEnvBanner />

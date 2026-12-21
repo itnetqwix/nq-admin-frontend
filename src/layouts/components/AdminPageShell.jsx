@@ -1,7 +1,5 @@
-import { useRouter } from 'next/router'
 import Icon from 'src/@core/components/icon'
 import { AdminLoadingState } from 'src/components/admin/AdminLoadingState'
-import { eyebrowForPath } from 'src/styles/opsPageEyebrows'
 
 export function AdminPageSection({ title, subtitle, description, children, withDivider = false, action, icon }) {
   const desc = subtitle || description
@@ -42,8 +40,8 @@ export default function AdminPageShell({
   loadingMessage = 'Loading…',
   bare = false
 }) {
-  const router = useRouter()
-  const resolvedEyebrow = eyebrow ?? eyebrowForPath(router.pathname)
+  // The top bar breadcrumb already names the section, so the eyebrow is opt-in.
+  const resolvedEyebrow = eyebrow
   const headerActions = actions ?? action
 
   const header = (
