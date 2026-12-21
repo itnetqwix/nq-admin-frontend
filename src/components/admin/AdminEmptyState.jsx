@@ -54,11 +54,11 @@ export default function AdminEmptyState({
             mt: 0.5,
             textTransform: 'none',
             fontWeight: 500,
-            bgcolor: ops.ink,
-            color: '#fff',
+            bgcolor: ops.emphasis,
+            color: ops.onEmphasis,
             borderRadius: ops.radiusSm,
             px: 1.5,
-            '&:hover': { bgcolor: '#000' }
+            '&:hover': { opacity: 0.9 }
           }}
         >
           {actionLabel}

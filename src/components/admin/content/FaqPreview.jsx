@@ -25,7 +25,7 @@ export default function FaqPreview({ sections = [] }) {
     .filter(sec => sec.title && sec.items.length)
 
   return (
-    <Box sx={{ px: `${frame.contentPadding}px`, py: 1.5, bgcolor: '#f4f6f9', minHeight: 320 }}>
+    <Box data-theme='light' sx={{ px: `${frame.contentPadding}px`, py: 1.5, bgcolor: '#f4f6f9', color: '#12161c', minHeight: 320 }}>
       <Typography variant='caption' color='text.secondary' fontWeight={700} sx={{ mb: 1, display: 'block' }}>
         Settings → FAQ
       </Typography>

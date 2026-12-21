@@ -18,7 +18,7 @@ export const ToolbarRefreshExport = ({ onRefresh, onExport, exportLabel = 'Expor
       startIcon={<FileDownloadOutlinedIcon />}
       onClick={onExport}
       disabled={busy}
-      sx={{ textTransform: 'none', bgcolor: ops.ink, '&:hover': { bgcolor: '#000' } }}
+      sx={{ textTransform: 'none', bgcolor: ops.emphasis, '&:hover': { opacity: 0.9 } }}
     >
       {exportLabel}
     </Button>

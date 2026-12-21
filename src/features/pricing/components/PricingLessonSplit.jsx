@@ -211,7 +211,7 @@ export default function PricingLessonSplit({
               fontFamily: ops.mono,
               fontSize: 12,
               px: 1.5,
-              '&.Mui-selected': { bgcolor: ops.ink, color: '#fff', '&:hover': { bgcolor: '#000' } }
+              '&.Mui-selected': { bgcolor: ops.emphasis, color: ops.onEmphasis, '&:hover': { opacity: 0.9 } }
             }
           }}
         >

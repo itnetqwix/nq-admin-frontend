@@ -36,7 +36,7 @@ export default function ChannelPicker({ selected, onChange, onSelectAll, onClear
           sx={{
             fontFamily: ops.mono,
             fontSize: 11,
-            bgcolor: selected.length ? ops.ink : ops.canvasSoft2,
+            bgcolor: selected.length ? ops.emphasis : ops.canvasSoft2,
             color: selected.length ? '#fff' : ops.mute
           }}
         />

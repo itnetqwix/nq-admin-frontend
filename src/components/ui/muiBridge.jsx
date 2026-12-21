@@ -162,11 +162,19 @@ export function alpha(color, a = 1) {
     const n = parseInt(color.slice(1), 16)
     return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`
   }
+  if (typeof color === 'string' && color.startsWith('var(')) {
+    // CSS variables cannot be parsed into channels; let the browser mix the alpha in.
+    return `color-mix(in srgb, ${color} ${Math.round(Math.max(0, Math.min(1, a)) * 100)}%, transparent)`
+  }
+  const rgb = typeof color === 'string' && /^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/.exec(color)
+  if (rgb) return `rgba(${rgb[1]}, ${rgb[2]}, ${rgb[3]}, ${a})`
   return color
 }
-export const darken = c => c
-export const lighten = c => c
-export const emphasize = c => c
+const mixWith = (target, amount) => c =>
+  typeof c === 'string' && c ? `color-mix(in srgb, ${c} ${Math.round((1 - amount) * 100)}%, ${target})` : c
+export const darken = (c, amount = 0.2) => mixWith('black', amount)(c)
+export const lighten = (c, amount = 0.2) => mixWith('white', amount)(c)
+export const emphasize = (c, amount = 0.15) => mixWith('black', amount)(c)
 
 export function createTheme(options = {}) {
   const theme = buildTheme(options.palette?.mode === 'light' ? 'light' : 'dark')
@@ -227,6 +235,114 @@ function toStyle(sx, theme, width) {
   return out
 }
 
+// ---- Nested selectors ------------------------------------------------------------------------
+// MUI `sx` / styled() allow `'&:hover'`, `'& .child'` and `'@media …'` keys. Inline styles cannot express
+// those, so they are compiled to real CSS under a generated class and injected once into <head>.
+const UNITLESS = new Set(['opacity', 'zIndex', 'fontWeight', 'lineHeight', 'flex', 'flexGrow', 'flexShrink', 'order', 'zoom'])
+const STATE_SELECTOR = /:(hover|focus|focus-visible|focus-within|active|disabled)|\[aria-/
+const injectedSx = new Set()
+
+const kebab = k => k.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)
+
+function hashString(str) {
+  let h = 5381
+  for (let i = 0; i < str.length; i += 1) h = ((h << 5) + h + str.charCodeAt(i)) | 0
+  return (h >>> 0).toString(36)
+}
+
+function isSelectorKey(key) {
+  return key.startsWith('&') || key.startsWith('@') || /[.\s:>[]/.test(key)
+}
+
+function declarations(obj, theme, width, important) {
+  const style = toStyle(obj, theme, width)
+  return Object.entries(style)
+    .map(([k, v]) => {
+      if (v == null || v === '') return ''
+      const val = typeof v === 'number' && v !== 0 && !UNITLESS.has(k) ? `${v}px` : v
+      return `${kebab(k)}:${val}${important && !/!important/.test(String(val)) ? ' !important' : ''};`
+    })
+    .join('')
+}
+
+function collectNested(sx, theme, width, selector, out) {
+  if (!sx) return
+  if (Array.isArray(sx)) return sx.forEach(item => collectNested(item, theme, width, selector, out))
+  if (typeof sx === 'function') return collectNested(sx(theme), theme, width, selector, out)
+  if (typeof sx !== 'object') return
+  Object.entries(sx).forEach(([key, raw]) => {
+    const val = typeof raw === 'function' ? raw(theme) : raw
+    if (!val || typeof val !== 'object' || Array.isArray(val) || !isSelectorKey(key)) return
+    if (key.includes('Mui')) return // MUI-internal class names do not exist in this DOM
+    if (key.startsWith('@')) {
+      const inner = []
+      collectNested(val, theme, width, selector, inner)
+      const own = declarations(val, theme, width, false)
+      const body = (own ? `${selector}{${own}}` : '') + inner.join('')
+      if (body) out.push(`${key}{${body}}`)
+      return
+    }
+    const full = key.includes('&') ? key.replace(/&/g, selector) : `${selector} ${key}`
+    const decl = declarations(val, theme, width, STATE_SELECTOR.test(key)) // state rules must beat inline styles
+    if (decl) out.push(`${full}{${decl}}`)
+    collectNested(val, theme, width, full, out)
+  })
+}
+
+/** Inline style for plain keys + a generated className for nested selectors. */
+function useSxProps(sx) {
+  const theme = useTheme()
+  const width = useWidth()
+  const style = toStyle(sx, theme, width)
+  const rules = []
+  try {
+    collectNested(sx, theme, width, '.__sx', rules)
+  } catch {
+    return { style, className: undefined }
+  }
+  if (!rules.length) return { style, className: undefined }
+  const css = rules.join('')
+  const className = `nqsx-${hashString(css)}`
+  if (typeof document !== 'undefined' && !injectedSx.has(className)) {
+    injectedSx.add(className)
+    let el = document.getElementById('nq-sx')
+    if (!el) {
+      el = document.createElement('style')
+      el.id = 'nq-sx'
+      document.head.appendChild(el)
+    }
+    el.appendChild(document.createTextNode(css.split('.__sx').join(`.${className}`)))
+  }
+  return { style, className }
+}
+
+function useNestedClass(sx) {
+  const theme = useTheme()
+  const width = useWidth()
+  const rules = []
+  try {
+    collectNested(sx, theme, width, '.__sx', rules)
+  } catch {
+    return undefined
+  }
+  if (!rules.length) return undefined
+  const css = rules.join('')
+  const className = `nqsx-${hashString(css)}`
+  if (typeof document !== 'undefined' && !injectedSx.has(className)) {
+    injectedSx.add(className)
+    let el = document.getElementById('nq-sx')
+    if (!el) {
+      el = document.createElement('style')
+      el.id = 'nq-sx'
+      document.head.appendChild(el)
+    }
+    el.appendChild(document.createTextNode(css.split('.__sx').join(`.${className}`)))
+  }
+  return className
+}
+
+const joinClass = (...parts) => parts.filter(Boolean).join(' ') || undefined
+
 function useSx(sx) {
   const theme = useTheme()
   const width = useWidth()
@@ -261,8 +377,10 @@ function clean(props) {
 
 function BoxBase({ component = 'div', sx, style, children, boxRef, ...rest }) {
   const Comp = component
+  const sxp = useSxProps(sx)
+  const cleaned = clean(rest)
   return (
-    <Comp ref={boxRef} style={{ ...useSx(sx), ...style }} {...clean(rest)}>
+    <Comp ref={boxRef} {...cleaned} className={joinClass(cleaned.className, sxp.className)} style={{ ...sxp.style, ...style }}>
       {children}
     </Comp>
   )
@@ -279,19 +397,26 @@ export function styled(Base) {
       const width = useWidth()
       const Comp = Base || 'div'
       let extra = {}
+      let styleSource = null
       try {
-        extra = toStyle(typeof styleArg === 'function' ? styleArg({ theme, ...props }) : styleArg, theme, width)
+        styleSource = typeof styleArg === 'function' ? styleArg({ theme, ...props }) : styleArg
+        extra = toStyle(styleSource, theme, width)
       } catch {
         extra = {}
       }
-      return <Comp {...props} style={{ ...extra, ...props.style }} />
+      const nested = useNestedClass(styleSource)
+      return <Comp {...props} className={joinClass(props.className, nested)} style={{ ...extra, ...props.style }} />
     }
 }
 
 export function Stack({ direction = 'column', spacing = 0, alignItems, justifyContent, flexWrap, sx, children, ...rest }) {
   const width = useWidth()
+  const sxp = useSxProps(sx)
+  const cleaned = clean(rest)
   return (
     <div
+      {...cleaned}
+      className={joinClass(cleaned.className, sxp.className)}
       style={{
         display: 'flex',
         flexDirection: pick(direction, width) || 'column',
@@ -299,9 +424,8 @@ export function Stack({ direction = 'column', spacing = 0, alignItems, justifyCo
         alignItems: pick(alignItems, width),
         justifyContent: pick(justifyContent, width),
         flexWrap: pick(flexWrap, width),
-        ...useSx(sx)
+        ...sxp.style
       }}
-      {...clean(rest)}
     >
       {children}
     </div>
@@ -356,10 +480,17 @@ export function Button({ variant = 'contained', startIcon, endIcon, href, sx, ch
         ? { background: 'transparent', color: 'var(--nq-ink)' }
         : { background: 'var(--nq-accent)', color: '#fff' }
   const Comp = href ? 'a' : 'button'
+  const sxp = useSxProps(sx)
+  const cleanedRest = clean(rest)
+  // An ink-filled button must keep readable text in both modes ("white on near-white" in dark otherwise).
+  const fill = String(sxp.style.backgroundColor || '')
+  const onFill = fill.includes('--nq-emphasis') ? { color: 'var(--nq-on-emphasis)' } : null
   return (
     <Comp
       type={href ? undefined : 'button'}
       href={href}
+      {...cleanedRest}
+      className={joinClass(cleanedRest.className, sxp.className)}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -378,9 +509,9 @@ export function Button({ variant = 'contained', startIcon, endIcon, href, sx, ch
         cursor: 'pointer',
         border: 'none',
         ...look,
-        ...useSx(sx)
+        ...sxp.style,
+        ...onFill
       }}
-      {...clean(rest)}
     >
       {startIcon}
       {children}
@@ -696,7 +827,20 @@ export function FormControlLabel({ control, label }) {
 }
 export function ToggleButton({ value, selected, onClick, children }) {
   return (
-    <button type='button' onClick={onClick} aria-pressed={selected} style={{ border: '1px solid var(--nq-hairline)', background: selected ? 'rgba(107,140,255,.2)' : 'transparent', color: 'inherit', borderRadius: 8, padding: '6px 10px' }}>
+    <button
+      type='button'
+      onClick={onClick}
+      aria-pressed={selected}
+      style={{
+        border: `1px solid ${selected ? 'var(--nq-accent)' : 'var(--nq-hairline)'}`,
+        background: selected ? 'var(--nq-selected)' : 'transparent',
+        color: selected ? 'var(--nq-ink)' : 'var(--nq-body)',
+        fontWeight: selected ? 600 : 450,
+        borderRadius: 8,
+        padding: '6px 10px',
+        cursor: 'pointer'
+      }}
+    >
       {children || value}
     </button>
   )
@@ -723,13 +867,13 @@ export function LinearProgress() {
   return <div style={{ height: 3, background: 'var(--nq-accent)', width: '100%' }} />
 }
 export function Skeleton({ width = '100%', height = 16, sx }) {
-  return <div style={{ width, height, borderRadius: 6, background: 'rgba(255,255,255,.08)', ...useSx(sx) }} />
+  return <div style={{ width, height, borderRadius: 6, background: 'var(--nq-skeleton)', ...useSx(sx) }} />
 }
 export function Avatar({ src, alt, children, sx }) {
   return src ? (
     <img src={src} alt={alt || ''} style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', ...useSx(sx) }} />
   ) : (
-    <span style={{ width: 36, height: 36, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(107,140,255,.2)', ...useSx(sx) }}>{children}</span>
+    <span style={{ width: 36, height: 36, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'var(--nq-selected)', ...useSx(sx) }}>{children}</span>
   )
 }
 export function Badge({ badgeContent, children, sx }) {
@@ -797,7 +941,7 @@ export function ListItem({ children, sx }) {
 }
 export function ListItemButton({ children, selected, sx, ...rest }) {
   return (
-    <button type='button' style={{ display: 'flex', width: '100%', textAlign: 'left', background: selected ? 'rgba(255,255,255,.06)' : 'transparent', color: 'inherit', border: 0, ...useSx(sx) }} {...clean(rest)}>
+    <button type='button' style={{ display: 'flex', width: '100%', textAlign: 'left', background: selected ? 'var(--nq-hover)' : 'transparent', color: 'inherit', border: 0, ...useSx(sx) }} {...clean(rest)}>
       {children}
     </button>
   )
@@ -844,8 +988,10 @@ export { DataGrid }
 export function passthrough(tag = 'div') {
   return function Passthrough({ sx, children, component, ...rest }) {
     const Comp = component || tag
+    const sxp = useSxProps(sx)
+    const cleaned = clean(rest)
     return (
-      <Comp style={useSx(sx)} {...clean(rest)}>
+      <Comp {...cleaned} className={joinClass(cleaned.className, sxp.className)} style={sxp.style}>
         {children}
       </Comp>
     )

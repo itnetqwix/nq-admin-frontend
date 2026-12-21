@@ -63,7 +63,7 @@ export default function RoleDialogs({
             variant='contained'
             disabled={inviting}
             onClick={() => void onInvite()}
-            sx={{ textTransform: 'none', bgcolor: ops.ink }}
+            sx={{ textTransform: 'none', bgcolor: ops.emphasis }}
           >
             {inviting ? 'Sending…' : 'Send invite'}
           </Button>
@@ -120,7 +120,7 @@ export default function RoleDialogs({
             variant='contained'
             disabled={savingRole || !newRoleName.trim()}
             onClick={() => void saveCreateRole()}
-            sx={{ textTransform: 'none', bgcolor: ops.ink }}
+            sx={{ textTransform: 'none', bgcolor: ops.emphasis }}
           >
             Create role
           </Button>
@@ -164,7 +164,7 @@ export default function RoleDialogs({
             variant='contained'
             disabled={savingRole}
             onClick={() => void saveEditTemplate()}
-            sx={{ textTransform: 'none', bgcolor: ops.ink }}
+            sx={{ textTransform: 'none', bgcolor: ops.emphasis }}
           >
             Save template
           </Button>
@@ -210,7 +210,7 @@ export default function RoleDialogs({
             variant='contained'
             disabled={savingOverride}
             onClick={() => void saveOverride()}
-            sx={{ textTransform: 'none', bgcolor: ops.ink }}
+            sx={{ textTransform: 'none', bgcolor: ops.emphasis }}
           >
             Save overrides
           </Button>

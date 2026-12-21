@@ -298,7 +298,7 @@ export default function LogsHubPage() {
                   filters
                 ).catch(e => toast.error(e?.message || 'Export failed'))
               }
-              sx={{ textTransform: 'none', bgcolor: ops.ink, '&:hover': { bgcolor: '#000' } }}
+              sx={{ textTransform: 'none', bgcolor: ops.emphasis, '&:hover': { opacity: 0.9 } }}
             >
               Export CSV
             </Button>

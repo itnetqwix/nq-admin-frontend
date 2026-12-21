@@ -756,7 +756,7 @@ export default function TrainerVerificationsPage() {
                 variant='contained'
                 disabled={acting || detailLoading || (!confirmReady && !forceIncomplete)}
                 onClick={() => void handleApprove()}
-                sx={{ textTransform: 'none', bgcolor: ops.ink }}
+                sx={{ textTransform: 'none', bgcolor: ops.emphasis }}
               >
                 Confirm expert
               </Button>

@@ -55,8 +55,8 @@ function ProductTypeChips({ value, onChange, disabled }) {
             sx={{
               fontFamily: ops.mono,
               fontSize: 11,
-              bgcolor: on ? ops.ink : undefined,
-              color: on ? '#fff' : undefined,
+              bgcolor: on ? ops.emphasis : undefined,
+              color: on ? ops.onEmphasis : undefined,
               cursor: disabled ? 'default' : 'pointer'
             }}
           />
@@ -431,7 +431,7 @@ export default function PricingSurgeTab({ config, canEdit, onPatchGlobal, isDirt
               variant='contained'
               onClick={() => void runSimulator()}
               disabled={simBusy}
-              sx={{ textTransform: 'none', bgcolor: ops.ink, '&:hover': { bgcolor: '#000' } }}
+              sx={{ textTransform: 'none', bgcolor: ops.emphasis, '&:hover': { opacity: 0.9 } }}
             >
               {simBusy ? 'Running…' : 'Preview quote'}
             </Button>

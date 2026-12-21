@@ -114,7 +114,7 @@ export default function PricingRatesTab({
             fontFamily: ops.mono,
             fontSize: 12,
             borderColor: ops.hairline,
-            '&.Mui-selected': { bgcolor: ops.ink, color: '#fff', '&:hover': { bgcolor: '#000' } }
+            '&.Mui-selected': { bgcolor: ops.emphasis, color: ops.onEmphasis, '&:hover': { opacity: 0.9 } }
           }
         }}
       >

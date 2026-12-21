@@ -76,9 +76,9 @@ export default function AdminContextBanner({
               onClick={onNext}
               sx={{
                 textTransform: 'none',
-                bgcolor: ops.ink,
+                bgcolor: ops.emphasis,
                 borderRadius: ops.radiusSm,
-                '&:hover': { bgcolor: '#000' }
+                '&:hover': { opacity: 0.9 }
               }}
             >
               {nextLabel}

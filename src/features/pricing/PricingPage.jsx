@@ -182,7 +182,7 @@ const PricingPage = () => {
                   variant='contained'
                   onClick={() => void confirmSave()}
                   disabled={!isDirty || saving}
-                  sx={{ textTransform: 'none', bgcolor: ops.ink, '&:hover': { bgcolor: '#000' } }}
+                  sx={{ textTransform: 'none', bgcolor: ops.emphasis, '&:hover': { opacity: 0.9 } }}
                 >
                   {saving ? 'Saving…' : 'Save changes'}
                 </Button>
@@ -299,7 +299,7 @@ const PricingPage = () => {
                 variant='contained'
                 onClick={() => void confirmSave()}
                 disabled={saving}
-                sx={{ textTransform: 'none', bgcolor: ops.ink }}
+                sx={{ textTransform: 'none', bgcolor: ops.emphasis }}
               >
                 {saving ? 'Saving…' : 'Save now'}
               </Button>

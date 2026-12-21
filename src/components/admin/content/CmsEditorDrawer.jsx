@@ -80,7 +80,7 @@ export default function CmsEditorDrawer({
             variant='contained'
             onClick={onSave}
             disabled={saving || saveDisabled}
-            sx={{ textTransform: 'none', bgcolor: ops.ink, '&:hover': { bgcolor: '#000' } }}
+            sx={{ textTransform: 'none', bgcolor: ops.emphasis, '&:hover': { opacity: 0.9 } }}
           >
             {saving ? 'Saving…' : saveLabel}
           </Button>

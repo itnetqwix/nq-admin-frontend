@@ -274,7 +274,7 @@ export default function AdminRolesPage() {
                 size='small'
                 variant='contained'
                 onClick={() => setInviteOpen(true)}
-                sx={{ textTransform: 'none', bgcolor: ops.ink, '&:hover': { bgcolor: '#000' } }}
+                sx={{ textTransform: 'none', bgcolor: ops.emphasis, '&:hover': { opacity: 0.9 } }}
               >
                 Invite sub-admin
               </Button>
@@ -354,8 +354,8 @@ export default function AdminRolesPage() {
             sx={{
               fontFamily: ops.mono,
               fontSize: 11,
-              bgcolor: focusRole === r ? ops.ink : ops.canvasSoft2,
-              color: focusRole === r ? '#fff' : ops.body
+              bgcolor: focusRole === r ? ops.emphasis : ops.canvasSoft2,
+              color: focusRole === r ? ops.onEmphasis : ops.body
             }}
           />
         ))}

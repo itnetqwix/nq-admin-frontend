@@ -386,7 +386,7 @@ export default function AccountDeletionsPage() {
             variant='contained'
             onClick={handleRestore}
             disabled={restoring}
-            sx={{ bgcolor: ops.ink, '&:hover': { bgcolor: '#000' } }}
+            sx={{ bgcolor: ops.emphasis, '&:hover': { opacity: 0.9 } }}
           >
             {restoring ? 'Restoring…' : 'Restore'}
           </Button>
@@ -413,7 +413,7 @@ export default function AccountDeletionsPage() {
             variant='contained'
             onClick={handleSaveNote}
             disabled={savingNote}
-            sx={{ bgcolor: ops.ink, '&:hover': { bgcolor: '#000' } }}
+            sx={{ bgcolor: ops.emphasis, '&:hover': { opacity: 0.9 } }}
           >
             {savingNote ? 'Saving…' : 'Save'}
           </Button>

@@ -22,7 +22,7 @@ export default function BlogPostPreview({ form, dark = false }) {
   )
 
   return (
-    <Box sx={{ bgcolor: dark ? '#121218' : '#f4f6f9' }}>
+    <Box data-theme={dark ? 'dark' : 'light'} sx={{ bgcolor: dark ? '#121218' : '#f4f6f9', color: dark ? '#f1f5f9' : '#12161c' }}>
       <Typography variant='caption' color='text.secondary' fontWeight={700} sx={{ px: 2, pt: 1, display: 'block' }}>
         Article detail
       </Typography>

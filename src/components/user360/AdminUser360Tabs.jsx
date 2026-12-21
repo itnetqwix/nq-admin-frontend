@@ -78,7 +78,7 @@ export default function AdminUser360Tabs({
           sx={{
             px: { xs: 1, md: 2 },
             minHeight: 44,
-            '& .MuiTabs-indicator': { bgcolor: ops.ink, height: 2 },
+            '& .MuiTabs-indicator': { bgcolor: ops.emphasis, height: 2 },
             '& .MuiTab-root': {
               minHeight: 44,
               textTransform: 'none',

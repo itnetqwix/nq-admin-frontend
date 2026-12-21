@@ -232,8 +232,8 @@ export default function SettingsCenterPage() {
                       width: 52,
                       height: 52,
                       fontWeight: 700,
-                      bgcolor: 'rgba(99, 102, 241, 0.16)',
-                      color: '#818CF8'
+                      bgcolor: 'var(--nq-selected)',
+                      color: 'var(--nq-link)'
                     }}
                   >
                     {getInitials(displayName, displayEmail)}

@@ -36,10 +36,10 @@ export default function DayOfWeekPicker({ value = [], onChange, disabled = false
           py: 0.35,
           color: ops.body,
           '&.Mui-selected': {
-            bgcolor: ops.ink,
+            bgcolor: ops.emphasis,
             color: '#fff',
-            borderColor: `${ops.ink} !important`,
-            '&:hover': { bgcolor: '#000' }
+            borderColor: `${ops.emphasis} !important`,
+            '&:hover': { opacity: 0.9 }
           }
         }
       }}

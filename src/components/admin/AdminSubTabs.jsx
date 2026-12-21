@@ -33,12 +33,12 @@ export default function AdminSubTabs({ value, onChange, tabs = [], sx }) {
                 py: 0.5,
                 minHeight: 32,
                 borderRadius: ops.radiusPill,
-                border: `1px solid ${selected ? ops.ink : ops.hairline}`,
-                bgcolor: selected ? ops.ink : ops.canvas,
-                color: selected ? '#fff' : ops.body,
+                border: `1px solid ${selected ? ops.emphasis : ops.hairline}`,
+                bgcolor: selected ? ops.emphasis : ops.canvas,
+                color: selected ? ops.onEmphasis : ops.body,
                 '&:hover': {
-                  bgcolor: selected ? '#000' : ops.canvasSoft,
-                  borderColor: selected ? '#000' : ops.mute
+                  bgcolor: selected ? ops.emphasis : ops.canvasSoft,
+                  borderColor: selected ? ops.emphasis : ops.mute
                 },
                 '&.Mui-disabled': { opacity: 0.45 }
               }}

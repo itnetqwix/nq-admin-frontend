@@ -184,7 +184,7 @@ export default function ActiveUsersTable({ embedded = false }) {
                 fontFamily: ops.mono,
                 fontSize: 11,
                 bgcolor: socketConnected ? ops.lime : ops.canvasSoft2,
-                color: ops.night,
+                color: socketConnected ? ops.night : ops.body,
                 fontWeight: 700
               }}
             />

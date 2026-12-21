@@ -117,7 +117,7 @@ export default function ApplicationDrawer({ row, onClose, onUpdated }) {
           onChange={e => setNote(e.target.value)}
         />
         <Stack direction='row' justifyContent='flex-end' sx={{ mt: 2 }}>
-          <Button variant='contained' onClick={save} disabled={saving} sx={{ textTransform: 'none', bgcolor: ops.ink }}>
+          <Button variant='contained' onClick={save} disabled={saving} sx={{ textTransform: 'none', bgcolor: ops.emphasis }}>
             Save
           </Button>
         </Stack>

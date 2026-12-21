@@ -53,6 +53,7 @@ export default function MobileFramePreview({
         ) : null}
       </Box>
       <Box
+        data-theme={dark ? 'dark' : 'light'}
         sx={{
           width: w * scale,
           borderRadius: 3,
@@ -78,6 +79,7 @@ export default function MobileFramePreview({
           <Box sx={{ width: 72, height: 6, borderRadius: 3, bgcolor: dark ? '#333' : '#e0e0e0' }} />
         </Box>
         <Box
+          data-theme={dark ? 'dark' : 'light'}
           sx={{
             minHeight: h * scale - 28 - 20,
             maxHeight: 520,

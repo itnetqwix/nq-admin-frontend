@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useRouter } from 'next/router'
 import * as Sentry from '@sentry/nextjs'
 import Icon from 'src/@core/components/icon'
 import { formatUserError } from 'src/utils/userFriendlyError'
@@ -8,6 +9,13 @@ const Fallback = ({ error, eventId, resetError }) => {
   const [showTech, setShowTech] = useState(false)
   const [copied, setCopied] = useState(false)
   const info = formatUserError(error, 'This screen ran into an unexpected problem.')
+  const router = useRouter()
+
+  // A crash on one page must not follow the admin to every other page: navigating away clears it.
+  useEffect(() => {
+    router.events.on('routeChangeComplete', resetError)
+    return () => router.events.off('routeChangeComplete', resetError)
+  }, [router.events, resetError])
 
   const copyRef = async () => {
     const text = [eventId ? `Sentry Ref: ${eventId}` : null, info.technical ? `Error: ${info.technical}` : null]

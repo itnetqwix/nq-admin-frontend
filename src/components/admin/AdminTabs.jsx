@@ -47,7 +47,7 @@ export default function AdminTabs({ value, onChange, tabs, sx }) {
         allowScrollButtonsMobile
         sx={{
           minHeight: hasDescriptions ? 56 : 44,
-          '& .MuiTabs-indicator': { bgcolor: ops.ink, height: 2 },
+          '& .MuiTabs-indicator': { bgcolor: ops.emphasis, height: 2 },
           '& .MuiTab-root': {
             minHeight: hasDescriptions ? 56 : 44,
             minWidth: 0,

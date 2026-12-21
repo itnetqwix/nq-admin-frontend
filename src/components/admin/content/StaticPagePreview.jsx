@@ -20,7 +20,7 @@ export default function StaticPagePreview({ form, dark = false }) {
   )
 
   return (
-    <Box sx={{ bgcolor: dark ? '#121218' : '#f4f6f9', minHeight: 320 }}>
+    <Box data-theme={dark ? 'dark' : 'light'} sx={{ bgcolor: dark ? '#121218' : '#f4f6f9', color: dark ? '#f1f5f9' : '#12161c', minHeight: 320 }}>
       <Typography variant='caption' color='text.secondary' fontWeight={700} sx={{ px: 2, pt: 1, display: 'block' }}>
         Static page · slug: {form?.slug || 'about-us'}
       </Typography>

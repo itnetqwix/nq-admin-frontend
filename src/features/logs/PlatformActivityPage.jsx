@@ -489,15 +489,15 @@ export default function PlatformActivityPage() {
             onClick={exportCsv}
             disabled={!rows.length}
             sx={{
-              bgcolor: ops.ink,
-              color: '#fff',
+              bgcolor: ops.emphasis,
+              color: ops.onEmphasis,
               borderRadius: ops.radiusSm,
               textTransform: 'none',
               fontWeight: 500,
               fontSize: 14,
               px: 1.5,
               height: 32,
-              '&:hover': { bgcolor: '#000' },
+              '&:hover': { opacity: 0.9 },
               '&.Mui-disabled': { bgcolor: ops.hairline, color: ops.mute }
             }}
           >
@@ -594,12 +594,12 @@ export default function PlatformActivityPage() {
                       px: 2,
                       py: 0.75,
                       minHeight: 36,
-                      color: active ? ops.onNight : ops.body,
-                      bgcolor: active ? ops.ink : ops.canvas,
-                      border: `1px solid ${active ? ops.ink : ops.hairline}`,
+                      color: active ? ops.onEmphasis : ops.body,
+                      bgcolor: active ? ops.emphasis : ops.canvas,
+                      border: `1px solid ${active ? ops.emphasis : ops.hairline}`,
                       '&:hover': {
-                        bgcolor: active ? ops.ink : ops.canvasSoft2,
-                        borderColor: active ? ops.ink : ops.mute
+                        bgcolor: active ? ops.emphasis : ops.canvasSoft2,
+                        borderColor: active ? ops.emphasis : ops.mute
                       }
                     }}
                   >
@@ -611,7 +611,7 @@ export default function PlatformActivityPage() {
                           ml: 0.75,
                           fontFamily: ops.mono,
                           fontSize: 11,
-                          color: active ? ops.lime : ops.mute,
+                          color: active ? ops.onEmphasis : ops.mute,
                           fontVariantNumeric: 'tabular-nums'
                         }}
                       >

@@ -65,12 +65,12 @@ const chipBtnSx = active => ({
   px: 1.75,
   py: 0.6,
   minHeight: 32,
-  color: active ? ops.onNight : ops.body,
-  bgcolor: active ? ops.ink : ops.canvas,
-  border: `1px solid ${active ? ops.ink : ops.hairline}`,
+  color: active ? ops.onEmphasis : ops.body,
+  bgcolor: active ? ops.emphasis : ops.canvas,
+  border: `1px solid ${active ? ops.emphasis : ops.hairline}`,
   '&:hover': {
-    bgcolor: active ? ops.ink : ops.canvasSoft2,
-    borderColor: active ? ops.ink : ops.mute
+    bgcolor: active ? ops.emphasis : ops.canvasSoft2,
+    borderColor: active ? ops.emphasis : ops.mute
   }
 })
 

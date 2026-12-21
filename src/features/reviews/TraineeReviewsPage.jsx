@@ -221,7 +221,7 @@ export default function TraineeAccountReviewsPage() {
                 variant='contained'
                 disabled={acting}
                 onClick={() => void handleApprove()}
-                sx={{ textTransform: 'none', bgcolor: ops.ink }}
+                sx={{ textTransform: 'none', bgcolor: ops.emphasis }}
               >
                 Approve
               </Button>

@@ -55,7 +55,7 @@ export default function User360OverviewTab({ userId, userData, onRefresh }) {
           <Chip
             label={identity.account_type || profile?.account_type || '—'}
             size='small'
-            sx={{ fontFamily: ops.mono, fontSize: 11, bgcolor: ops.ink, color: '#fff' }}
+            sx={{ fontFamily: ops.mono, fontSize: 11, bgcolor: ops.emphasis, color: ops.onEmphasis }}
           />
           <Chip
             label={`Account: ${identity.status || profile?.status || '—'}`}
