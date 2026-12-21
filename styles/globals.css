@@ -94,3 +94,28 @@ code[class*='language-'] {
     scroll-behavior: auto !important;
   }
 }
+
+/* Phone: give every control a thumb-sized hit area (WCAG 2.5.8 asks for 24px; 36px is comfortable).
+   Layout-neutral on desktop. */
+@media (max-width: 767px) {
+  main button:not([role='checkbox']):not([role='switch']),
+  main [role='tab'],
+  header button {
+    min-height: 36px;
+    min-width: 36px;
+  }
+  main [role='checkbox'],
+  main [role='switch'] {
+    position: relative;
+  }
+  main [role='checkbox']::after,
+  main [role='switch']::after,
+  main input[type='checkbox']::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+  }
+  main a[href]:not(.nq-inline-link) {
+    min-height: 24px;
+  }
+}

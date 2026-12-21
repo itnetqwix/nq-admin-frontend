@@ -563,6 +563,15 @@ export function TextField({ label, helperText, error, select, children, sx, full
     lineHeight: 1.45,
     color: 'var(--nq-ink)'
   }
+  // An icon or button inside the field should sit inside one bordered box, not beside it.
+  const framed = !select && !multiline && !!(InputProps?.startAdornment || InputProps?.endAdornment)
+  const framedStyle = {
+    border: fieldStyle.border,
+    background: fieldStyle.background,
+    borderRadius: fieldStyle.borderRadius,
+    padding: size === 'small' ? '0 10px' : '0 12px'
+  }
+  if (framed) Object.assign(fieldStyle, { border: 0, background: 'transparent', padding: size === 'small' ? '8px 0' : '10px 0', outline: 'none' })
   const Shell = select ? 'div' : 'label'
   return (
     <Shell style={{ display: 'flex', flexDirection: 'column', gap: 4, width: fullWidth ? '100%' : undefined, ...useSx(sx) }}>
@@ -571,7 +580,10 @@ export function TextField({ label, helperText, error, select, children, sx, full
           {label}
         </span>
       ) : null}
-      <span style={{ display: 'flex', alignItems: 'center', gap: 6, width: '100%' }}>
+      <span
+        className={framed ? 'focus-within:ring-2 focus-within:ring-accent/40' : undefined}
+        style={{ display: 'flex', alignItems: 'center', gap: 6, width: '100%', ...(framed ? framedStyle : null) }}
+      >
         {InputProps?.startAdornment}
         {select ? (
           <div role='listbox' aria-label={typeof label === 'string' ? label : undefined} style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
