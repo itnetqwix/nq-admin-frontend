@@ -4,7 +4,7 @@ import AdminGridContainer from 'src/components/admin/AdminGridContainer'
 import AdminTabs from 'src/components/admin/AdminTabs'
 import { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import FinanceOverviewPanel from 'src/components/admin/finance/FinanceOverviewPanel'
-import FinanceTabGuide, { FinanceTabLegend } from 'src/components/admin/finance/FinanceTabGuide'
+import FinanceTabGuide from 'src/components/admin/finance/FinanceTabGuide'
 import { ops } from 'src/styles/opsSurface'
 import { formatMinor, searchPlaceholder, TAB, tabLabels } from './constants'
 import { Button, Chip, MenuItem, Stack, TextField, Typography, Box } from 'src/components/ui/muiBridge'
@@ -248,7 +248,6 @@ export default function FinancePanel(p) {
           tabs={tabLabels.map((label, index) => ({ value: index, label }))}
         />
         <FinanceTabGuide tab={tab} />
-        {tab === TAB.OVERVIEW ? <FinanceTabLegend /> : null}
         {tab !== TAB.OVERVIEW ? (
         <Stack direction='row' spacing={1} flexWrap='wrap' useFlexGap sx={{ mb: 2, alignItems: 'center' }}>
           <Button size='small' disabled={page <= 1 || loading} onClick={() => setPage(p => Math.max(1, p - 1))}>

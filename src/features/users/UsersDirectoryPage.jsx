@@ -387,22 +387,6 @@ export default function UsersDirectoryPage() {
           <Stack direction='row' spacing={1} flexWrap='wrap' useFlexGap>
             <Chip
               component={NextLink}
-              href='/apps/manage-trainer'
-              label='Trainers'
-              clickable
-              variant='outlined'
-              size='small'
-            />
-            <Chip
-              component={NextLink}
-              href='/apps/manage-trainee'
-              label='Trainees'
-              clickable
-              variant='outlined'
-              size='small'
-            />
-            <Chip
-              component={NextLink}
               href='/apps/trainer-verifications'
               label='Verifications'
               clickable

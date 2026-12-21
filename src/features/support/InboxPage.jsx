@@ -125,13 +125,14 @@ export default function InboxPage() {
       <InboxDetail key={`${selected.type}:${selected.id}`} type={selected.type} id={selected.id} meId={meId} canWrite={canWrite} />
     </Box>
   ) : (
-    <Box sx={{ height: '100%', display: 'grid', placeItems: 'center', p: 4 }}>
+    <Box sx={{ height: '100%', minHeight: 320, display: 'grid', placeItems: 'center', p: 4, textAlign: 'center' }}>
       <Typography sx={{ color: 'text.secondary', fontSize: 14 }}>Pick a request to read it and respond.</Typography>
     </Box>
   )
 
   return (
     <AdminPageShell
+      bare
       title='Support inbox'
       subtitle='Support requests, contact forms, product feedback and flagged chat in one place, most urgent first.'
       actions={<AdminRefreshButton onClick={() => { list.refetch(); counts.refetch() }} loading={list.isFetching} />}

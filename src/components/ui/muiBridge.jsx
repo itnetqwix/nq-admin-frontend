@@ -521,6 +521,10 @@ export function Button({ variant = 'contained', startIcon, endIcon, href, sx, ch
 }
 
 export function IconButton({ sx, children, size, ...rest }) {
+  // A caller that sets its own padding wants a compact, borderless glyph button (MUI semantics),
+  // not the 32/38px outlined square used for toolbar actions.
+  const compact = sx && typeof sx === 'object' && ('p' in sx || 'padding' in sx)
+  const dim = size === 'small' ? 32 : 38
   return (
     <button
       type='button'
@@ -528,10 +532,10 @@ export function IconButton({ sx, children, size, ...rest }) {
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
-        width: size === 'small' ? 32 : 38,
-        height: size === 'small' ? 32 : 38,
-        borderRadius: 8,
-        border: '1px solid var(--nq-hairline)',
+        width: compact ? 'auto' : dim,
+        height: compact ? 'auto' : dim,
+        borderRadius: compact ? 6 : 8,
+        border: compact ? 'none' : '1px solid var(--nq-hairline)',
         background: 'transparent',
         color: 'inherit',
         cursor: 'pointer',
@@ -639,6 +643,8 @@ export function Chip({ label, children, onDelete, icon, sx, clickable, ...rest }
         border: '1px solid var(--nq-hairline)',
         padding: '2px 8px',
         fontSize: 12,
+        whiteSpace: 'nowrap',
+        flexShrink: 0,
         cursor: clickable || rest.onClick ? 'pointer' : 'default',
         ...useSx(sx)
       }}
@@ -795,6 +801,8 @@ export function Tab({ label, value, icon, selected, onPick, onClick }) {
         background: 'transparent',
         color: selected ? 'var(--nq-ink)' : 'var(--nq-mute)',
         padding: '8px 12px',
+        whiteSpace: 'nowrap',
+        flexShrink: 0,
         cursor: 'pointer',
         fontWeight: selected ? 650 : 500
       }}

@@ -1,4 +1,4 @@
-import { Alert, Box, Typography } from 'src/components/ui/muiBridge'
+import { Typography } from 'src/components/ui/muiBridge'
 
 const TAB_GUIDES = {
   0: {
@@ -52,25 +52,8 @@ export default function FinanceTabGuide({ tab }) {
   const guide = TAB_GUIDES[tab]
   if (!guide) return null
 
+  // One quiet line: the tab strip already names the tab, so only the "what is this for" text is shown.
   return (
-    <Alert severity='info' icon={false} sx={{ mb: 2, py: 1.5 }}>
-      <Typography variant='subtitle2' fontWeight={700}>
-        {guide.title}
-      </Typography>
-      <Typography variant='body2' color='text.secondary' sx={{ mt: 0.5 }}>
-        {guide.body}
-      </Typography>
-    </Alert>
-  )
-}
-
-export function FinanceTabLegend() {
-  return (
-    <Box sx={{ mb: 2 }}>
-      <Typography variant='caption' color='text.secondary'>
-        Tip: Overview → Escrow for release blockers · Transactions for PI lookup · Refunds for failed
-        wallet returns
-      </Typography>
-    </Box>
+    <Typography sx={{ mb: 2, maxWidth: 820, fontSize: 13, lineHeight: 1.5, color: 'text.secondary' }}>{guide.body}</Typography>
   )
 }

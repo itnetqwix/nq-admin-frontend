@@ -35,13 +35,6 @@ export default function FinanceOverviewPanel({ opsDashboard, escrowSummary, onGo
 
   return (
     <Stack spacing={2.5}>
-      <Box>
-        <Typography sx={{ fontWeight: 600, letterSpacing: '-0.28px', mb: 0.5 }}>Finance overview.</Typography>
-        <Typography sx={{ fontSize: 13, color: ops.body, lineHeight: 1.5 }}>
-          Live escrow totals, anomaly queues, and quick links into ledger tabs.
-        </Typography>
-      </Box>
-
       <Grid container spacing={2}>
         <Grid item xs={12} sm={6} md={3}>
           <OpsMetricTile
@@ -88,28 +81,6 @@ export default function FinanceOverviewPanel({ opsDashboard, escrowSummary, onGo
           />
         </Grid>
       </Grid>
-
-      <Section title='Quick navigation'>
-        <Stack direction='row' spacing={1} flexWrap='wrap' useFlexGap>
-          {[
-            { label: 'Ledger', tab: 'ledger' },
-            { label: 'Transactions', tab: 'transactions' },
-            { label: 'Escrow', tab: 'escrow', status: 'held' },
-            { label: 'Refunds', tab: 'refunds' },
-            { label: 'Payouts', tab: 'payouts' },
-            { label: 'Stuck top-ups', tab: 'stuck_topups' }
-          ].map(item => (
-            <Chip
-              key={item.label}
-              label={item.label}
-              size='small'
-              variant='outlined'
-              onClick={() => onGoTab?.(item.tab, item.status ? { status: item.status } : undefined)}
-              sx={{ cursor: 'pointer', fontFamily: ops.mono, fontSize: 11, borderColor: ops.hairline }}
-            />
-          ))}
-        </Stack>
-      </Section>
 
       {escrowSummary ? (
         <Section title='Escrow by status'>

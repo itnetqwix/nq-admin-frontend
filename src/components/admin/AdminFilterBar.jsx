@@ -81,7 +81,7 @@ export default function AdminFilterBar({
       {helperText ? (
         <Box
           component='span'
-          sx={{ typography: 'caption', color: ops.mute, lineHeight: 1.5, fontFamily: ops.mono, fontSize: 11 }}
+          sx={{ color: ops.mute, lineHeight: 1.5, fontSize: 12 }}
         >
           {helperText}
         </Box>
