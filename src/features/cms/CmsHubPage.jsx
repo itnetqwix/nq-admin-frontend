@@ -324,17 +324,17 @@ export default function CmsOverviewPage() {
                             height: 22,
                             bgcolor:
                               tone === 'warn'
-                                ? '#ffefcf'
+                                ? ops.warningBg
                                 : tone === 'success'
-                                  ? '#AAFFEC'
+                                  ? ops.successBg
                                   : tone === 'accent'
                                     ? ops.softIndigo
                                     : ops.canvasSoft2,
                             color:
                               tone === 'warn'
-                                ? '#ab570a'
+                                ? ops.warningFg
                                 : tone === 'success'
-                                  ? '#1A8F76'
+                                  ? ops.successFg
                                   : tone === 'accent'
                                     ? ops.indigoDeep
                                     : ops.body

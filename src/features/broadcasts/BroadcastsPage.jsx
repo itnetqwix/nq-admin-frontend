@@ -513,7 +513,7 @@ export default function BroadcastsPage() {
                   startIcon={<SendIcon />}
                   onClick={onSendClick}
                   disabled={sending || previewLoading || recipientCount === 0}
-                  sx={{ bgcolor: '#000080', '&:hover': { bgcolor: '#0000a0' } }}
+                  
                 >
                   Send Broadcast
                 </Button>
@@ -589,7 +589,7 @@ export default function BroadcastsPage() {
             onClick={handleSend}
             disabled={sending || !recipientCount}
             startIcon={<SendIcon />}
-            sx={{ bgcolor: '#000080', '&:hover': { bgcolor: '#0000a0' } }}
+            
           >
             {sending ? 'Sending...' : `Confirm & send to ${recipientCount ?? '?'}`}
           </Button>

@@ -540,7 +540,7 @@ export default function NetqwixLibraryPage() {
             </Typography>
 
             {!activeCategories.length ? (
-              <Typography sx={{ fontSize: 13, color: '#ab570a' }}>
+              <Typography sx={{ fontSize: 13, color: ops.warningFg }}>
                 No active categories — add some under Categories first.
               </Typography>
             ) : null}

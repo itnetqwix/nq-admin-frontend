@@ -115,7 +115,7 @@ export default function ConcernByUsers() {
       width: 90,
       renderCell: p =>
         p.value === 'yes' || p.value === true ? (
-          <Chip size='small' label='Yes' sx={{ height: 22, fontSize: 10, bgcolor: '#ffefcf', color: '#ab570a' }} />
+          <Chip size='small' label='Yes' sx={{ height: 22, fontSize: 10, bgcolor: ops.warningBg, color: ops.warningFg }} />
         ) : (
           '—'
         )

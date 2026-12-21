@@ -27,7 +27,7 @@ const formatSuspectFrame = event => {
 
 const stateColor = state => {
   if (state === 'failed' || state === 'blocked') return { bgcolor: ops.errorSoft, color: ops.error }
-  if (state === 'pending' || state === 'started') return { bgcolor: ops.softAmber, color: '#ab570a' }
+  if (state === 'pending' || state === 'started') return { bgcolor: ops.softAmber, color: ops.warningFg }
   return { bgcolor: ops.canvasSoft2, color: ops.ink }
 }
 

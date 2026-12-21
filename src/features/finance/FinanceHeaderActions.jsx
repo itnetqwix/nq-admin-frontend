@@ -36,7 +36,7 @@ export default function FinanceHeaderActions({
         </Button>
       ) : null}
       {allowAdjust ? (
-        <Button size='small' variant='contained' onClick={onAdjust} sx={{ textTransform: 'none', bgcolor: ops?.ink || '#171717' }}>
+        <Button size='small' variant='contained' onClick={onAdjust} sx={{ textTransform: 'none', bgcolor: ops.emphasis, color: ops.onEmphasis }}>
           Adjust wallet
         </Button>
       ) : null}

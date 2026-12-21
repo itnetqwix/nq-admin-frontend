@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ops } from 'src/theme/tokens'
 import { useRouter } from 'next/router'
 import * as Sentry from '@sentry/nextjs'
 import Icon from 'src/@core/components/icon'
@@ -46,8 +47,8 @@ const Fallback = ({ error, eventId, resetError }) => {
             width: 48,
             height: 48,
             borderRadius: '12px',
-            bgcolor: 'rgba(239, 68, 68, 0.12)',
-            color: '#EF4444',
+            bgcolor: ops.dangerBg,
+            color: ops.dangerFg,
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -92,7 +93,7 @@ const Fallback = ({ error, eventId, resetError }) => {
                   mt: 1,
                   p: 1.5,
                   borderRadius: '8px',
-                  bgcolor: theme => (theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'),
+                  bgcolor: ops.hover,
                   textAlign: 'left',
                   fontFamily: 'monospace',
                   fontSize: 11.5,

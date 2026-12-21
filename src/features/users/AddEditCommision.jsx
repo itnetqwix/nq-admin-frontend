@@ -94,7 +94,7 @@ export default function AddEditCommision({ handleClose, trainer_id, onSaved }) {
                       InputProps={{
                         style: {
                           boxShadow: ' 0px 0px 40px 0px rgba(59, 59, 61, 0.20)',
-                          border: '1px solid #48BDFF',
+                          border: '1px solid var(--nq-accent)',
                           borderRadius: '5px'
                         }
                       }}

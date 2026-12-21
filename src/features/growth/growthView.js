@@ -25,7 +25,7 @@ export function stageRows(segments) {
  * Cell shading for the retention heatmap: opacity follows the percentage, capped so text stays
  * readable on both themes. Returns a CSS color-mix() string; null for "no data".
  */
-export function heatBackground(pct, accent = 'var(--nq-accent, #2B5FFF)') {
+export function heatBackground(pct, accent = 'var(--nq-accent)') {
   if (pct === null || pct === undefined || !Number.isFinite(pct)) return null
   const strength = Math.round(Math.min(Math.max(pct, 0), 1) * 70)
   return `color-mix(in srgb, ${accent} ${strength}%, transparent)`

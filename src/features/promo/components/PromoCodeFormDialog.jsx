@@ -316,7 +316,7 @@ export default function PromoCodeFormDialog({
           variant='contained'
           onClick={onSave}
           disabled={saving}
-          sx={{ bgcolor: '#000080', '&:hover': { bgcolor: '#0000a0' } }}
+          
         >
           {saving ? 'Saving…' : editId ? 'Update code' : 'Create code'}
         </Button>

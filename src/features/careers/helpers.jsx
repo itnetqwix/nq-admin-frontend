@@ -117,12 +117,12 @@ export function jobPayload(form) {
 
 export function statusChip(status, map) {
   const tones = {
-    published: { bg: '#AAFFEC', color: '#1A8F76' },
+    published: { bg: ops.successBg, color: ops.successFg },
     draft: { bg: ops.canvasSoft2, color: ops.body },
     closed: { bg: ops.errorSoft, color: ops.error },
     new: { bg: ops.softIndigo, color: ops.indigoDeep },
-    reviewing: { bg: '#ffefcf', color: '#ab570a' },
-    shortlisted: { bg: '#AAFFEC', color: '#1A8F76' },
+    reviewing: { bg: ops.warningBg, color: ops.warningFg },
+    shortlisted: { bg: ops.successBg, color: ops.successFg },
     rejected: { bg: ops.errorSoft, color: ops.error },
     hired: { bg: ops.softIndigo, color: ops.indigoDeep }
   }

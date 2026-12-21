@@ -37,7 +37,7 @@ export default function DayOfWeekPicker({ value = [], onChange, disabled = false
           color: ops.body,
           '&.Mui-selected': {
             bgcolor: ops.emphasis,
-            color: '#fff',
+            color: ops.onAccent,
             borderColor: `${ops.emphasis} !important`,
             '&:hover': { opacity: 0.9 }
           }

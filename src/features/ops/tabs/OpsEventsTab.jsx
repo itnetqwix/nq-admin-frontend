@@ -53,7 +53,7 @@ const fmtInt = v => new Intl.NumberFormat('en-US').format(Number(v) || 0)
 
 function severitySx(s) {
   if (s === 'critical' || s === 'error') return { bgcolor: ops.errorSoft, color: ops.error }
-  if (s === 'warning') return { bgcolor: ops.softAmber, color: '#ab570a' }
+  if (s === 'warning') return { bgcolor: ops.softAmber, color: ops.warningFg }
   return { bgcolor: ops.canvasSoft2, color: ops.ink }
 }
 
@@ -512,7 +512,7 @@ export default function OpsEventsTab({ hub = false }) {
               borderRadius: ops.radiusPill,
               textTransform: 'none',
               bgcolor: ops.indigo,
-              color: '#fff',
+              color: ops.onAccent,
               '&:hover': { bgcolor: ops.indigoDeep }
             }}
           >
@@ -685,7 +685,7 @@ export default function OpsEventsTab({ hub = false }) {
               <Button
                 variant='contained'
                 onClick={() => void handleResolve('resolved')}
-                sx={{ textTransform: 'none', bgcolor: ops.lime, color: ops.night, '&:hover': { bgcolor: '#b5e03a' } }}
+                sx={{ textTransform: 'none', bgcolor: ops.lime, color: ops.night }}
               >
                 Mark resolved
               </Button>

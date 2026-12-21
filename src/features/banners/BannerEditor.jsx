@@ -361,7 +361,7 @@ export default function BannerEditor(p) {
                 openEdit(previewRow)
                 setPreviewRow(null)
               }}
-              sx={{ bgcolor: '#000080' }}
+              
             >
               Edit
             </Button>

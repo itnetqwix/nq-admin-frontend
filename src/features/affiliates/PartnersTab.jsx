@@ -4,6 +4,7 @@ import AdminErrorAlert from 'src/components/admin/AdminErrorAlert'
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, Stack, TextField } from 'src/components/ui/muiBridge'
 import { approveApplication, createPartner, listPartners, rejectApplication, setPartnerStatus, updatePartner } from 'src/services/affiliateApi'
 import { formatUsd, pruneEmpty, validatePartnerCode } from './affiliateHelpers'
+import ApplicationDialog from './ApplicationDialog'
 import { ConfirmDialog, EmptyRow, FormError, ScrollBody, StatusChip, Th } from './shared'
 
 const STATUSES = ['', 'applied', 'rejected', 'invited', 'active', 'paused', 'ended']
@@ -88,6 +89,7 @@ export default function PartnersTab({ perms }) {
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState('')
   const [kind, setKind] = useState('')
+  const [viewApp, setViewApp] = useState(null)
   const [appAction, setAppAction] = useState(null) // { partner, kind: approve|reject }
   const [form, setForm] = useState(null) // null | 'new' | partner
   const [statusAction, setStatusAction] = useState(null) // { partner, status }
@@ -171,6 +173,11 @@ export default function PartnersTab({ perms }) {
                   <td style={{ padding: '8px 12px', whiteSpace: 'nowrap' }}>
                     {perms.write ? (
                       <Stack direction='row' spacing={1}>
+                        {p.kind === 'member' ? (
+                          <Button size='small' variant='outlined' onClick={() => setViewApp(p._id)}>
+                            Answers
+                          </Button>
+                        ) : null}
                         {p.status === 'applied' && perms.approve ? (
                           <>
                             <Button size='small' onClick={() => setAppAction({ partner: p, kind: 'approve' })}>
@@ -219,6 +226,7 @@ export default function PartnersTab({ perms }) {
         onClose={() => setAppAction(null)}
         onConfirm={decide}
       />
+      {viewApp ? <ApplicationDialog partnerId={viewApp} onClose={() => setViewApp(null)} /> : null}
       {form ? <PartnerForm partner={form === 'new' ? null : form} onClose={() => setForm(null)} /> : null}
       <ConfirmDialog
         open={Boolean(statusAction)}

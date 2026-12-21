@@ -79,7 +79,7 @@ function audienceChip(audience) {
       ? { bg: ops.softIndigo, color: ops.indigoDeep }
       : audience === 'trainee'
         ? { bg: ops.canvasSoft2, color: ops.body }
-        : { bg: '#AAFFEC', color: '#1A8F76' }
+        : { bg: ops.successBg, color: ops.successFg }
   return (
     <Chip
       label={audience}
@@ -711,7 +711,7 @@ export default function TipsPage() {
                 openEdit(previewRow)
                 setPreviewRow(null)
               }}
-              sx={{ bgcolor: '#000080' }}
+              
             >
               Edit
             </Button>

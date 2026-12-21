@@ -33,8 +33,8 @@ export async function copyText(text) {
 
 export const KIND_META = {
   lifecycle: { label: 'Lifecycle', color: ops.indigo, bg: ops.softIndigo },
-  join: { label: 'Join', color: '#0f766e', bg: ops.softMint },
-  clip: { label: 'Clip', color: '#0369a1', bg: ops.softSky },
+  join: { label: 'Join', color: ops.successFg, bg: ops.softMint },
+  clip: { label: 'Clip', color: ops.infoFg, bg: ops.softSky },
   call: { label: 'Call', color: ops.clay, bg: ops.softAmber },
   ops: { label: 'Ops', color: ops.indigoDeep, bg: ops.softIndigo },
   extension: { label: 'Ext', color: ops.indigoDeep, bg: ops.softIndigo },

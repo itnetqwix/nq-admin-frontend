@@ -128,3 +128,34 @@ export function describeRuleRow(r) {
   if (r.referee_discount_type === 'fixed') discount = `${formatUsd(r.referee_discount_value)} off`
   return { reward, freq, discount }
 }
+
+const slug = s =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 30)
+
+/** Cleans a draft row into the shape the API wants. Pure so it can be tested. */
+export function toPayload(rows) {
+  return rows.map(r => ({
+    key: r.key,
+    label: r.label.trim(),
+    help: (r.help || '').trim(),
+    type: r.type,
+    options: r.type === 'select' || r.type === 'multiselect' ? String(r.optionsText ?? (r.options || []).join('\n')).split('\n').map(s => s.trim()).filter(Boolean) : [],
+    required: r.required !== false,
+    active: r.active !== false,
+    max_length: r.max_length ? Number(r.max_length) : undefined,
+    flag_value: r.flag_value?.trim() || undefined
+  }))
+}
+
+export function newKey(label, rows) {
+  let base = slug(label) || 'question'
+  if (!/^[a-z]/.test(base)) base = `q_${base}`
+  let k = base
+  let i = 2
+  while (rows.some(r => r.key === k)) k = `${base.slice(0, 36)}_${i++}`
+  return k
+}

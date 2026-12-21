@@ -15,8 +15,8 @@ export const STATUS_CHIPS = [
 ]
 
 export const STATUS_TONE = {
-  approved: { bg: '#AAFFEC', color: '#1A8F76' },
-  pending: { bg: '#ffefcf', color: '#ab570a' },
+  approved: { bg: ops.successBg, color: ops.successFg },
+  pending: { bg: ops.warningBg, color: ops.warningFg },
   rejected: { bg: ops.errorSoft, color: ops.error }
 }
 

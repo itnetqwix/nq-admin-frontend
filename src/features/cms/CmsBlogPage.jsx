@@ -288,8 +288,8 @@ export default function CmsBlogPage() {
             height: 22,
             fontFamily: ops.mono,
             fontSize: 10,
-            bgcolor: row.is_active ? '#AAFFEC' : ops.canvasSoft2,
-            color: row.is_active ? '#1A8F76' : ops.mute
+            bgcolor: row.is_active ? ops.successBg : ops.canvasSoft2,
+            color: row.is_active ? ops.successFg : ops.mute
           }}
         />
       )

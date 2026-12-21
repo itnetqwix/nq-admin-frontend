@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ops } from 'src/theme/tokens'
 import toast from 'react-hot-toast'
 import { trainerStatusColors } from 'src/utils/utils'
 import { updateTrainerStatus } from 'src/services/userAdminApi'
@@ -39,9 +40,9 @@ export default function TrainerStatus({ params, cb }) {
           height: 32,
           fontSize: 12,
           fontWeight: 600,
-          color: '#fff',
+          color: ops.onAccent,
           bgcolor: trainerStatusColors[status] || trainerStatusColors.pending,
-          '& .MuiSelect-icon': { color: '#fff' },
+          '& .MuiSelect-icon': { color: ops.onAccent },
           '& fieldset': { border: 'none' }
         }}
       >

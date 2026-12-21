@@ -22,8 +22,8 @@ function StatusChip({ ok, label }) {
         fontFamily: ops.mono,
         fontSize: 11,
         height: 22,
-        bgcolor: ok ? '#AAFFEC' : ops.errorSoft || '#f7d4d6',
-        color: ok ? '#1A8F76' : ops.error,
+        bgcolor: ok ? ops.successBg : ops.errorSoft,
+        color: ok ? ops.successFg : ops.error,
         border: 'none'
       }}
     />

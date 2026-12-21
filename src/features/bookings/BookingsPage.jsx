@@ -49,7 +49,7 @@ const STATUS_CHIPS = [
 
 const STATUS_TONE = {
   booked: { bg: ops.softIndigo, color: ops.indigoDeep },
-  confirmed: { bg: ops.softMint, color: '#0B7A4B' },
+  confirmed: { bg: ops.softMint, color: ops.successFg },
   completed: { bg: ops.canvasSoft2, color: ops.body },
   canceled: { bg: ops.errorSoft, color: ops.error }
 }

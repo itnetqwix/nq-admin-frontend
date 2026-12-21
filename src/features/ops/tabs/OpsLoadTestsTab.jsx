@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import moment from 'moment'
+import { ops } from 'src/theme/tokens'
 import { Alert, Box, Chip, CircularProgress, Grid, Stack, Typography, DataGrid } from 'src/components/ui/muiBridge'
 import {
   Bar,
@@ -82,9 +83,9 @@ function RunDetail({ run }) {
             <YAxis />
             <Tooltip />
             <Legend />
-            <Line type='monotone' dataKey='p50' stroke='#2e7d32' dot />
-            <Line type='monotone' dataKey='p95' stroke='#ed6c02' dot />
-            <Line type='monotone' dataKey='p99' stroke='#d32f2f' dot />
+            <Line type='monotone' dataKey='p50' stroke={ops.successFg} dot />
+            <Line type='monotone' dataKey='p95' stroke={ops.warning} dot />
+            <Line type='monotone' dataKey='p99' stroke={ops.error} dot />
           </LineChart>
         </ResponsiveContainer>
       </Box>
@@ -98,8 +99,8 @@ function RunDetail({ run }) {
             <YAxis />
             <Tooltip />
             <Legend />
-            <Bar dataKey='errorPct' name='HTTP error + 429 %' fill='#d32f2f' />
-            <Bar dataKey='socketFail' name='Socket failures' fill='#7b1fa2' />
+            <Bar dataKey='errorPct' name='HTTP error + 429 %' fill={ops.error} />
+            <Bar dataKey='socketFail' name='Socket failures' fill={ops.violetFg} />
           </BarChart>
         </ResponsiveContainer>
       </Box>
@@ -153,8 +154,8 @@ function RunDetail({ run }) {
                 <YAxis yAxisId='r' orientation='right' />
                 <Tooltip />
                 <Legend />
-                <Line yAxisId='l' dataKey='load' name='CPU load (1m)' stroke='#ed6c02' dot={false} />
-                <Line yAxisId='r' dataKey='rssMb' name='Memory RSS (MB)' stroke='#1976d2' dot={false} />
+                <Line yAxisId='l' dataKey='load' name='CPU load (1m)' stroke={ops.warning} dot={false} />
+                <Line yAxisId='r' dataKey='rssMb' name='Memory RSS (MB)' stroke={ops.indigo} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </Box>

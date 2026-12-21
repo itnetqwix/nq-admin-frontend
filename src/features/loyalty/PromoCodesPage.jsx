@@ -390,7 +390,7 @@ export default function PromoCodesPage() {
             <Button component={Link} href='/apps/pricing?tab=locker' variant='outlined' size='small' sx={{ textTransform: 'none' }}>
               Locker extension %
             </Button>
-            <Button variant='contained' startIcon={<AddIcon />} onClick={openCreate} sx={{ bgcolor: '#000080', '&:hover': { bgcolor: '#0000a0' } }}>
+            <Button variant='contained' startIcon={<AddIcon />} onClick={openCreate} >
               Create promo
             </Button>
           </Stack>

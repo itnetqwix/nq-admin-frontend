@@ -1,5 +1,6 @@
 import moment from "moment"
 import { resolvePublicMediaCdnBase } from "src/utils/vercelEnv"
+import { ops } from 'src/theme/tokens'
 
 function debounce(func, delay) {
     let timeoutId
@@ -73,7 +74,7 @@ export const getSignedURL = url => {
 export const statusColors = {
   open: 'green',
   in_progress: 'orange',
-  resolved: '#5c6bc0',
+  resolved: ops.indigo,
   closed: 'red',
   // legacy alias
   close: 'red'

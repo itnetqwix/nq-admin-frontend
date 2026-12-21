@@ -51,3 +51,6 @@ export async function downloadConversionsCsv(query = {}) {
   a.remove()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
+
+export const getApplicationForm = () => adminApi.get(`${BASE}/application-form`)
+export const saveApplicationForm = (questions, version) => adminApi.put(`${BASE}/application-form`, { questions, version })

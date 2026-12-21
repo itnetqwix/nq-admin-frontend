@@ -22,11 +22,12 @@ const SLUGS = [
   { slug: 'cancellation', label: 'Cancellation policy' },
   { slug: 'refund', label: 'Refund policy' },
   { slug: 'cookies', label: 'Cookie policy' },
-  { slug: 'coach-agreement', label: 'Coach agreement' }
+  { slug: 'coach-agreement', label: 'Coach agreement' },
+  { slug: 'affiliate-terms', label: 'Affiliate terms' }
 ]
 
 /** Published to web + app, but not part of the all-user consent record or the notify-by-email flow. */
-const DISPLAY_ONLY = new Set(['cookies', 'coach-agreement'])
+const DISPLAY_ONLY = new Set(['cookies', 'coach-agreement', 'affiliate-terms'])
 
 const WRITING_TIPS = [
   'Use short paragraphs (2–4 sentences) for mobile readability.',
@@ -182,7 +183,7 @@ export default function CmsLegalPage() {
 
       {(dirty || hasUnpublished) && (
         <OpsSurfaceCard sx={{ mb: 2, py: 1.5 }}>
-          <Typography sx={{ fontSize: 13, color: '#ab570a' }}>
+          <Typography sx={{ fontSize: 13, color: ops.warningFg }}>
             {SLUGS[tab].label} has unpublished changes
             {pendingDocs > 1 ? ` · ${pendingDocs} docs with drafts` : ''}.
           </Typography>
@@ -214,13 +215,13 @@ export default function CmsLegalPage() {
               <Chip
                 size='small'
                 label='Unpublished changes'
-                sx={{ fontFamily: ops.mono, fontSize: 10, bgcolor: '#ffefcf', color: '#ab570a' }}
+                sx={{ fontFamily: ops.mono, fontSize: 10, bgcolor: ops.warningBg, color: ops.warningFg }}
               />
             ) : (
               <Chip
                 size='small'
                 label='In sync'
-                sx={{ fontFamily: ops.mono, fontSize: 10, bgcolor: '#AAFFEC', color: '#1A8F76' }}
+                sx={{ fontFamily: ops.mono, fontSize: 10, bgcolor: ops.successBg, color: ops.successFg }}
               />
             )}
           </Stack>

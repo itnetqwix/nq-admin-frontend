@@ -281,7 +281,7 @@ export default function CmsFaqPage() {
 
       {(dirty || hasUnpublished) && (
         <OpsSurfaceCard sx={{ mb: 2, py: 1.5 }}>
-          <Typography sx={{ fontSize: 13, color: '#ab570a' }}>
+          <Typography sx={{ fontSize: 13, color: ops.warningFg }}>
             Unpublished changes — apps still serve the last published version until you publish.
           </Typography>
         </OpsSurfaceCard>

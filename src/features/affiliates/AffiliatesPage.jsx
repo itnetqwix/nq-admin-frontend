@@ -9,6 +9,7 @@ import LinksTab from './LinksTab'
 import RulesTab from './RulesTab'
 import ConversionsTab from './ConversionsTab'
 import EarningsTab from './EarningsTab'
+import ApplicationFormTab from './ApplicationFormTab'
 
 export default function AffiliatesPage() {
   const ability = useContext(AbilityContext)
@@ -39,6 +40,7 @@ export default function AffiliatesPage() {
         <Tab label='Rules' value='rules' />
         <Tab label='Conversions' value='conversions' />
         <Tab label='Repeat earnings' value='earnings' />
+        <Tab label='Application form' value='form' />
       </Tabs>
       {tab === 'overview' && <OverviewTab />}
       {tab === 'partners' && <PartnersTab perms={perms} />}
@@ -46,6 +48,7 @@ export default function AffiliatesPage() {
       {tab === 'rules' && <RulesTab perms={perms} />}
       {tab === 'conversions' && <ConversionsTab perms={perms} />}
       {tab === 'earnings' && <EarningsTab perms={perms} />}
+      {tab === 'form' && <ApplicationFormTab perms={perms} />}
     </AdminPageShell>
   )
 }

@@ -19,14 +19,14 @@ const fmtInt = v => new Intl.NumberFormat('en-US').format(Number(v) || 0)
 
 const STATUS_OPTIONS = [
   { v: 'open', l: 'Open', color: 'green' },
-  { v: 'reviewed', l: 'Reviewed', color: '#5c6bc0' },
-  { v: 'closed', l: 'Closed', color: '#9e9e9e' }
+  { v: 'reviewed', l: 'Reviewed', color: ops.indigo },
+  { v: 'closed', l: 'Closed', color: ops.mute }
 ]
 const TYPE_OPTIONS = [
-  { v: 'issue', l: 'Issue', color: '#e53935' },
-  { v: 'idea', l: 'Idea', color: '#f9a825' },
-  { v: 'praise', l: 'Praise', color: '#43a047' },
-  { v: 'other', l: 'Other', color: '#757575' }
+  { v: 'issue', l: 'Issue', color: ops.error },
+  { v: 'idea', l: 'Idea', color: ops.warning },
+  { v: 'praise', l: 'Praise', color: ops.successFg },
+  { v: 'other', l: 'Other', color: ops.mute }
 ]
 const PLATFORM_OPTIONS = [
   { v: 'web', l: 'Web' },
@@ -151,7 +151,7 @@ export default function ProductFeedback() {
           <Chip
             size='small'
             label={t?.l || p.row.type}
-            sx={{ height: 22, fontFamily: ops.mono, fontSize: 10, color: 'white', bgcolor: t?.color || '#757575' }}
+            sx={{ height: 22, fontFamily: ops.mono, fontSize: 10, color: 'white', bgcolor: t?.color || ops.mute }}
           />
         )
       }

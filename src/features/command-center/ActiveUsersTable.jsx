@@ -99,8 +99,8 @@ export default function ActiveUsersTable({ embedded = false }) {
             fontFamily: ops.mono,
             fontSize: 10,
             height: 22,
-            bgcolor: '#AAFFEC',
-            color: '#1A8F76'
+            bgcolor: ops.successBg,
+            color: ops.successFg
           }}
         />
       )

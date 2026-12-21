@@ -63,10 +63,10 @@ export function buildCtasPayload(ctas) {
 export function severityChip(s) {
   const map = {
     info: { bg: ops.softIndigo, color: ops.indigoDeep },
-    promo: { bg: '#ebe6ff', color: ops.indigo },
-    maintenance: { bg: '#ffefcf', color: '#ab570a' },
+    promo: { bg: ops.violetBg, color: ops.indigo },
+    maintenance: { bg: ops.warningBg, color: ops.warningFg },
     critical: { bg: ops.errorSoft, color: ops.error },
-    success: { bg: '#AAFFEC', color: '#1A8F76' }
+    success: { bg: ops.successBg, color: ops.successFg }
   }
   const t = map[s] || { bg: ops.canvasSoft2, color: ops.body }
   return (

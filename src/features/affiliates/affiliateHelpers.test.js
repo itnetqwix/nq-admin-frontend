@@ -107,3 +107,23 @@ describe('reward rule helpers', () => {
     expect(d).toEqual({ reward: '10% (max $25.00)', freq: 'recurring (5 lessons)', discount: '$5.00 off' })
   })
 })
+
+describe('application form helpers', () => {
+  it('builds unique snake_case keys', async () => {
+    const { newKey } = await import('./affiliateHelpers')
+    expect(newKey('Which club do you coach at?', [])).toBe('which_club_do_you_coach_at')
+    expect(newKey('Reason', [{ key: 'reason' }])).toBe('reason_2')
+    expect(newKey('123 go', [])).toBe('q_123_go')
+    expect(newKey('???', [])).toBe('question')
+  })
+
+  it('cleans rows into the API payload', async () => {
+    const { toPayload } = await import('./affiliateHelpers')
+    const out = toPayload([
+      { key: 'a', label: ' Pick ', type: 'select', optionsText: 'A\n\n B \n', required: false, active: true, flag_value: ' yes ' },
+      { key: 'b', label: 'Free', type: 'text', optionsText: 'ignored', max_length: '120' }
+    ])
+    expect(out[0]).toMatchObject({ label: 'Pick', options: ['A', 'B'], required: false, flag_value: 'yes' })
+    expect(out[1]).toMatchObject({ options: [], required: true, active: true, max_length: 120 })
+  })
+})

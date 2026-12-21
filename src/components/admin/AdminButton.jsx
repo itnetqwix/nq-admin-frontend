@@ -31,7 +31,7 @@ export default function AdminButton({
         ...(contained
           ? {
               bgcolor: ops.indigo,
-              color: '#fff',
+              color: ops.onAccent,
               '&:hover': { bgcolor: ops.indigoDeep, boxShadow: 'none' }
             }
           : {

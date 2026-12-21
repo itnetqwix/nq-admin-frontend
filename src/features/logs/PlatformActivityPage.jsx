@@ -804,7 +804,7 @@ export default function PlatformActivityPage() {
                   textTransform: 'none',
                   fontWeight: 500,
                   bgcolor: ops.indigo,
-                  color: '#fff',
+                  color: ops.onAccent,
                   '&:hover': { bgcolor: ops.indigoDeep }
                 }}
               >

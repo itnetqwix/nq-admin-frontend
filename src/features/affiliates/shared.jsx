@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { Alert, Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
+import { ops } from 'src/theme/tokens'
 import AdminErrorAlert from 'src/components/admin/AdminErrorAlert'
 import { formatUtc, CONVERSION_TONES, isVersionConflict } from './affiliateHelpers'
 
 const toneColor = {
   default: 'var(--nq-mute)',
-  info: 'var(--nq-indigo, #4f46e5)',
-  warning: '#b45309',
-  success: '#15803d',
-  error: 'var(--nq-error, #b91c1c)'
+  info: 'var(--nq-indigo)',
+  warning: ops.warningFg,
+  success: ops.successFg,
+  error: 'var(--nq-error)'
 }
 
 export const STATUS_TONE = {
@@ -130,7 +131,7 @@ export function ConfirmDialog({ open, title, body, fieldLabel, fieldRequired = f
         <Button variant='outlined' onClick={close} disabled={busy}>
           Cancel
         </Button>
-        <Button onClick={submit} disabled={disabled} sx={danger ? { background: 'var(--nq-error, #b91c1c)' } : undefined}>
+        <Button onClick={submit} disabled={disabled} sx={danger ? { background: 'var(--nq-error)' } : undefined}>
           {busy ? 'Working…' : confirmLabel}
         </Button>
       </DialogActions>

@@ -38,7 +38,7 @@ function cellTone(role, key, matrixSource) {
   const map = matrixSource?.[role] || ROLE_MATRIX[role]
   if (!map) return { label: '—', bg: ops.canvasSoft2, color: ops.mute }
   const v = map[key]
-  if (v === true) return { label: '✓', bg: '#AAFFEC', color: '#1A8F76' }
+  if (v === true) return { label: '✓', bg: ops.successBg, color: ops.successFg }
   if (v === false) return { label: '✗', bg: ops.errorSoft, color: ops.error }
   return { label: '✗', bg: ops.errorSoft, color: ops.error }
 }
