@@ -19,6 +19,17 @@ import {
   togglePromoVisibility,
   getPromoCodeById
 } from 'src/services/promoCodeApi'
+
+// The old styles/common.module.css was deleted; these keep the same grid look with theme tokens.
+const styles = {
+  'header-class': 'font-semibold text-text-secondary border-r border-border/40',
+  'header-class-last': 'font-semibold text-text-secondary',
+  'cell-class': 'border-r border-border/40',
+  'cell-class-last': 'border-r-0',
+  'even-row': 'bg-surface-base',
+  'odd-row': 'bg-surface-subtle'
+}
+
 const AddIcon = muiIcon('Add')
 const EditIcon = muiIcon('Edit')
 const DeleteOutlineIcon = muiIcon('DeleteOutline')
