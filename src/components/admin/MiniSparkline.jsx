@@ -1,14 +1,11 @@
 import { ops } from 'src/styles/opsSurface'
-import { Box } from 'src/components/ui/muiBridge'
 
 /** Tiny SVG sparkline — no chart lib. */
 export default function MiniSparkline({ values = [], width = 72, height = 22, color = ops.indigo }) {
   const nums = (values || []).map(Number).filter(n => Number.isFinite(n))
   if (nums.length < 2) {
     return (
-      <Box component='span' sx={{ fontFamily: ops.mono, fontSize: 10, color: ops.mute }}>
-        —
-      </Box>
+      <span className='font-mono text-[10px] text-muted'>—</span>
     )
   }
   const max = Math.max(...nums, 1)
@@ -22,16 +19,9 @@ export default function MiniSparkline({ values = [], width = 72, height = 22, co
     })
     .join(' ')
   return (
-    <Box
-      component='svg'
-      width={width}
-      height={height}
-      viewBox={`0 0 ${width} ${height}`}
-      sx={{ display: 'block', overflow: 'visible' }}
-      aria-hidden
-    >
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className='block overflow-visible' aria-hidden>
       <polyline fill='none' stroke={color} strokeWidth='1.5' strokeLinejoin='round' points={pts} />
-    </Box>
+    </svg>
   )
 }
 

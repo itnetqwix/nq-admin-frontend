@@ -1,50 +1,23 @@
-import { ops } from 'src/styles/opsSurface'
-import { Button, CircularProgress } from 'src/components/ui/muiBridge'
+import { Spinner } from 'src/components/ui/spinner'
+import { cn } from 'src/lib/cn'
 
-/**
- * Shared admin button — sentence case, no Materio shadow.
- * Use instead of raw MUI Button / CustomButton on /apps pages.
- */
-export default function AdminButton({
-  variant = 'outlined',
-  loading = false,
-  children,
-  disabled,
-  startIcon,
-  sx,
-  ...props
-}) {
-  const contained = variant === 'contained'
+/** Shared admin button: sentence case, flat. `variant` is 'outlined' (default) or 'contained'. */
+export default function AdminButton({ variant = 'outlined', loading = false, children, disabled, startIcon, className, type = 'button', ...props }) {
   return (
-    <Button
-      variant={variant}
-      size={props.size || 'small'}
+    <button
+      type={type}
       disabled={disabled || loading}
-      startIcon={
-        loading ? <CircularProgress size={14} sx={{ color: 'inherit' }} /> : startIcon
-      }
-      sx={{
-        textTransform: 'none',
-        fontWeight: 500,
-        boxShadow: 'none',
-        borderRadius: ops.radiusSm,
-        ...(contained
-          ? {
-              bgcolor: ops.indigo,
-              color: ops.onAccent,
-              '&:hover': { bgcolor: ops.indigoDeep, boxShadow: 'none' }
-            }
-          : {
-              borderColor: ops.hairline,
-              color: ops.ink,
-              bgcolor: ops.canvas,
-              '&:hover': { borderColor: ops.mute, bgcolor: ops.canvasSoft }
-            }),
-        ...sx
-      }}
+      className={cn(
+        'inline-flex min-h-8 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border px-3 py-1 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50',
+        variant === 'contained'
+          ? 'border-accent bg-accent text-on-accent hover:brightness-110'
+          : 'border-border bg-surface text-foreground hover:border-muted hover:bg-surface-soft',
+        className
+      )}
       {...props}
     >
+      {loading ? <Spinner size={14} /> : startIcon}
       {children}
-    </Button>
+    </button>
   )
 }

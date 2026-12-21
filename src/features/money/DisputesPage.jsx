@@ -135,7 +135,7 @@ export default function DisputesPage() {
                     sx={{ cursor: 'pointer', '&:focus-visible': { outline: `2px solid ${ops.accent}`, outlineOffset: -2 } }}
                   >
                     <TableCell><StatusPill tone={u.tone} size='sm'>{u.label}</StatusPill></TableCell>
-                    <TableCell><Money minor={d.amount_minor} currency={String(d.currency || 'usd').toUpperCase()} sx={{ fontWeight: 600 }} /></TableCell>
+                    <TableCell><Money minor={d.amount_minor} currency={String(d.currency || 'usd').toUpperCase()} className='font-semibold' /></TableCell>
                     <TableCell>{reasonLabel(d.reason)}</TableCell>
                     <TableCell>{d.trainee_id?.fullname || '—'}</TableCell>
                     <TableCell>{d.trainer_id?.fullname || '—'}</TableCell>

@@ -172,7 +172,7 @@ export default function MoneyOverviewPage() {
                           <EntityLink type='user' id={c.id}>{c.name}</EntityLink>
                           <Typography component='span' sx={{ ml: 1, fontSize: 11, color: ops.mute }}>{formatInt(c.lessons)} lessons</Typography>
                         </Box>
-                        <Money minor={c.earnedMinor} sx={{ fontSize: 13, fontWeight: 600 }} />
+                        <Money minor={c.earnedMinor} className='text-[13px] font-semibold' />
                       </Box>
                     </li>
                   ))}
@@ -204,7 +204,7 @@ export default function MoneyOverviewPage() {
                         <li key={c.userId}>
                           <Box sx={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
                             <EntityLink type='user' id={c.userId}>{c.name}</EntityLink>
-                            <Money minor={c.owedMinor} sx={{ fontWeight: 600 }} />
+                            <Money minor={c.owedMinor} className='font-semibold' />
                           </Box>
                         </li>
                       ))}

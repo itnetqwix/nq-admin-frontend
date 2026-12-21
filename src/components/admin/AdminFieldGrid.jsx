@@ -1,31 +1,10 @@
-import { ops } from 'src/styles/opsSurface'
-import { Box } from 'src/components/ui/muiBridge'
+import { cn } from 'src/lib/cn'
 
-/**
- * Responsive form grid — 1 col mobile, 2 col desktop by default.
- */
-export default function AdminFieldGrid({ children, columns = 2, gap = 1.5, sx }) {
+const COLS = { 1: 'md:grid-cols-1', 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'md:grid-cols-4' }
+
+/** Responsive form grid: one column on phones, `columns` on desktop. Fields fill their cell. */
+export default function AdminFieldGrid({ children, columns = 2, className }) {
   return (
-    <Box
-      sx={{
-        display: 'grid',
-        gridTemplateColumns: {
-          xs: '1fr',
-          md: columns === 1 ? '1fr' : `repeat(${columns}, minmax(0, 1fr))`
-        },
-        gap,
-        alignItems: 'start',
-        '& .MuiFormControl-root, & .MuiTextField-root': {
-          width: '100%'
-        },
-        '& .MuiFormHelperText-root': {
-          fontFamily: ops.mono,
-          fontSize: 11
-        },
-        ...sx
-      }}
-    >
-      {children}
-    </Box>
+    <div className={cn('grid grid-cols-1 items-start gap-3 [&_label]:w-full', COLS[columns] || COLS[2], className)}>{children}</div>
   )
 }

@@ -4,7 +4,7 @@
  */
 export { default as AdminButton } from './AdminButton'
 export { default as AdminDataGrid } from './AdminDataGrid'
-export { default as AdminGridContainer, ADMIN_LIST_GRID_HEIGHT } from './AdminGridContainer'
+export { default as AdminGridContainer, ADMIN_LIST_GRID_CLASS } from './AdminGridContainer'
 export { AdminLoadingState, AdminMasterDetailSkeleton } from './AdminLoadingState'
 export { default as AdminRefreshButton } from './AdminRefreshButton'
 export { default as AdminFilterBar } from './AdminFilterBar'

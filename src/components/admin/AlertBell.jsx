@@ -7,7 +7,7 @@ import { useAdminRealtime } from 'src/context/AdminRealtimeContext'
 import { useInvalidateOnAdminEvent } from 'src/hooks/useAdminLive'
 import { getAlertCount } from 'src/services/commandApi'
 import { queryKeys } from 'src/services/queryKeys'
-import { Badge, IconButton, Tooltip } from 'src/components/ui/muiBridge'
+import { Tooltip, TooltipContent, TooltipTrigger } from 'src/components/ui/tooltip'
 
 /** Open-alert count in the top bar. Hidden entirely for roles that cannot open the inbox. */
 export default function AlertBell() {
@@ -28,16 +28,23 @@ export default function AlertBell() {
   if (!allowed) return null
   const open = data?.open ?? 0
   return (
-    <Tooltip title={open ? `${open} open alert${open === 1 ? '' : 's'}` : 'No open alerts'} arrow>
-      <IconButton
-        onClick={() => router.push('/apps/alerts')}
-        aria-label={open ? `${open} open alerts` : 'Alerts'}
-        sx={{ p: 1, borderRadius: '8px', color: 'text.primary' }}
-      >
-        <Badge badgeContent={open} color='error' max={99} invisible={!open}>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          type='button'
+          onClick={() => router.push('/apps/alerts')}
+          aria-label={open ? `${open} open alerts` : 'Alerts'}
+          className='relative rounded-lg p-2 text-foreground hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus'
+        >
           <Icon icon='mdi:bell-outline' fontSize={22} />
-        </Badge>
-      </IconButton>
+          {open ? (
+            <span className='absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-semibold leading-none text-on-accent'>
+              {open > 99 ? '99+' : open}
+            </span>
+          ) : null}
+        </button>
+      </TooltipTrigger>
+      <TooltipContent>{open ? `${open} open alert${open === 1 ? '' : 's'}` : 'No open alerts'}</TooltipContent>
     </Tooltip>
   )
 }

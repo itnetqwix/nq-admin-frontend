@@ -1,11 +1,8 @@
-import { ops } from 'src/styles/opsSurface'
-import { Box, Button, Stack, Typography } from 'src/components/ui/muiBridge'
 import { muiIcon } from 'src/components/ui/icons'
+import { cn } from 'src/lib/cn'
 const InboxOutlinedIcon = muiIcon('InboxOutlined')
 
-/**
- * Ops Surface empty state — soft canvas frame, mono caption.
- */
+/** Empty state: soft frame, icon, title, one line of help and an optional action. */
 export default function AdminEmptyState({
   title = 'Nothing here yet',
   description = 'Try adjusting filters or refresh the list.',
@@ -15,55 +12,26 @@ export default function AdminEmptyState({
   compact = false
 }) {
   return (
-    <Stack
-      alignItems='center'
-      justifyContent='center'
-      spacing={1.5}
-      sx={{
-        py: compact ? 3 : 5,
-        px: 3,
-        textAlign: 'center',
-        minHeight: compact ? 160 : 220,
-        bgcolor: ops.canvasSoft,
-        borderRadius: ops.radiusLg,
-        m: compact ? 1 : 2
-      }}
+    <div
+      className={cn(
+        'flex flex-col items-center justify-center gap-3 rounded-xl bg-surface-soft px-6 text-center',
+        compact ? 'm-2 min-h-[160px] py-6' : 'm-4 min-h-[220px] py-10'
+      )}
     >
-      <Box
-        sx={{
-          width: 48,
-          height: 48,
-          borderRadius: ops.radiusMd,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          bgcolor: ops.canvas,
-          color: ops.mute,
-          boxShadow: ops.shadowCard
-        }}
-      >
+      <div className='flex h-12 w-12 items-center justify-center rounded-lg bg-surface text-muted shadow-card'>
         <Icon sx={{ fontSize: 22 }} />
-      </Box>
-      <Typography sx={{ fontWeight: 600, letterSpacing: '-0.28px', color: ops.ink }}>{title}</Typography>
-      <Typography sx={{ fontSize: 13, color: ops.body, maxWidth: 360, lineHeight: 1.5 }}>{description}</Typography>
+      </div>
+      <p className='m-0 font-semibold tracking-tight text-foreground'>{title}</p>
+      <p className='m-0 max-w-[360px] text-[13px] leading-normal text-body'>{description}</p>
       {actionLabel && onAction ? (
-        <Button
-          size='small'
+        <button
+          type='button'
           onClick={onAction}
-          sx={{
-            mt: 0.5,
-            textTransform: 'none',
-            fontWeight: 500,
-            bgcolor: ops.emphasis,
-            color: ops.onEmphasis,
-            borderRadius: ops.radiusSm,
-            px: 1.5,
-            '&:hover': { opacity: 0.9 }
-          }}
+          className='mt-1 rounded-md bg-foreground px-3 py-1.5 text-[13px] font-medium text-surface hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus'
         >
           {actionLabel}
-        </Button>
+        </button>
       ) : null}
-    </Stack>
+    </div>
   )
 }

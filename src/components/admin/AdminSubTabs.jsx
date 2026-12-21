@@ -1,53 +1,35 @@
-import { ops } from 'src/styles/opsSurface'
-import { Box, Button, Stack } from 'src/components/ui/muiBridge'
+import { cn } from 'src/lib/cn'
 
 /**
- * Secondary pill nav inside a main tab — scrollable on narrow screens.
+ * Secondary pill nav inside a main tab, scrollable on narrow screens.
  * tabs: [{ value, label, disabled? }]
  */
-export default function AdminSubTabs({ value, onChange, tabs = [], sx }) {
+export default function AdminSubTabs({ value, onChange, tabs = [], className }) {
   return (
-    <Box
-      sx={{
-        overflowX: 'auto',
-        mb: 2,
-        pb: 0.25,
-        ...sx
-      }}
-    >
-      <Stack direction='row' spacing={0.75} sx={{ minWidth: 'max-content' }}>
+    <div className={cn('mb-4 overflow-x-auto pb-px', className)}>
+      <div role='tablist' className='flex min-w-max gap-1.5'>
         {tabs.map(tab => {
           const selected = tab.value === value
           return (
-            <Button
+            <button
               key={tab.value}
-              size='small'
+              type='button'
+              role='tab'
+              aria-selected={selected}
               disabled={tab.disabled}
               onClick={() => onChange(tab.value)}
-              sx={{
-                textTransform: 'none',
-                fontWeight: selected ? 600 : 500,
-                fontSize: 12,
-                letterSpacing: '-0.01em',
-                px: 1.5,
-                py: 0.5,
-                minHeight: 32,
-                borderRadius: ops.radiusPill,
-                border: `1px solid ${selected ? ops.emphasis : ops.hairline}`,
-                bgcolor: selected ? ops.emphasis : ops.canvas,
-                color: selected ? ops.onEmphasis : ops.body,
-                '&:hover': {
-                  bgcolor: selected ? ops.emphasis : ops.canvasSoft,
-                  borderColor: selected ? ops.emphasis : ops.mute
-                },
-                '&.Mui-disabled': { opacity: 0.45 }
-              }}
+              className={cn(
+                'min-h-8 rounded-full border px-3 py-1 text-xs tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:opacity-45',
+                selected
+                  ? 'border-foreground bg-foreground font-semibold text-surface'
+                  : 'border-border bg-surface font-medium text-body hover:border-muted hover:bg-surface-soft'
+              )}
             >
               {tab.label}
-            </Button>
+            </button>
           )
         })}
-      </Stack>
-    </Box>
+      </div>
+    </div>
   )
 }

@@ -4,7 +4,6 @@ import Link from 'next/link'
 import AdminPageShell from 'src/layouts/components/AdminPageShell'
 import AdminTabs from 'src/components/admin/AdminTabs'
 import AdminRefreshButton from 'src/components/admin/AdminRefreshButton'
-import { ops } from 'src/styles/opsSurface'
 import { useAppDispatch, useAppSelector } from 'src/store/hooks'
 import { Stack, Button } from 'src/components/ui/muiBridge'
 import {
@@ -143,7 +142,7 @@ export default function OpsHubPage() {
         </Stack>
       }
     >
-      <AdminTabs value={tab} onChange={setTab} tabs={TABS} sx={{ mb: 2, borderBottom: `1px solid ${ops.hairline}` }} />
+      <AdminTabs value={tab} onChange={setTab} tabs={TABS} />
       {tab === 'health' ? <OpsHealthTab hub refreshTick={refreshTick} /> : null}
       {tab === 'events' ? <OpsLiveLessonLogsTab /> : null}
       {tab === 'internal' ? <OpsEventsTab hub /> : null}

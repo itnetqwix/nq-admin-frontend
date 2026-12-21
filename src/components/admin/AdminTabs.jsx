@@ -1,76 +1,41 @@
 import Icon from 'src/@core/components/icon'
-import { ops } from 'src/styles/opsSurface'
-import { Box, Stack, Tab, Tabs, Typography } from 'src/components/ui/muiBridge'
-
-function TabLabel({ label, description, icon }) {
-  if (!description && !icon) return label
-  return (
-    <Stack direction='row' spacing={1} alignItems='center' sx={{ py: description ? 0.5 : 0 }}>
-      {icon ? <Icon icon={icon} fontSize={18} /> : null}
-      <Box sx={{ textAlign: 'left' }}>
-        <Typography component='span' sx={{ display: 'block', fontSize: 13, fontWeight: 'inherit', lineHeight: 1.2 }}>
-          {label}
-        </Typography>
-        {description ? (
-          <Typography
-            component='span'
-            sx={{ display: { xs: 'none', md: 'block' }, fontSize: 11, fontWeight: 400, color: ops.mute, mt: 0.25 }}
-          >
-            {description}
-          </Typography>
-        ) : null}
-      </Box>
-    </Stack>
-  )
-}
+import { cn } from 'src/lib/cn'
 
 /**
- * Ops Surface tab strip — hairline bottom, sentence-case labels.
+ * Tab strip: hairline underneath, sentence-case labels, scrolls sideways on narrow screens.
  * tabs: [{ value, label, description?, icon?, disabled? }]
  */
-export default function AdminTabs({ value, onChange, tabs, sx }) {
-  const hasDescriptions = tabs.some(t => t.description)
-
+export default function AdminTabs({ value, onChange, tabs, className }) {
+  const tall = tabs.some(t => t.description)
   return (
-    <Box
-      sx={{
-        borderBottom: `1px solid ${ops.hairline}`,
-        mb: 2,
-        ...sx
-      }}
-    >
-      <Tabs
-        value={value}
-        onChange={(_, next) => onChange(next)}
-        variant='scrollable'
-        scrollButtons='auto'
-        allowScrollButtonsMobile
-        sx={{
-          minHeight: hasDescriptions ? 56 : 44,
-          '& .MuiTabs-indicator': { bgcolor: ops.emphasis, height: 2 },
-          '& .MuiTab-root': {
-            minHeight: hasDescriptions ? 56 : 44,
-            minWidth: 0,
-            px: { xs: 1.5, sm: 2 },
-            textTransform: 'none',
-            fontWeight: 500,
-            fontSize: 13,
-            color: ops.mute,
-            letterSpacing: '-0.01em',
-            alignItems: 'flex-start',
-            '&.Mui-selected': { color: ops.ink, fontWeight: 600 }
-          }
-        }}
-      >
-        {tabs.map(tab => (
-          <Tab
-            key={tab.value}
-            value={tab.value}
-            disabled={tab.disabled}
-            label={<TabLabel label={tab.label} description={tab.description} icon={tab.icon} />}
-          />
-        ))}
-      </Tabs>
-    </Box>
+    <div className={cn('mb-4 overflow-x-auto border-b border-border', className)}>
+      <div role='tablist' className='flex min-w-max'>
+        {tabs.map(tab => {
+          const selected = tab.value === value
+          return (
+            <button
+              key={tab.value}
+              type='button'
+              role='tab'
+              aria-selected={selected}
+              disabled={tab.disabled}
+              onClick={() => onChange(tab.value)}
+              className={cn(
+                'relative flex items-start gap-2 px-3 text-left text-[13px] tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus disabled:opacity-45 sm:px-4',
+                tall ? 'min-h-14 py-2' : 'min-h-11 items-center',
+                selected ? 'font-semibold text-foreground' : 'font-medium text-muted hover:text-foreground'
+              )}
+            >
+              {tab.icon ? <Icon icon={tab.icon} fontSize={18} /> : null}
+              <span>
+                <span className='block leading-tight'>{tab.label}</span>
+                {tab.description ? <span className='mt-0.5 hidden text-[11px] font-normal text-muted md:block'>{tab.description}</span> : null}
+              </span>
+              {selected ? <span aria-hidden className='absolute inset-x-0 bottom-0 h-0.5 bg-foreground' /> : null}
+            </button>
+          )
+        })}
+      </div>
+    </div>
   )
 }

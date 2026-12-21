@@ -374,7 +374,7 @@ export default function PricingLockerPlansTab({ config, canEdit, onPatchStorageP
               </Typography>
             </Box>
 
-            <AdminFieldGrid columns={2} sx={{ mb: 2.5 }}>
+            <AdminFieldGrid columns={2} className='mb-5'>
               <TextField
                 label='Display label'
                 size='small'

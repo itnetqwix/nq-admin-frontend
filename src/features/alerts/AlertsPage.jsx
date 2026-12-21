@@ -109,7 +109,7 @@ export default function AlertsPage() {
       actions={<AdminRefreshButton onClick={() => query.refetch()} loading={query.isFetching} />}
     >
       <AdminTabs value={status} // AdminTabs calls onChange(value), not MUI's (event, value).
-        onChange={v => setParam({ status: v === 'open' ? undefined : v })} tabs={STATUS_TABS} sx={{ mb: 2 }} />
+        onChange={v => setParam({ status: v === 'open' ? undefined : v })} tabs={STATUS_TABS} className='mb-4' />
       <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 2.5 }}>
         {SEVERITY_FILTERS.map(f => (
           <Chip key={`s${f.value}`} clickable label={f.label} color={severity === f.value ? 'primary' : 'default'} variant={severity === f.value ? 'filled' : 'outlined'} onClick={() => setParam({ severity: f.value || undefined })} />

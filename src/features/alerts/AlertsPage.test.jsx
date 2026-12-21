@@ -98,7 +98,7 @@ describe('AlertsPage', () => {
     renderWithProviders(wrap(<AlertsPage />))
     await screen.findByText('Dispute opened on pi_123')
     expect(screen.queryByRole('button', { name: 'Acknowledge' })) .toBeNull()
-    expect(screen.getByText('Acknowledged', { selector: 'span' })).toBeTruthy()
+    expect(screen.getByText('Acknowledged', { selector: 'span.rounded-full' })).toBeTruthy()
   })
 
   it('asks the API for the filters in the URL', async () => {

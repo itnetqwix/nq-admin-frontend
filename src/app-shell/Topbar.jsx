@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { TooltipProvider } from 'src/components/ui/tooltip'
 import { ChevronRight, Menu, Search } from 'lucide-react'
 import AdminEnvBanner from 'src/app-shell/AdminEnvBanner'
 import AlertBell from 'src/components/admin/AlertBell'
@@ -58,7 +59,9 @@ export default function Topbar({ crumbs = [], socketConnected, onOpenNav, onOpen
           {socketConnected ? 'Live' : 'Polling'}
         </span>
         <AdminEnvBanner />
-        <AlertBell />
+        <TooltipProvider>
+          <AlertBell />
+        </TooltipProvider>
         <ThemeToggle />
         <UserMenu />
       </div>

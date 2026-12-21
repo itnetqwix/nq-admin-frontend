@@ -49,7 +49,7 @@ export default function MoneyAtRiskCard({ data }) {
                   <Typography sx={{ fontSize: 13, fontWeight: 500 }}>{row.label}</Typography>
                   <Typography sx={{ fontSize: 11, color: ops.mute }}>{hint}</Typography>
                 </Box>
-                <Money minor={data[row.key]} tone={row.danger && data[row.key] > 0 ? 'out' : undefined} sx={{ fontSize: 14, fontWeight: 600 }} />
+                <Money minor={data[row.key]} tone={row.danger && data[row.key] > 0 ? 'out' : undefined} className='text-sm font-semibold' />
               </Box>
             </li>
           )

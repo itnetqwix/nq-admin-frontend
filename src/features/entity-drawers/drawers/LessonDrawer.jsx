@@ -100,7 +100,7 @@ function Journey({ id }) {
           <li key={step.step}>
             <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.25 }}>
               <Box sx={{ pt: 0.25 }}>
-                <StatusPill tone={step.tone} size='sm' sx={{ minWidth: 78, justifyContent: 'center' }}>
+                <StatusPill tone={step.tone} size='sm' className='min-w-[78px] justify-center'>
                   {step.state === 'none' ? 'Not yet' : step.state.replace('_', ' ')}
                 </StatusPill>
               </Box>
@@ -224,7 +224,7 @@ export default function LessonDrawer({ id, initialTab = 'overview' }) {
   const Pane = PANES[tab]
   return (
     <Box>
-      <AdminTabs value={tab} onChange={setTab} tabs={TABS} sx={{ mb: 2.5 }} />
+      <AdminTabs value={tab} onChange={setTab} tabs={TABS} className='mb-5' />
       <Pane id={id} />
     </Box>
   )
