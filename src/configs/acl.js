@@ -25,6 +25,9 @@ const defineRulesFor = (role, user) => {
     return rules
   }
 
+  // Every admin can open their own account, security and appearance settings.
+  can('read', 'admin-self-service')
+
   const nav = [
     ['nav_home', 'admin-nav-home'],
     ['nav_users_directory', 'admin-nav-users-directory'],

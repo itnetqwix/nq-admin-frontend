@@ -6,6 +6,7 @@ import { useRouter } from 'next/router'
 
 // ** Hooks Import
 import { useAuth } from 'src/hooks/useAuth'
+import { safeReturnUrl } from 'src/routing/safeReturnUrl'
 
 const GuestGuard = props => {
   const { children, fallback } = props
@@ -18,10 +19,10 @@ const GuestGuard = props => {
 
     // Already signed in — never leave them stuck on login while MFA pending.
     if (auth.mfaEnrollmentRequired) {
-      void router.replace('/pages/mfa-enroll')
+      void router.replace('/mfa-enroll')
       return
     }
-    void router.replace('/home')
+    void router.replace(safeReturnUrl(router.query.returnUrl))
   }, [
     router.isReady,
     router.route,

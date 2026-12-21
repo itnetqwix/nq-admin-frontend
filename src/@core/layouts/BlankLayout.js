@@ -1,39 +1,8 @@
-import { styled, Box } from 'src/components/ui/muiBridge'
-// ** MUI Imports
-
-// Styled component for Blank Layout component
-const BlankLayoutWrapper = styled(Box)(({ theme }) => ({
-  minHeight: '100dvh',
-
-  // For V1 Blank layout pages
-  '& .content-center': {
-    display: 'flex',
-    minHeight: '100dvh',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: theme.spacing(5),
-    [theme.breakpoints.down('sm')]: {
-      padding: theme.spacing(2)
-    }
-  },
-
-  // For V2 Blank layout pages
-  '& .content-right': {
-    display: 'flex',
-    minHeight: '100dvh',
-    overflowX: 'hidden',
-    position: 'relative'
-  }
-}))
-
-const BlankLayout = ({ children }) => {
-  return (
-    <BlankLayoutWrapper className='layout-wrapper'>
-      <Box className='app-content' sx={{ minHeight: '100dvh', overflowX: 'hidden', position: 'relative' }}>
-        {children}
-      </Box>
-    </BlankLayoutWrapper>
-  )
-}
+/** Chrome-free layout for sign-in and error screens. */
+const BlankLayout = ({ children }) => (
+  <div className='layout-wrapper min-h-dvh bg-background text-foreground'>
+    <div className='app-content relative min-h-dvh overflow-x-hidden'>{children}</div>
+  </div>
+)
 
 export default BlankLayout

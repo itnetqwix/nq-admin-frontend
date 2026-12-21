@@ -134,7 +134,7 @@ export const WORKSPACES = {
     title: 'Settings',
     icon: 'mdi:shield-account-outline',
     tabs: [
-      tab('Account & preferences', '/apps/settings', 'admin-nav-home', 'mdi:tune-variant'),
+      tab('Account & preferences', '/apps/settings', 'admin-self-service', 'mdi:tune-variant'),
       tab('Admin roles', '/apps/admin-roles', 'admin-nav-admin-settings', 'mdi:shield-account-outline'),
       tab('Feature flags', '/apps/feature-flags', 'admin-nav-feature-flags', 'mdi:flag-variant-outline')
     ]

@@ -7,7 +7,7 @@ import { useRouter } from 'next/router'
 // ** Hooks Import
 import { useAuth } from 'src/hooks/useAuth'
 
-const MFA_ENROLL_PATH = '/pages/mfa-enroll'
+const MFA_ENROLL_PATH = '/mfa-enroll'
 
 const AuthGuard = props => {
   const { children, fallback } = props

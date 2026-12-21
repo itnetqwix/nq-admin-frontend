@@ -135,7 +135,7 @@ const App = props => {
                 return (
                   <ThemeComponent settings={settings}>
                     <Guard authGuard={authGuard} guestGuard={guestGuard}>
-                      <AclGuard aclAbilities={aclAbilities} guestGuard={guestGuard} authGuard={authGuard}>
+                      <AclGuard aclAbilities={aclAbilities} guestGuard={guestGuard} authGuard={authGuard} getLayout={getLayout}>
                         <AppErrorBoundary>{getLayout(<Component {...pageProps} />)}</AppErrorBoundary>
                       </AclGuard>
                     </Guard>

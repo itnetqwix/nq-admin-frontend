@@ -13,9 +13,10 @@ import { installApiAuthHandler } from 'src/utils/installApiAuthHandler'
 import { registerSessionExpiredCallback } from 'src/utils/sessionExpired'
 import { isAdminAccount } from 'src/auth'
 import { verifyGoogleAdminLogin } from 'src/services/adminAuthApi'
+import { safeReturnUrl } from 'src/routing/safeReturnUrl'
 
-const MFA_ENROLL_PATH = '/pages/mfa-enroll'
-const LOGIN_PATHS = ['/login', '/login/mfa', '/forgot-password', '/register', '/pages/reset-password']
+const MFA_ENROLL_PATH = '/mfa-enroll'
+const LOGIN_PATHS = ['/login', '/login/mfa', '/forgot-password', '/register', '/reset-password']
 const CHALLENGE_KEY = 'nq_admin_mfa_challenge'
 
 const defaultProvider = {
@@ -146,8 +147,7 @@ const AuthProvider = ({ children }) => {
         })
 
         if (opts.redirectHome && !opts.forceEnroll && !response.mfa_enrollment_required) {
-          const returnUrl = router.query.returnUrl
-          const redirectURL = returnUrl && returnUrl !== '/' ? String(returnUrl) : '/home'
+          const redirectURL = safeReturnUrl(router.query.returnUrl)
           if (!router.pathname.startsWith('/home') && router.pathname !== redirectURL) {
             void router.replace(redirectURL)
           }
@@ -212,9 +212,9 @@ const AuthProvider = ({ children }) => {
   const goMfa = (challengeToken, rememberMe) => {
     setPendingChallengeToken(challengeToken)
     writeChallenge(challengeToken)
-    const returnUrl = router.query.returnUrl
+    const returnUrl = safeReturnUrl(router.query.returnUrl, '')
     const q = new URLSearchParams()
-    if (returnUrl) q.set('returnUrl', String(returnUrl))
+    if (returnUrl) q.set('returnUrl', returnUrl)
     if (rememberMe === false) q.set('remember', '0')
     const qs = q.toString()
     void router.push(qs ? `/login/mfa?${qs}` : '/login/mfa')

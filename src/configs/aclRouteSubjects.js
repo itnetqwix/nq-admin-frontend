@@ -20,17 +20,14 @@ export const ACL_ROUTE_SUBJECTS = {
   '/apps/concern-by-user': 'admin-nav-support-tickets',
   '/apps/support': 'admin-nav-support-tickets',
   '/apps/ops': 'admin-nav-ops-logs',
-  '/apps/call-diagnostics': 'admin-nav-call-diagnostics',
   '/apps/live-lessons': 'admin-nav-call-diagnostics',
   '/apps/live-lessons/history': 'admin-nav-call-diagnostics',
   '/apps/alerts': 'admin-nav-alerts',
   '/apps/system-health': 'admin-nav-platform-health',
-  '/apps/failed-jobs': 'admin-nav-failed-jobs',
   '/apps/cms/uploads': 'admin-nav-cms',
   '/apps/platform-activity': 'admin-nav-platform-activity',
   '/apps/audit-logs': 'admin-nav-audit-logs',
   '/apps/delivery': 'admin-nav-logs',
-  '/apps/ops-logs': 'admin-nav-ops-logs',
   '/apps/money': 'admin-nav-finance',
   '/apps/finance': 'admin-nav-finance',
   '/apps/finance/disputes': 'admin-nav-finance',
@@ -52,9 +49,8 @@ export const ACL_ROUTE_SUBJECTS = {
   '/apps/netqwix-library': 'admin-nav-netqwix-library',
   '/apps/clip-taxonomy': 'admin-nav-clip-taxonomy',
   '/apps/library-submissions': 'admin-nav-library-submissions',
-  '/apps/platform-health': 'admin-nav-platform-health',
   '/apps/integrations': 'admin-nav-integrations',
-  '/apps/settings': 'admin-nav-home',
+  '/apps/settings': 'admin-self-service',
   '/apps/admin-roles': 'admin-nav-admin-settings'
 }
 

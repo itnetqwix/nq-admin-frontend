@@ -15,6 +15,17 @@ const nextConfig = {
   // working (bookmarks, old links) by sending them to the canonical ones.
   async redirects() {
     return [
+      // `/` is the only root redirect; pages/index.js no longer exists.
+      { source: '/', destination: '/home', permanent: false },
+      // Auth pages used to live under /pages/. Backend emails issued earlier still link here (query is kept).
+      { source: '/pages/mfa-enroll', destination: '/mfa-enroll', permanent: true },
+      { source: '/pages/reset-password', destination: '/reset-password', permanent: true },
+      // Retired ops sub-routes now live as tabs of the Ops center (other query params are forwarded).
+      { source: '/apps/ops-logs', destination: '/apps/ops?tab=events', permanent: false },
+      { source: '/apps/logs', destination: '/apps/ops?tab=events', permanent: false },
+      { source: '/apps/call-diagnostics', destination: '/apps/ops?tab=calls', permanent: false },
+      { source: '/apps/platform-health', destination: '/apps/ops?tab=health', permanent: false },
+      { source: '/apps/failed-jobs', destination: '/apps/ops?tab=jobs', permanent: false },
       { source: '/apps/cms/banners', destination: '/apps/banners', permanent: true },
       { source: '/apps/cms/tips', destination: '/apps/tips', permanent: true }
     ]

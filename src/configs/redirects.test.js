@@ -18,6 +18,9 @@ describe('next.config redirects', () => {
     expect(pairs).toEqual(
       expect.arrayContaining([
         { source: '/apps/cms/banners', destination: '/apps/banners' },
+        { source: '/', destination: '/home' },
+        { source: '/pages/reset-password', destination: '/reset-password' },
+        { source: '/apps/ops-logs', destination: '/apps/ops?tab=events' },
         { source: '/apps/cms/tips', destination: '/apps/tips' }
       ])
     )
@@ -26,7 +29,8 @@ describe('next.config redirects', () => {
   it('only ever redirects to a page that exists, and never from a page that still exists', () => {
     expect(pairs.length).toBeGreaterThan(0)
     for (const { source, destination } of pairs) {
-      expect(pageExists(destination), `${destination} must exist`).toBe(true)
+      const destPath = destination.split('?')[0]
+      expect(pageExists(destPath), `${destPath} must exist`).toBe(true)
       expect(pageExists(source), `${source} should be gone`).toBe(false)
     }
   })

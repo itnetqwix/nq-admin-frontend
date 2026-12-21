@@ -339,7 +339,7 @@ export default function SettingsCenterPage() {
                 <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} flexWrap='wrap'>
                   <Button
                     component={Link}
-                    href='/pages/mfa-enroll'
+                    href='/mfa-enroll'
                     variant='contained'
                     startIcon={<Icon icon='mdi:qrcode-scan' fontSize={18} />}
                   >
