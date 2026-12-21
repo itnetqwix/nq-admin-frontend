@@ -1,10 +1,27 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import AdminErrorAlert from 'src/components/admin/AdminErrorAlert'
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, Stack, TextField } from 'src/components/ui/muiBridge'
-import { approveApplication, createPartner, listPartners, rejectApplication, setPartnerStatus, updatePartner } from 'src/services/affiliateApi'
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  MenuItem,
+  Stack,
+  TextField
+} from 'src/components/ui/muiBridge'
+import {
+  approveApplication,
+  createPartner,
+  listPartners,
+  rejectApplication,
+  setPartnerStatus,
+  updatePartner
+} from 'src/services/affiliateApi'
 import { formatUsd, pruneEmpty, validatePartnerCode } from './affiliateHelpers'
 import ApplicationDialog from './ApplicationDialog'
+import ReferralsDialog from './ReferralsDialog'
 import { ConfirmDialog, EmptyRow, FormError, ScrollBody, StatusChip, Th } from './shared'
 
 const STATUSES = ['', 'applied', 'rejected', 'invited', 'active', 'paused', 'ended']
@@ -13,7 +30,17 @@ const KINDS = [
   { value: 'member', label: 'Members' },
   { value: 'external', label: 'External partners' }
 ]
-const blank = { name: '', display_name: '', code: '', email: '', phone: '', website: '', country: '', tier: '', notes: '' }
+const blank = {
+  name: '',
+  display_name: '',
+  code: '',
+  email: '',
+  phone: '',
+  website: '',
+  country: '',
+  tier: '',
+  notes: ''
+}
 
 function PartnerForm({ partner, onClose }) {
   const qc = useQueryClient()
@@ -52,9 +79,16 @@ function PartnerForm({ partner, onClose }) {
         <ScrollBody>
           <Stack spacing={2}>
             <TextField label='Name' value={f.name} onChange={set('name')} fullWidth />
-            <TextField label='Display name (optional, shown to members)' value={f.display_name} onChange={set('display_name')} fullWidth />
             <TextField
-              label={editing ? 'Referral code (locked once created)' : 'Referral code (optional, auto-generated if blank)'}
+              label='Display name (optional, shown to members)'
+              value={f.display_name}
+              onChange={set('display_name')}
+              fullWidth
+            />
+            <TextField
+              label={
+                editing ? 'Referral code (locked once created)' : 'Referral code (optional, auto-generated if blank)'
+              }
               value={f.code}
               onChange={e => setF(p => ({ ...p, code: e.target.value.toUpperCase() }))}
               disabled={editing}
@@ -90,6 +124,7 @@ export default function PartnersTab({ perms }) {
   const [status, setStatus] = useState('')
   const [kind, setKind] = useState('')
   const [viewApp, setViewApp] = useState(null)
+  const [viewMembers, setViewMembers] = useState(null)
   const [appAction, setAppAction] = useState(null) // { partner, kind: approve|reject }
   const [form, setForm] = useState(null) // null | 'new' | partner
   const [statusAction, setStatusAction] = useState(null) // { partner, status }
@@ -153,16 +188,25 @@ export default function PartnersTab({ perms }) {
                 <tr key={p._id} style={{ borderBottom: '1px solid var(--nq-hairline)' }}>
                   <td style={{ padding: '8px 12px' }}>
                     <div style={{ fontWeight: 600 }}>
-                      {p.name} {p.kind === 'member' ? <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--nq-mute)' }}>member</span> : null}
+                      {p.name}{' '}
+                      {p.kind === 'member' ? (
+                        <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--nq-mute)' }}>member</span>
+                      ) : null}
                     </div>
                     <div style={{ fontSize: 12, color: 'var(--nq-mute)' }}>{p.email}</div>
                   </td>
                   <td style={{ padding: '8px 12px', fontFamily: 'monospace' }}>{p.code}</td>
                   <td style={{ padding: '8px 12px' }}>
                     <StatusChip status={p.status} />
-                    {p.paused_reason ? <div style={{ fontSize: 11, color: 'var(--nq-mute)' }}>{p.paused_reason}</div> : null}
-                    {p.status === 'applied' && p.application_note ? <div style={{ fontSize: 11, color: 'var(--nq-mute)', maxWidth: 240 }}>{p.application_note}</div> : null}
-                    {p.status === 'rejected' && p.reject_reason ? <div style={{ fontSize: 11, color: 'var(--nq-mute)' }}>{p.reject_reason}</div> : null}
+                    {p.paused_reason ? (
+                      <div style={{ fontSize: 11, color: 'var(--nq-mute)' }}>{p.paused_reason}</div>
+                    ) : null}
+                    {p.status === 'applied' && p.application_note ? (
+                      <div style={{ fontSize: 11, color: 'var(--nq-mute)', maxWidth: 240 }}>{p.application_note}</div>
+                    ) : null}
+                    {p.status === 'rejected' && p.reject_reason ? (
+                      <div style={{ fontSize: 11, color: 'var(--nq-mute)' }}>{p.reject_reason}</div>
+                    ) : null}
                   </td>
                   <td style={{ padding: '8px 12px', textAlign: 'right' }}>{st.clicks ?? 0}</td>
                   <td style={{ padding: '8px 12px', textAlign: 'right' }}>{st.signups ?? 0}</td>
@@ -171,43 +215,66 @@ export default function PartnersTab({ perms }) {
                   <td style={{ padding: '8px 12px', textAlign: 'right' }}>{st.paid ?? 0}</td>
                   <td style={{ padding: '8px 12px', textAlign: 'right' }}>{formatUsd(st.approved_reward_minor)}</td>
                   <td style={{ padding: '8px 12px', whiteSpace: 'nowrap' }}>
-                    {perms.write ? (
-                      <Stack direction='row' spacing={1}>
-                        {p.kind === 'member' ? (
-                          <Button size='small' variant='outlined' onClick={() => setViewApp(p._id)}>
-                            Answers
-                          </Button>
-                        ) : null}
-                        {p.status === 'applied' && perms.approve ? (
-                          <>
-                            <Button size='small' onClick={() => setAppAction({ partner: p, kind: 'approve' })}>
-                              Approve
-                            </Button>
-                            <Button size='small' variant='outlined' onClick={() => setAppAction({ partner: p, kind: 'reject' })}>
-                              Reject
-                            </Button>
-                          </>
-                        ) : null}
-                        <Button size='small' variant='outlined' onClick={() => setForm(p)}>
-                          Edit
+                    <Stack direction='row' spacing={1}>
+                      {p.status !== 'applied' && p.status !== 'rejected' ? (
+                        <Button size='small' variant='outlined' onClick={() => setViewMembers(p._id)}>
+                          Members
                         </Button>
-                        {p.status === 'invited' || p.status === 'paused' ? (
-                          <Button size='small' variant='outlined' onClick={() => setStatusAction({ partner: p, status: 'active' })}>
-                            Activate
+                      ) : null}
+                      {perms.write ? (
+                        <>
+                          {p.kind === 'member' ? (
+                            <Button size='small' variant='outlined' onClick={() => setViewApp(p._id)}>
+                              Answers
+                            </Button>
+                          ) : null}
+                          {p.status === 'applied' && perms.approve ? (
+                            <>
+                              <Button size='small' onClick={() => setAppAction({ partner: p, kind: 'approve' })}>
+                                Approve
+                              </Button>
+                              <Button
+                                size='small'
+                                variant='outlined'
+                                onClick={() => setAppAction({ partner: p, kind: 'reject' })}
+                              >
+                                Reject
+                              </Button>
+                            </>
+                          ) : null}
+                          <Button size='small' variant='outlined' onClick={() => setForm(p)}>
+                            Edit
                           </Button>
-                        ) : null}
-                        {p.status === 'active' ? (
-                          <Button size='small' variant='outlined' onClick={() => setStatusAction({ partner: p, status: 'paused' })}>
-                            Pause
-                          </Button>
-                        ) : null}
-                        {p.status !== 'ended' && p.status !== 'applied' && p.status !== 'rejected' ? (
-                          <Button size='small' variant='outlined' onClick={() => setStatusAction({ partner: p, status: 'ended' })}>
-                            End
-                          </Button>
-                        ) : null}
-                      </Stack>
-                    ) : null}
+                          {p.status === 'invited' || p.status === 'paused' ? (
+                            <Button
+                              size='small'
+                              variant='outlined'
+                              onClick={() => setStatusAction({ partner: p, status: 'active' })}
+                            >
+                              Activate
+                            </Button>
+                          ) : null}
+                          {p.status === 'active' ? (
+                            <Button
+                              size='small'
+                              variant='outlined'
+                              onClick={() => setStatusAction({ partner: p, status: 'paused' })}
+                            >
+                              Pause
+                            </Button>
+                          ) : null}
+                          {p.status !== 'ended' && p.status !== 'applied' && p.status !== 'rejected' ? (
+                            <Button
+                              size='small'
+                              variant='outlined'
+                              onClick={() => setStatusAction({ partner: p, status: 'ended' })}
+                            >
+                              End
+                            </Button>
+                          ) : null}
+                        </>
+                      ) : null}
+                    </Stack>
                   </td>
                 </tr>
               )
@@ -217,8 +284,16 @@ export default function PartnersTab({ perms }) {
       </div>
       <ConfirmDialog
         open={Boolean(appAction)}
-        title={appAction ? `${appAction.kind === 'approve' ? 'Approve' : 'Reject'} ${appAction.partner.name}'s application?` : ''}
-        body={appAction?.kind === 'approve' ? 'They become an active partner, get their code and a first share link, and start earning under the current rule.' : 'They are told no and can apply again after 30 days.'}
+        title={
+          appAction
+            ? `${appAction.kind === 'approve' ? 'Approve' : 'Reject'} ${appAction.partner.name}'s application?`
+            : ''
+        }
+        body={
+          appAction?.kind === 'approve'
+            ? 'They become an active partner, get their code and a first share link, and start earning under the current rule.'
+            : 'They are told no and can apply again after 30 days.'
+        }
         fieldLabel={appAction?.kind === 'reject' ? 'Reason' : undefined}
         fieldRequired={appAction?.kind === 'reject'}
         confirmLabel={appAction?.kind === 'approve' ? 'Approve' : 'Reject'}
@@ -226,17 +301,24 @@ export default function PartnersTab({ perms }) {
         onClose={() => setAppAction(null)}
         onConfirm={decide}
       />
+      {viewMembers ? <ReferralsDialog partnerId={viewMembers} onClose={() => setViewMembers(null)} /> : null}
       {viewApp ? <ApplicationDialog partnerId={viewApp} onClose={() => setViewApp(null)} /> : null}
       {form ? <PartnerForm partner={form === 'new' ? null : form} onClose={() => setForm(null)} /> : null}
       <ConfirmDialog
         open={Boolean(statusAction)}
-        title={statusAction ? `${statusAction.status === 'active' ? 'Activate' : statusAction.status === 'paused' ? 'Pause' : 'End'} ${statusAction.partner.name}?` : ''}
+        title={
+          statusAction
+            ? `${statusAction.status === 'active' ? 'Activate' : statusAction.status === 'paused' ? 'Pause' : 'End'} ${
+                statusAction.partner.name
+              }?`
+            : ''
+        }
         body={
           statusAction?.status === 'ended'
             ? 'Ending a partner stops all of their links and new attribution. This cannot be undone from this screen.'
             : statusAction?.status === 'paused'
-              ? 'Their links stop attributing new sign-ups until you activate them again. Existing conversions are kept.'
-              : 'Their active links start attributing again.'
+            ? 'Their links stop attributing new sign-ups until you activate them again. Existing conversions are kept.'
+            : 'Their active links start attributing again.'
         }
         fieldLabel={statusAction?.status === 'active' ? undefined : 'Reason'}
         fieldRequired={statusAction?.status !== 'active'}

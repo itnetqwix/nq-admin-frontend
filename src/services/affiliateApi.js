@@ -9,6 +9,8 @@ export const getAffiliateSummary = (days = 30) => adminApi.get(`${BASE}/summary`
 
 export const listPartners = query => adminApi.list(`${BASE}/partners`, { query })
 export const getPartner = id => adminApi.get(`${BASE}/partners/${enc(id)}`)
+/** Everyone this partner brought in, newest first (`status`, `q`, `page`, `pageSize`). */
+export const listPartnerReferrals = (id, query) => adminApi.list(`${BASE}/partners/${enc(id)}/referrals`, { query })
 export const createPartner = body => adminApi.post(`${BASE}/partners`, body)
 /** `body.version` is required (optimistic concurrency). */
 export const updatePartner = (id, body) => adminApi.put(`${BASE}/partners/${enc(id)}`, body)

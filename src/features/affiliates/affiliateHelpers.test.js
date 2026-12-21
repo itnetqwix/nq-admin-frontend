@@ -126,4 +126,15 @@ describe('application form helpers', () => {
     expect(out[0]).toMatchObject({ label: 'Pick', options: ['A', 'B'], required: false, flag_value: 'yes' })
     expect(out[1]).toMatchObject({ options: [], required: true, active: true, max_length: 120 })
   })
+
+  it('explains holds and stages in plain words', async () => {
+    const { describeHold, referralStage } = await import('./affiliateHelpers')
+    expect(describeHold('')).toBe('')
+    expect(describeHold('self_dealing_suspected')).toMatch(/self-dealing/)
+    expect(describeHold('some_new_reason')).toBe('some new reason')
+    expect(referralStage({ status: 'pending' })).toBe('Signed up, no lesson yet')
+    expect(referralStage({ status: 'qualified' })).toMatch(/reward waiting/)
+    expect(referralStage({ status: 'paid' })).toBe('Reward paid')
+    expect(referralStage({ status: 'voided' })).toBe('Voided')
+  })
 })

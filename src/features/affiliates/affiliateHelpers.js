@@ -159,3 +159,22 @@ export function newKey(label, rows) {
   while (rows.some(r => r.key === k)) k = `${base.slice(0, 36)}_${i++}`
   return k
 }
+
+const HOLD_LABELS = {
+  self_dealing_suspected: 'Looks like self-dealing: partner and member share an email or account',
+  weekly_cap: "Over the partner's weekly cap",
+  partner_paused: 'Partner is paused',
+  refund_after_paid: 'Lesson refunded after the reward was paid'
+}
+
+/** Plain-language reason a reward is waiting for a person to look at it. */
+export const describeHold = reason => (reason ? HOLD_LABELS[reason] || reason.replace(/_/g, ' ') : '')
+
+/** Where the member is in the journey, in the words an operator uses. */
+export function referralStage(row) {
+  if (row.status === 'voided') return 'Voided'
+  if (row.status === 'paid') return 'Reward paid'
+  if (row.status === 'approved') return 'Reward approved'
+  if (row.status === 'qualified') return 'Took a lesson, reward waiting'
+  return 'Signed up, no lesson yet'
+}
