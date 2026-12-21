@@ -6,7 +6,7 @@ import { AdminLoadingState, OpsSurfaceCard, useAdminConfirm } from 'src/componen
 import AdminFilterBar from 'src/components/admin/AdminFilterBar'
 import AdminRefreshButton from 'src/components/admin/AdminRefreshButton'
 import OpsMetricTile from 'src/components/admin/OpsMetricTile'
-import { ClipPlayDialog, safeImg } from 'src/components/user360/user360Parts'
+import { ClipPlayDialog, safeImg } from 'src/features/users/user360/user360Parts'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { ops } from 'src/styles/opsSurface'
 import { Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, Grid, IconButton, InputLabel, LinearProgress, MenuItem, Pagination, Select, Stack, TextField, Tooltip, Typography, useTheme, useMediaQuery } from 'src/components/ui/muiBridge'

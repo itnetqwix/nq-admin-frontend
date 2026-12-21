@@ -14,7 +14,7 @@ import {
 } from 'src/components/admin'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { updateTicketBaseUrl } from 'src/utils/utils'
-import TicketStatusComponent from 'src/components/legacy/ticket-status'
+import TicketStatusComponent from 'src/features/support/TicketStatus'
 import { ops } from 'src/styles/opsSurface'
 import { useAppDispatch, useAppSelector } from 'src/store/hooks'
 import { useAdminListUrlSync } from 'src/hooks/useAdminListUrlSync'

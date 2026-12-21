@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import MModal from 'src/components/legacy/modal/Modal'
+import MModal from 'src/components/admin/Modal'
 import { Box, Button, Chip, CircularProgress, Stack, Typography } from 'src/components/ui/muiBridge'
 
 export default function UserQuickPreviewModal({ open, handleClose, loading, user360Data, userId }) {

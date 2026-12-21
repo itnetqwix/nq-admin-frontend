@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { useCallback, useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
-import styles from 'styles/common.module.css'
 import { getCallDiagnostics } from 'src/services/user360Api'
 import moment from 'moment'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
@@ -134,7 +133,7 @@ export default function OpsCallsTab({ hub = false, refreshTick = 0 }) {
         </Button>
         {!hub ? <ObservabilityLinks userId={userId} sessionId={sessionId} /> : null}
       </Stack>
-      <div className={styles.tableWrap}>
+      <div className="overflow-x-auto">
         <DataGrid
           autoHeight
           rows={rows}

@@ -12,8 +12,8 @@ import {
   OpsSurfaceCard
 } from 'src/components/admin'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
-import RefundPopups from 'src/components/legacy/modal/RefundPopups'
-import BookingDetailDrawer from 'src/components/legacy/modal/BookingDetailDrawer'
+import RefundPopups from 'src/features/bookings/RefundPopups'
+import BookingDetailDrawer from 'src/features/bookings/BookingDetailDrawer'
 import { FilterChip } from 'src/features/users/chips'
 import {
   isRefundTerminal,

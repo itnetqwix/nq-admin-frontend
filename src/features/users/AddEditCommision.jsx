@@ -3,10 +3,10 @@ import { Controller, useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import toast from 'react-hot-toast'
-import { CustomButton } from '../common'
 import { updateTrainerCommission } from 'src/services/userAdminApi'
-import { Grid, Typography, TextField, Box, FormControlLabel, Switch } from 'src/components/ui/muiBridge'
+import { Button, Grid, Typography, TextField, Box, FormControlLabel, Switch } from 'src/components/ui/muiBridge'
 import { muiIcon } from 'src/components/ui/icons'
+const CustomButton = Button
 const CheckIcon = muiIcon('Check')
 const CancelPresentationIcon = muiIcon('CancelPresentation')
 

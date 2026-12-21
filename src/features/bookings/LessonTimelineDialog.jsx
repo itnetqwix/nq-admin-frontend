@@ -1,5 +1,5 @@
 import React from 'react'
-import SessionTimelinePanel from 'src/components/legacy/booking/SessionTimelinePanel'
+import SessionTimelinePanel from 'src/features/bookings/SessionTimelinePanel'
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from 'src/components/ui/muiBridge'
 
 export default function LessonTimelineDialog({ open, bookingId, onClose }) {

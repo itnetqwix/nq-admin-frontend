@@ -5,7 +5,7 @@ import toast from 'react-hot-toast'
 
 import { useAdminConfirm } from 'src/components/admin'
 import AdminPageShell from 'src/layouts/components/AdminPageShell'
-import UserQuickPreviewModal from 'src/components/user360/UserQuickPreviewModal'
+import UserQuickPreviewModal from 'src/features/users/user360/UserQuickPreviewModal'
 import { getUser360 } from 'src/services/user360Api'
 import { deleteUser } from 'src/services/userAdminApi'
 import { ops } from 'src/styles/opsSurface'

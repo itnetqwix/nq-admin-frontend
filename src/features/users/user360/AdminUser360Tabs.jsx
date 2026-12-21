@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 
-import LessonTimelineDialog from 'src/components/legacy/booking/LessonTimelineDialog'
+import LessonTimelineDialog from 'src/features/bookings/LessonTimelineDialog'
 import { ops } from 'src/styles/opsSurface'
 
 import { USER360_TAB_LABELS } from './constants'
