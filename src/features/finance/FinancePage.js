@@ -158,7 +158,7 @@ const FinancePage = () => {
       bare
       eyebrow='Revenue · finance'
       icon='mdi:wallet-outline'
-      title='Finance.'
+      title='Finance'
       subtitle='Escrow, ledger, payouts, refunds — tabs sync to the URL. Money actions respect your RBAC.'
       actions={
         <FinanceHeaderActions

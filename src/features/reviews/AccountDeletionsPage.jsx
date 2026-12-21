@@ -253,7 +253,7 @@ export default function AccountDeletionsPage() {
         bare
         eyebrow='People · deletions'
         icon='mdi:account-remove-outline'
-        title='Account deletions.'
+        title='Account deletions'
         subtitle='15-day soft-delete queue. Restore accounts that asked support before the deadline. After 15 days the nightly job hard-deletes the row.'
       >
         <Grid container spacing={1.5} sx={{ mb: 2.5 }}>

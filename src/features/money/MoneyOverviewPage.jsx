@@ -52,7 +52,8 @@ export default function MoneyOverviewPage() {
   })
   const gaps = useQuery({ queryKey: ['money', 'connect-gaps'], queryFn: getConnectGaps, refetchInterval: 5 * 60_000, retry: false })
 
-  const o = overview.data
+  // A partial response (older API, or an outage) shows the loading state instead of crashing the page.
+  const o = overview.data?.revenue && overview.data?.walletLiability ? overview.data : undefined
   const tiles = useMemo(() => overviewTiles(o), [o])
   const trend = useMemo(() => moneyTrend(o?.daily), [o])
   const categories = useMemo(() => trend.categories.map(shortDay), [trend])

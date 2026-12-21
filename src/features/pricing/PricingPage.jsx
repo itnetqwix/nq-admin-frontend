@@ -164,7 +164,7 @@ const PricingPage = () => {
         bare
         eyebrow='Revenue · pricing'
         icon='mdi:currency-usd'
-        title='Pricing.'
+        title='Pricing'
         subtitle='Configure rates → Locker plans → surge → profit check → save. Promo codes live separately but link back here for extension % and fees.'
         actions={
           <Stack direction='row' spacing={1} flexWrap='wrap' useFlexGap>

@@ -40,8 +40,10 @@ export default function AdminPageShell({
   loadingMessage = 'Loading…',
   bare = false
 }) {
-  // The top bar breadcrumb already names the section, so the eyebrow is opt-in.
-  const resolvedEyebrow = eyebrow
+  // The top bar breadcrumb already names the section, so the old mono eyebrow is not rendered.
+  const resolvedEyebrow = null
+  void eyebrow
+  const cleanTitle = typeof title === 'string' ? title.replace(/\.\s*$/, '') : title
   const headerActions = actions ?? action
 
   const header = (
@@ -56,7 +58,7 @@ export default function AdminPageShell({
           {resolvedEyebrow ? (
             <div className='mb-1 font-mono text-[11px] uppercase tracking-[0.08em] text-muted'>{resolvedEyebrow}</div>
           ) : null}
-          <h1 className='text-[22px] font-semibold tracking-tight md:text-2xl'>{title}</h1>
+          <h1 className='text-[22px] font-semibold tracking-tight md:text-2xl'>{cleanTitle}</h1>
           {subtitle ? <p className='mt-1 max-w-3xl text-sm text-muted'>{subtitle}</p> : null}
         </div>
       </div>

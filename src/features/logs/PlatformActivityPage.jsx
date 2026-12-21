@@ -462,7 +462,7 @@ export default function PlatformActivityPage() {
       icon='mdi:timeline-text-outline'
       title={
         <Box component='span' sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}>
-          Platform activity.
+          Platform activity
           <Box
             component='span'
             sx={{

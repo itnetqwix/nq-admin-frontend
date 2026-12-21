@@ -17,7 +17,7 @@ export const ROLLOUT_STATE = {
 export default function PermissionRolloutCard() {
   const q = useQuery({ queryKey: queryKeys.permissionRollout, queryFn: () => getPermissionRollout(7), retry: false, refetchInterval: 5 * 60_000 })
   if (q.isError) return null // the viewer's role cannot see this; hide rather than show an error
-  const r = q.data
+  const r = q.data && Array.isArray(q.data.groups) ? q.data : undefined
   const state = r ? ROLLOUT_STATE[r.state] : null
 
   return (

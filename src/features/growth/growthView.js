@@ -68,7 +68,7 @@ export function cohortUsersLink(cohort, kind, role) {
 export function overviewTiles(o, supply) {
   if (!o) return []
   const delta = (cur, prev) => (prev > 0 ? (cur - prev) / prev : null)
-  const t = o.signups
+  const t = o.signups || {}
   return [
     { key: 'trainees', label: 'New trainees', value: formatInt(t.trainees), delta: delta(t.trainees, t.previousTrainees), deltaLabel: formatDelta(delta(t.trainees, t.previousTrainees)), href: '/apps/manage-trainee' },
     { key: 'coaches', label: 'New coaches', value: formatInt(t.trainers), delta: delta(t.trainers, t.previousTrainers), deltaLabel: formatDelta(delta(t.trainers, t.previousTrainers)), href: '/apps/manage-trainer' },

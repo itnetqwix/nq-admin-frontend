@@ -316,7 +316,7 @@ export default function TrainerVerificationsPage() {
       bare
       eyebrow='People · verifications'
       icon='mdi:account-check-outline'
-      title='Trainer verifications.'
+      title='Trainer verifications'
       subtitle='Live expert profile (including schedule inventory). Confirm only when bookable — request changes when not.'
       actions={<AdminRefreshButton onClick={() => void load()} loading={loading} />}
     >

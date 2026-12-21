@@ -19,7 +19,7 @@ function rowId(row, getRowId, index) {
  * (`field`, `headerName`, `renderCell`, `valueGetter`, `width`).
  */
 export function DataGrid({
-  rows = [],
+  rows: rowsProp = [],
   columns = [],
   loading = false,
   rowCount,
@@ -32,6 +32,7 @@ export function DataGrid({
   hideFooter = false,
   slots
 }) {
+  const rows = Array.isArray(rowsProp) ? rowsProp : []
   const page = paginationModel?.page ?? 0
   const pageSize = paginationModel?.pageSize ?? 25
   const [localPage, setLocalPage] = useState(0)

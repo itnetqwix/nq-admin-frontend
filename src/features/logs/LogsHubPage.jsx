@@ -263,7 +263,7 @@ export default function LogsHubPage() {
         bare
         eyebrow='Logs · hub'
         icon='mdi:text-box-search-outline'
-        title='Platform logs.'
+        title='Platform logs'
         subtitle='Technical access trails: API hits, admin access, logins, security, notifications, files. Not the place to resolve incidents — use Ops center. Product feed = Platform activity · mutations = Audit log.'
       actions={
         <Stack direction='row' spacing={1} alignItems='center' flexWrap='wrap' useFlexGap>

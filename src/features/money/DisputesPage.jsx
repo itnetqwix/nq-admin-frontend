@@ -62,7 +62,7 @@ export default function DisputesPage() {
   })
 
   const summary = query.data?.summary
-  const rows = (query.data?.items || []).map(d => ({ d, u: disputeUrgency(d) }))
+  const rows = (Array.isArray(query.data?.items) ? query.data.items : []).map(d => ({ d, u: disputeUrgency(d) }))
   const totalPages = Math.max(1, Math.ceil((query.data?.total || 0) / PAGE_SIZE))
 
   return (

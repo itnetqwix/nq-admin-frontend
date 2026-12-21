@@ -1,3 +1,4 @@
+import MobileNotice from 'src/app-shell/MobileNotice'
 import Image from 'next/image'
 import Icon from 'src/@core/components/icon'
 import themeConfig from 'src/configs/themeConfig'
@@ -58,6 +59,7 @@ export default function OpsAuthShell({
             <div className='text-sm font-semibold'>{themeConfig.templateName || 'NetQwix'}</div>
             <Badge className='mt-2' variant='live'>{env}</Badge>
           </div>
+          <MobileNotice />
           <div className='font-mono text-[11px] uppercase tracking-[0.12em] text-muted'>{eyebrow}</div>
           <h1 className='mt-2 text-2xl font-semibold tracking-tight'>{title}</h1>
           {subtitle ? <p className='mt-2 text-sm text-muted'>{subtitle}</p> : null}

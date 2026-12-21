@@ -70,8 +70,9 @@ export default function KpiDashboard() {
     load()
   }, [load])
 
-  const t = data?.totals
-  const r = data?.rates
+  const t = data?.totals || {}
+  const r = data?.rates || {}
+  const daily = Array.isArray(data?.daily) ? data.daily : []
 
   return (
     <AdminPageShell
@@ -133,7 +134,7 @@ export default function KpiDashboard() {
               <OpsSurfaceCard>
                 <AdminPageSection>
                   <Typography sx={{ fontWeight: 600, mb: 2 }}>Booking funnel (unique users)</Typography>
-                  <FunnelBars funnel={data.funnel} />
+                  <FunnelBars funnel={Array.isArray(data.funnel) ? data.funnel : []} />
                 </AdminPageSection>
               </OpsSurfaceCard>
             </Grid>
@@ -144,11 +145,11 @@ export default function KpiDashboard() {
                   <Stack spacing={2}>
                     <Stack direction='row' justifyContent='space-between' alignItems='center'>
                       <Typography sx={{ fontSize: 13, color: ops.body }}>Bookings / day</Typography>
-                      <MiniSparkline values={data.daily.map(d => d.bookings)} width={180} height={36} />
+                      <MiniSparkline values={daily.map(d => d.bookings)} width={180} height={36} />
                     </Stack>
                     <Stack direction='row' justifyContent='space-between' alignItems='center'>
                       <Typography sx={{ fontSize: 13, color: ops.body }}>GMV / day</Typography>
-                      <MiniSparkline values={data.daily.map(d => d.gmvMinor)} width={180} height={36} color={ops.live} />
+                      <MiniSparkline values={daily.map(d => d.gmvMinor)} width={180} height={36} color={ops.live} />
                     </Stack>
                   </Stack>
                 </AdminPageSection>

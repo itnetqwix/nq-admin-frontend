@@ -119,7 +119,7 @@ const ReferralsAdminPage = () => {
       bare
       eyebrow='Revenue · referrals'
       icon='mdi:account-arrow-right-outline'
-      title='Referrals & points.'
+      title='Referrals & points'
       subtitle='Invites, attributions, referral points, and wallet redemptions (rate and caps are editable below).'
       actions={<AdminRefreshButton onClick={load} loading={loading} />}
     >

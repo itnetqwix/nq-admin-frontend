@@ -25,7 +25,7 @@ export function BusinessHistory() {
   const q = useQuery({ queryKey: ['growth', 'history', days], queryFn: () => getGrowthHistory(days), placeholderData: keepPreviousData })
   const c = useMemo(() => businessCharts(q.data), [q.data])
   const note = gapNote(q.data?.missingDays)
-  const empty = q.data && q.data.missingDays?.length === q.data.series.length
+  const empty = q.data && Array.isArray(q.data.series) && q.data.missingDays?.length === q.data.series.length
   return (
     <Grid container spacing={2.5}>
       <Grid item xs={12}>
@@ -59,7 +59,7 @@ export function ApiHistory() {
   const [days, setDays] = useState(90)
   const q = useQuery({ queryKey: ['system-health', 'api-history', days], queryFn: () => getApiHistory(days), placeholderData: keepPreviousData })
   const c = useMemo(() => apiCharts(q.data), [q.data])
-  const empty = q.data && q.data.missingDays?.length === q.data.series.length
+  const empty = q.data && Array.isArray(q.data.series) && q.data.missingDays?.length === q.data.series.length
   return (
     <Grid container spacing={2.5}>
       <Grid item xs={12}>

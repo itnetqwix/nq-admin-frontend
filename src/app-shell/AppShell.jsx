@@ -6,6 +6,8 @@ import EntityDrawerProvider from 'src/features/entity-drawers/EntityDrawerProvid
 import AdminCommandPalette from 'src/app-shell/AdminCommandPalette'
 import Sidebar, { NavList, SidebarBrand } from 'src/app-shell/Sidebar'
 import Topbar from 'src/app-shell/Topbar'
+import MobileNotice from 'src/app-shell/MobileNotice'
+import AppErrorBoundary from 'src/components/admin/AppErrorBoundary'
 import WorkspaceTabs from 'src/app-shell/WorkspaceTabs'
 import { cleanPath, findActiveEntry } from 'src/app-shell/navActive'
 import { Sheet, SheetContent } from 'src/components/ui/sheet'
@@ -99,8 +101,10 @@ export default function AppShell({ children }) {
             onOpenSearch={() => setPalette(true)}
           />
           <main className='min-w-0 flex-1 px-3 py-4 sm:px-5'>
+            <MobileNotice />
             <WorkspaceTabs />
-            {children}
+            {/* A crash inside a page keeps the sidebar and top bar, so you can navigate away. */}
+            <AppErrorBoundary>{children}</AppErrorBoundary>
           </main>
         </div>
       </div>

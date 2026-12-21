@@ -720,7 +720,7 @@ export default function OpsEventsTab({ hub = false }) {
       bare
       eyebrow='Logs · ops'
       icon='mdi:alert-circle-outline'
-      title='Ops / errors.'
+      title='Ops / errors'
       subtitle='Unified issues — instant lessons, calls, wallet, support, admin. Resolve from the drawer.'
       actions={
         <Stack direction='row' spacing={1} flexWrap='wrap' useFlexGap>

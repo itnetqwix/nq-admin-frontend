@@ -94,7 +94,7 @@ function Overview({ days }) {
         >
           {f ? (
             <Box sx={{ display: 'grid', gap: 1.25 }}>
-              {f.steps.map(s => (
+              {(f.steps || []).map(s => (
                 <Box key={s.key}>
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.25 }}>
                     <Typography sx={{ fontSize: 12.5, fontWeight: 500 }}>{s.label}</Typography>

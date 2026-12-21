@@ -1020,5 +1020,49 @@ export const Step = passthrough('div')
 export const StepLabel = passthrough('div')
 export const Stepper = passthrough('div')
 export const TableContainer = passthrough('div')
-export const TablePagination = passthrough('div')
+export function TablePagination({
+  count = 0,
+  page = 0,
+  rowsPerPage = 25,
+  rowsPerPageOptions = [25, 50, 100],
+  onPageChange,
+  onRowsPerPageChange
+}) {
+  const from = count === 0 ? 0 : page * rowsPerPage + 1
+  const to = Math.min(count, (page + 1) * rowsPerPage)
+  const last = Math.max(0, Math.ceil(count / rowsPerPage) - 1)
+  const btn =
+    'rounded-md border border-border px-2.5 py-1 text-sm text-foreground hover:bg-hover disabled:cursor-not-allowed disabled:opacity-40'
+  return (
+    <div className='flex flex-wrap items-center justify-end gap-x-4 gap-y-2 border-t border-border px-3 py-2 text-sm text-muted'>
+      {rowsPerPageOptions?.length > 1 && onRowsPerPageChange ? (
+        <label className='flex items-center gap-2'>
+          Rows per page
+          <select
+            value={rowsPerPage}
+            onChange={onRowsPerPageChange}
+            className='rounded-md border border-border bg-card px-2 py-1 text-foreground'
+          >
+            {rowsPerPageOptions.map(o => (
+              <option key={o} value={o}>
+                {o}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
+      <span className='tabular-nums'>
+        {from}–{to} of {count}
+      </span>
+      <span className='flex gap-1'>
+        <button type='button' className={btn} disabled={page <= 0} onClick={e => onPageChange?.(e, page - 1)} aria-label='Previous page'>
+          Prev
+        </button>
+        <button type='button' className={btn} disabled={page >= last} onClick={e => onPageChange?.(e, page + 1)} aria-label='Next page'>
+          Next
+        </button>
+      </span>
+    </div>
+  )
+}
 export const Toolbar = passthrough('div')

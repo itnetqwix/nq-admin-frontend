@@ -36,7 +36,7 @@ export default function OpsMetricTile({
           : undefined
       }
       sx={{
-        p: 2,
+        p: { xs: 1.25, sm: 2 },
         height: '100%',
         bgcolor: ops.canvas,
         borderRadius: ops.radiusLg,
@@ -46,7 +46,7 @@ export default function OpsMetricTile({
         '&:hover': onClick ? { bgcolor: ops.canvasSoft, transform: 'translateY(-1px)' } : undefined
       }}
     >
-      <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 1, mb: 1 }}>
+      <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 1, mb: { xs: 0.5, sm: 1 } }}>
         <Typography
           sx={{
             fontFamily: ops.mono,
@@ -79,7 +79,7 @@ export default function OpsMetricTile({
       <Typography
         sx={{
           fontFamily: ops.scoreboard,
-          fontSize: { xs: 28, md: 34 },
+          fontSize: { xs: 24, md: 34 },
           fontWeight: 600,
           letterSpacing: '-0.4px',
           color: t.value,

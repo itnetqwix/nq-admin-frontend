@@ -86,7 +86,7 @@ const ConnectAccountsPage = () => {
       bare
       eyebrow='Revenue · connect'
       icon='mdi:bank-transfer'
-      title='Stripe Connect.'
+      title='Stripe Connect'
       subtitle='Directory of existing trainer Connect account ids. New coaches are wallet-first — this is not a live onboarding tool.'
       actions={
         <Stack direction='row' spacing={1}>

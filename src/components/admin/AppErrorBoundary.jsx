@@ -67,7 +67,7 @@ const Fallback = ({ error, eventId, resetError }) => {
           <Button variant='contained' onClick={resetError} startIcon={<Icon icon='mdi:refresh' fontSize={18} />}>
             Try again
           </Button>
-          <Button variant='outlined' onClick={() => window.location.assign('/home')}>
+          <Button variant='outlined' onClick={() => router.push('/home')}>
             Back to Command Center
           </Button>
           <Button variant='text' color='inherit' onClick={() => window.location.reload()}>

@@ -284,7 +284,7 @@ const PointsAdminPage = () => {
       bare
       eyebrow='Revenue · points'
       icon='mdi:star-circle-outline'
-      title='Points.'
+      title='Points'
       subtitle='Redemption settings, per-user ledger, balance reconciliation and totals.'
     >
       <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ mb: 3 }}>

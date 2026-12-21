@@ -136,7 +136,7 @@ export default function TraineeAccountReviewsPage() {
       bare
       eyebrow='People · trainee reviews'
       icon='mdi:account-clock-outline'
-      title='Trainee account reviews.'
+      title='Trainee account reviews'
       subtitle='Review trainees who resubmitted after rejection or were set to pending.'
       actions={<AdminRefreshButton onClick={reload} loading={loading} />}
     >

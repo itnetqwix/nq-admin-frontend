@@ -26,7 +26,7 @@ export default function AffiliatesPage() {
       bare
       eyebrow='Revenue · affiliates'
       icon='mdi:handshake-outline'
-      title='Affiliate programme.'
+      title='Affiliate programme'
       subtitle='Partners, tracked links, versioned reward rules and conversions. Members who apply are paid into their NetQwix wallet automatically once approved; external partners are paid by hand and marked paid here.'
     >
       <Alert severity={env.kind === 'production' ? 'warning' : 'info'} sx={{ mb: 2 }}>

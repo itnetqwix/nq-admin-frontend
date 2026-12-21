@@ -126,7 +126,7 @@ export default function SubscribersPage() {
     <AdminPageShell
       eyebrow='Revenue · plans'
       icon='mdi:account-credit-card-outline'
-      title='Plans & subscribers.'
+      title='Plans & subscribers'
       subtitle='Who is on which Locker plan and who needs attention. Change a plan from the user’s 360 page — every change needs a reason and is logged.'
       actions={<Chip component={Link} href='/apps/pricing' label='Edit plan pricing' clickable variant='outlined' size='small' />}
     >

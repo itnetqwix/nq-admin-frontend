@@ -264,7 +264,7 @@ export default function AdminRolesPage() {
       bare
       eyebrow='Admin access · RBAC'
       icon='mdi:shield-account-outline'
-      title='Admin roles.'
+      title='Admin roles'
       subtitle='Invite by email (new admin or existing trainer/trainee), assign a role, then open the person to see what they are doing.'
       actions={
         <Stack direction='row' spacing={1} flexWrap='wrap' useFlexGap>
