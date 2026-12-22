@@ -1,1 +1,1 @@
-export { default } from 'src/features/outreach/screens/TodayScreen'
+export { TodayScreen as default } from 'src/features/outreach/modules/today'

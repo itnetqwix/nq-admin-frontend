@@ -1,1 +1,1 @@
-export { default } from 'src/features/outreach/screens/QueueScreen'
+export { QueueScreen as default } from 'src/features/outreach/modules/queue'

@@ -1,1 +1,1 @@
-export { default } from 'src/features/outreach/screens/ProspectRecordScreen'
+export { ProspectRecordScreen as default } from 'src/features/outreach/modules/prospects'

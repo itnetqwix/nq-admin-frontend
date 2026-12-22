@@ -1,1 +1,1 @@
-export { default } from 'src/features/outreach/screens/PlaybookScreen'
+export { PlaybookScreen as default } from 'src/features/outreach/modules/playbook'

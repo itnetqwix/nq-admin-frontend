@@ -1,1 +1,1 @@
-export { default } from 'src/features/outreach/screens/InboxScreen'
+export { InboxScreen as default } from 'src/features/outreach/modules/inbox'

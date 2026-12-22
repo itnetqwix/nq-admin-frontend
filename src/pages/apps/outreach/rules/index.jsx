@@ -1,1 +1,1 @@
-export { default } from 'src/features/outreach/screens/RulesScreen'
+export { RulesScreen as default } from 'src/features/outreach/modules/rules'

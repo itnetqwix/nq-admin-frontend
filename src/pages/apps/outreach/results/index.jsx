@@ -1,1 +1,1 @@
-export { default } from 'src/features/outreach/screens/ResultsScreen'
+export { ResultsScreen as default } from 'src/features/outreach/modules/results'

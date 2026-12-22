@@ -82,6 +82,8 @@ export const WORKSPACES = {
       tab('Campaigns', '/apps/outreach/campaigns', 'admin-nav-outreach', 'mdi:email-multiple-outline'),
       tab('Inbox', '/apps/outreach/inbox', 'admin-nav-outreach', 'mdi:inbox-multiple-outline'),
       tab('Review', '/apps/outreach/review', 'admin-nav-outreach', 'mdi:file-document-check-outline'),
+      tab('Agents', '/apps/outreach/agents', 'admin-nav-outreach', 'mdi:robot-outline'),
+      tab('Proposals', '/apps/outreach/proposals', 'admin-nav-outreach', 'mdi:lightbulb-on-outline'),
       tab('Send queue', '/apps/outreach/queue', 'admin-nav-outreach', 'mdi:send-clock-outline'),
       tab('Paid', '/apps/outreach/paid', 'admin-nav-outreach', 'mdi:cash-check'),
       tab('Our social', '/apps/outreach/social', 'admin-nav-outreach', 'mdi:instagram'),

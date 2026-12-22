@@ -1,1 +1,1 @@
-export { default } from 'src/features/outreach/screens/SocialScreen'
+export { SocialScreen as default } from 'src/features/outreach/modules/social'

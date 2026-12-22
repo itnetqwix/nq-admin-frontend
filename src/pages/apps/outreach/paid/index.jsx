@@ -1,1 +1,1 @@
-export { default } from 'src/features/outreach/screens/PaidScreen'
+export { PaidScreen as default } from 'src/features/outreach/modules/paid'

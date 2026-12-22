@@ -1,1 +1,1 @@
-export { default } from 'src/features/outreach/screens/TeamScreen'
+export { TeamScreen as default } from 'src/features/outreach/modules/team'

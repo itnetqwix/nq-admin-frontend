@@ -1,1 +1,1 @@
-export { default } from 'src/features/outreach/screens/DraftEditorScreen'
+export { DraftEditorScreen as default } from 'src/features/outreach/modules/drafts'
