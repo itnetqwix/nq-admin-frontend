@@ -1,6 +1,6 @@
 # Outreach feature
 
-Admin console UI for the separate `nq-outreach` service (`NEXT_PUBLIC_OUTREACH_URL`). Routes live at `/apps/outreach/*`; each page file in `src/pages/apps/outreach/` is one line that re-exports a screen from `modules/<name>`.
+Admin console UI for PR & Outreach. Its back end is the `nq-outreach` code, bundled into `server/outreach/handler.js` and served by this app at `/api/outreach/*` (see `nq-outreach/docs/10_EMBEDDED_IN_ADMIN.md`). `NEXT_PUBLIC_OUTREACH_URL` is optional: set it only to use a standalone server. Routes live at `/apps/outreach/*`; each page file in `src/pages/apps/outreach/` is one line that re-exports a screen from `modules/<name>`.
 
 ```
 src/features/outreach/

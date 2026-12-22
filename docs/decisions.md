@@ -26,7 +26,7 @@
 
 ## 2026-12-21: Outreach workspace (native screens, separate service)
 - Sidebar: Growth & Comms > Outreach, a 14-tab workspace at `/apps/outreach/*` (Today, Prospects, Campaigns, Inbox, Review, Agents, Proposals, Send queue, Paid, Our social, Results, Playbook, Rules, Team). Code: `src/features/outreach/`.
-- Data and rules live in the separate `nq-outreach` service, not in `nq-backend-main`. The admin only calls its HTTP API (`NEXT_PUBLIC_OUTREACH_URL`).
+- Data and rules live in the separate `nq-outreach` service, not in `nq-backend-main`. The admin only calls its HTTP API. Since 2026-12-22 that API is served by this app itself at `/api/outreach/*` (bundled `server/outreach/handler.js`, no second server); `NEXT_PUBLIC_OUTREACH_URL` is an optional override.
 - Access: menu visibility follows the existing `nav_growth` permission (subject `admin-nav-outreach`). What a person can do inside follows their outreach role (viewer, marketer, approver, admin), enforced by the outreach server.
 - Sign-in: the page sends the admin access token to `nq-outreach` (`/api/auth/admin-sso`), which verifies it with this API's `/user/me`. First use creates the outreach account by email. Falls back to an email and password form if the server has the bridge off.
 - Needs on the outreach server: `ADMIN_API_BASE_URL`, `ADMIN_ORIGINS` (this app's origin).

@@ -69,7 +69,7 @@ export default function OutreachGate({ children }) {
     return (
       <AdminEmptyState
         title='Outreach is not connected to this admin yet'
-        description='Set NEXT_PUBLIC_OUTREACH_URL to the address of the nq-outreach server, then redeploy this app.'
+        description='The outreach back end is built into this app at /api/outreach. If you see this, the build is missing its server files: rebuild nq-outreach (npm run bundle:admin) and redeploy.'
       />
     )
   if (state === 'checking') return <AdminLoadingState message='Opening outreach…' />

@@ -5,6 +5,8 @@ const { withSentryConfig } = require('@sentry/nextjs/config')
 /** @type {import('next').NextConfig} */
 
 const nextConfig = {
+  // The embedded outreach server (server/outreach/handler.js) is already minified; a second pass breaks the MongoDB client in it.
+  experimental: { serverMinification: false },
   trailingSlash: true,
   reactStrictMode: false,
   eslint: {
@@ -30,7 +32,15 @@ const nextConfig = {
       { source: '/apps/cms/tips', destination: '/apps/tips', permanent: true }
     ]
   },
-  webpack: config => {
+  webpack: (config, { isServer }) => {
+    // server/outreach/handler.js is already one finished file. Webpack must not rewrite it (it breaks the MongoDB client).
+    config.module.noParse = [].concat(config.module.noParse || [], /server[\\/]outreach[\\/]handler\.js$/)
+    if (isServer) {
+      // The bundled outreach server (server/outreach/handler.js) uses the MongoDB client, which loads these optional
+      // drivers only if they are installed. They are not, and not needed: leave them as run-time lookups.
+      const optional = ['kerberos', '@mongodb-js/zstd', '@aws-sdk/credential-providers', 'gcp-metadata', 'snappy', 'socks', 'aws4', 'mongodb-client-encryption']
+      config.externals = [...(Array.isArray(config.externals) ? config.externals : [config.externals].filter(Boolean)), ...optional.map(n => ({ [n]: `commonjs ${n}` }))]
+    }
     config.resolve.alias = {
       ...config.resolve.alias,
       apexcharts: path.resolve(__dirname, './node_modules/apexcharts-clevision')

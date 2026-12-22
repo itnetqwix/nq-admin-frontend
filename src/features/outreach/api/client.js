@@ -2,7 +2,7 @@ import { OUTREACH_APP_URL } from 'src/configs/adminEnv'
 import { readStoredToken } from 'src/utils/authStorage'
 
 /**
- * Client for the separate nq-outreach server. Its own session token lives in sessionStorage (cleared when the tab closes).
+ * Client for the PR & Outreach back end (built into this app at /api/outreach, or a standalone nq-outreach server). Its own session token lives in sessionStorage (cleared when the tab closes).
  * Admins sign in with their admin session (see OutreachGate); the server decides what each person may do.
  */
 const TOKEN_KEY = 'nq_outreach_token'
@@ -35,10 +35,19 @@ export const clearOutreachSession = () => {
   window.dispatchEvent(new Event('outreach-auth-lost'))
 }
 
+/** Full address for an API path. This app serves every page with a trailing slash, so the built-in route gets one too (before any query) rather than costing a redirect. */
+export function outreachUrl(path) {
+  const url = `${OUTREACH_APP_URL}/api${path}`
+  if (!OUTREACH_APP_URL.startsWith('/')) return url
+  const q = url.indexOf('?')
+  const base = q === -1 ? url : url.slice(0, q)
+  return (base.endsWith('/') ? base : `${base}/`) + (q === -1 ? '' : url.slice(q))
+}
+
 async function send(method, path, body, { auth = true } = {}) {
   const headers = { 'Content-Type': 'application/json' }
   if (auth && getOutreachToken()) headers.Authorization = `Bearer ${getOutreachToken()}`
-  const res = await fetch(`${OUTREACH_APP_URL}/api${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) })
+  const res = await fetch(outreachUrl(path), { method, headers, body: body === undefined ? undefined : JSON.stringify(body) })
   if (res.status === 401 && auth && !path.startsWith('/auth/')) clearOutreachSession()
   return res
 }
