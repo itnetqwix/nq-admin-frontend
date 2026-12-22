@@ -66,7 +66,8 @@ const navigation = (ability = null) => [
     children: [
       workspaceLink(WORKSPACES.growth, ability),
       workspaceLink(WORKSPACES.loyalty, ability),
-      link('Broadcasts', '/apps/broadcasts', 'mdi:bullhorn-outline', 'admin-nav-broadcasts')
+      link('Broadcasts', '/apps/broadcasts', 'mdi:bullhorn-outline', 'admin-nav-broadcasts'),
+      workspaceLink(WORKSPACES.outreach, ability)
     ]
   },
   {

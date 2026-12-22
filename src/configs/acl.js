@@ -67,6 +67,9 @@ const defineRulesFor = (role, user) => {
     if (ok(key)) can('read', subject)
   })
 
+  // PR & Outreach is a Growth tool: whoever can open Growth can open it. (A dedicated key would need a backend change.)
+  if (ok('nav_growth')) can('read', 'admin-nav-outreach')
+
   if (ok('nav_user_feedback')) can('read', 'admin-nav-product-feedback')
   if (ok('nav_finance') || ok('nav_growth')) can('read', 'admin-nav-kpis')
   if (ok('nav_admin_settings')) can('read', 'admin-nav-feature-flags')

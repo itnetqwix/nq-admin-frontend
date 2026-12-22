@@ -58,6 +58,7 @@ export function subjectForPath(pathname) {
   if (!pathname) return null
   if (ACL_ROUTE_SUBJECTS[pathname]) return ACL_ROUTE_SUBJECTS[pathname]
   if (pathname.startsWith('/apps/users/')) return 'admin-nav-users-directory'
+  if (pathname === '/apps/outreach' || pathname.startsWith('/apps/outreach/')) return 'admin-nav-outreach'
   const keys = Object.keys(ACL_ROUTE_SUBJECTS).sort((a, b) => b.length - a.length)
   for (const key of keys) {
     if (pathname === key || pathname.startsWith(key + '/')) return ACL_ROUTE_SUBJECTS[key]

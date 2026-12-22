@@ -33,7 +33,7 @@ export default function ApplicationDialog({ partnerId, onClose }) {
                   {a.label}
                 </Typography>
                 <Typography variant='body2' sx={{ whiteSpace: 'pre-wrap', fontWeight: a.flagged ? 700 : 400, wordBreak: 'break-word' }}>
-                  {a.value}
+                  {a.type === 'yesno' ? (a.value === 'yes' ? 'Yes' : a.value === 'no' ? 'No' : a.value) : a.value}
                 </Typography>
               </Box>
             ))}

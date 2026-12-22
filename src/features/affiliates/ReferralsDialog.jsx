@@ -66,7 +66,7 @@ export default function ReferralsDialog({ partnerId, onClose }) {
   const p = partner.data
 
   return (
-    <Dialog open={Boolean(partnerId)} onClose={onClose} fullWidth maxWidth='lg'>
+    <Dialog open={Boolean(partnerId)} onClose={onClose} fullWidth maxWidth='xl'>
       <DialogTitle>{p ? `${p.display_name || p.name}: members they brought in` : 'Members'}</DialogTitle>
       <DialogContent dividers>
         <AdminErrorAlert error={partner.error} onRetry={() => partner.refetch()} sx={{ mb: 2 }} />
@@ -133,6 +133,8 @@ export default function ReferralsDialog({ partnerId, onClose }) {
                     <div>
                       {r.via === 'link'
                         ? `Link${r.link_label || r.link_slug ? `: ${r.link_label || r.link_slug}` : ''}`
+                        : r.via === 'link_unrecorded'
+                        ? 'Link (click not recorded)'
                         : 'Typed the code'}
                     </div>
                     {r.utm_source || r.utm_campaign ? (

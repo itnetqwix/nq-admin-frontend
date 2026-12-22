@@ -608,9 +608,30 @@ export function TextField({ label, helperText, error, select, children, sx, full
   )
 }
 
-export function MenuItem({ value, children, onPick, selected, ...rest }) {
+// A select renders its options as a row of chips; without styling the choice and the selected one are invisible.
+const optionChip = selected => ({
+  cursor: 'pointer',
+  borderRadius: 999,
+  padding: '4px 12px',
+  fontSize: 13,
+  lineHeight: 1.4,
+  fontFamily: 'inherit',
+  color: selected ? 'var(--nq-ink)' : 'var(--nq-mute)',
+  fontWeight: selected ? 600 : 400,
+  border: `1px solid ${selected ? 'var(--nq-indigo)' : 'var(--nq-hairline)'}`,
+  background: selected ? 'color-mix(in srgb, var(--nq-indigo) 18%, transparent)' : 'transparent'
+})
+
+export function MenuItem({ value, children, onPick, selected, style, ...rest }) {
   return (
-    <button type='button' role='option' aria-selected={!!selected} onClick={onPick} {...clean(rest)}>
+    <button
+      type='button'
+      role='option'
+      aria-selected={!!selected}
+      onClick={onPick}
+      style={onPick ? { ...optionChip(selected), ...style } : style}
+      {...clean(rest)}
+    >
       {children}
     </button>
   )

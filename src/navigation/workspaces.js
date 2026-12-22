@@ -72,6 +72,25 @@ export const WORKSPACES = {
       tab('KPIs', '/apps/kpis', 'admin-nav-kpis', 'mdi:chart-timeline-variant')
     ]
   },
+  outreach: {
+    id: 'outreach',
+    title: 'Outreach',
+    icon: 'mdi:bullhorn-variant-outline',
+    tabs: [
+      tab('Today', '/apps/outreach', 'admin-nav-outreach', 'mdi:calendar-check-outline'),
+      tab('Prospects', '/apps/outreach/prospects', 'admin-nav-outreach', 'mdi:account-search-outline'),
+      tab('Campaigns', '/apps/outreach/campaigns', 'admin-nav-outreach', 'mdi:email-multiple-outline'),
+      tab('Inbox', '/apps/outreach/inbox', 'admin-nav-outreach', 'mdi:inbox-multiple-outline'),
+      tab('Review', '/apps/outreach/review', 'admin-nav-outreach', 'mdi:file-document-check-outline'),
+      tab('Send queue', '/apps/outreach/queue', 'admin-nav-outreach', 'mdi:send-clock-outline'),
+      tab('Paid', '/apps/outreach/paid', 'admin-nav-outreach', 'mdi:cash-check'),
+      tab('Our social', '/apps/outreach/social', 'admin-nav-outreach', 'mdi:instagram'),
+      tab('Results', '/apps/outreach/results', 'admin-nav-outreach', 'mdi:chart-bar'),
+      tab('Playbook', '/apps/outreach/playbook', 'admin-nav-outreach', 'mdi:book-open-page-variant-outline'),
+      tab('Rules', '/apps/outreach/rules', 'admin-nav-outreach', 'mdi:shield-check-outline'),
+      tab('Team', '/apps/outreach/team', 'admin-nav-outreach', 'mdi:account-multiple-outline')
+    ]
+  },
   loyalty: {
     id: 'loyalty',
     title: 'Promos & loyalty',

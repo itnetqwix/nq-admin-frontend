@@ -22,3 +22,11 @@
 - Retired ops pages redirect to `/apps/ops?tab=…`.
 
 **Guards**: `src/theme/noRawColors.test.js` fails on raw colour literals in `app-shell`, `components/ui` and `design-system`. `routeRegistry.test.js` checks that every nav path has a page and an ACL subject.
+
+
+## 2026-12-21: Outreach workspace (native screens, separate service)
+- Sidebar: Growth & Comms > Outreach, a 12-tab workspace at `/apps/outreach/*` (Today, Prospects, Campaigns, Inbox, Review, Send queue, Paid, Our social, Results, Playbook, Rules, Team). Code: `src/features/outreach/`.
+- Data and rules live in the separate `nq-outreach` service, not in `nq-backend-main`. The admin only calls its HTTP API (`NEXT_PUBLIC_OUTREACH_URL`).
+- Access: menu visibility follows the existing `nav_growth` permission (subject `admin-nav-outreach`). What a person can do inside follows their outreach role (viewer, marketer, approver, admin), enforced by the outreach server.
+- Sign-in: the page sends the admin access token to `nq-outreach` (`/api/auth/admin-sso`), which verifies it with this API's `/user/me`. First use creates the outreach account by email. Falls back to an email and password form if the server has the bridge off.
+- Needs on the outreach server: `ADMIN_API_BASE_URL`, `ADMIN_ORIGINS` (this app's origin).

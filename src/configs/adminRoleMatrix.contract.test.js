@@ -71,7 +71,7 @@ describe('ACL + navigation + workspace + route structure contract', () => {
     const groups = navigation()
     expect(groups.length).toBe(6)
     const links = groups.flatMap(g => g.children || [])
-    expect(links.length).toBe(22)
+    expect(links.length).toBe(23)
     for (const item of links) {
       expect(subjectForPath(item.path)).toBe(item.subject)
     }

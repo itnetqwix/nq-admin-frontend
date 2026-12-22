@@ -14,6 +14,9 @@ export const CLARITY_PROJECT_ID = String(
   process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID ?? ''
 ).trim()
 
+/** Address of the nq-outreach server shown inside the admin (PR & Outreach). Empty = menu item shows a setup note. */
+export const OUTREACH_APP_URL = String(process.env.NEXT_PUBLIC_OUTREACH_URL ?? '').trim().replace(/\/+$/, '')
+
 /** Enabled only when explicitly set to "true". Default off — admins are invited. */
 export const isAdminRegisterEnabled = () => {
   const raw = String(process.env.NEXT_PUBLIC_ADMIN_REGISTER_ENABLED ?? 'false').trim().toLowerCase()
