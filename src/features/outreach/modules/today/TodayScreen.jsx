@@ -9,7 +9,15 @@ export default function TodayScreen() {
   const t = today.data
   const c = t?.config
   const s = t?.stats
-  const sub = t ? `${t.date}${t.planDay >= 1 ? ` · run plan day ${t.planDay}` : t.nextPlanDay ? ` · run plan starts ${t.nextPlanDay.date}` : ''}` : 'What needs a person today'
+  const sub = t
+    ? `${t.date}${
+        t.planDay >= 1
+          ? ` · run plan day ${t.planDay}`
+          : t.nextPlanDay
+          ? ` · run plan starts ${t.nextPlanDay.date}`
+          : ''
+      }`
+    : 'What needs a person today'
 
   return (
     <OutreachShell

@@ -83,7 +83,16 @@ export default function OutreachGate({ children }) {
         onAction={start}
       />
     )
-  if (state === 'login') return <PasswordLogin onDone={(t, u) => { setOutreachSession(t, u); setUser(u); setState('ready') }} />
+  if (state === 'login')
+    return (
+      <PasswordLogin
+        onDone={(t, u) => {
+          setOutreachSession(t, u)
+          setUser(u)
+          setState('ready')
+        }}
+      />
+    )
 
   const can = role => (RANK[user?.role] ?? -1) >= RANK[role]
   return <Ctx.Provider value={{ user, can }}>{children}</Ctx.Provider>
@@ -110,11 +119,15 @@ function PasswordLogin({ onDone }) {
   return (
     <form onSubmit={submit} className='mx-auto my-8 grid max-w-sm gap-3'>
       <h2 className='text-base font-semibold'>Sign in to outreach</h2>
-      <p className='text-sm text-muted'>Admin sign-in is not switched on for the outreach server, so use your outreach account.</p>
+      <p className='text-sm text-muted'>
+        Admin sign-in is not switched on for the outreach server, so use your outreach account.
+      </p>
       <Input type='email' placeholder='Email' value={email} onChange={e => setEmail(e.target.value)} />
       <Input type='password' placeholder='Password' value={password} onChange={e => setPassword(e.target.value)} />
       {err ? <p className='text-sm text-danger-fg'>{err}</p> : null}
-      <Button type='submit' disabled={busy}>Sign in</Button>
+      <Button type='submit' disabled={busy}>
+        Sign in
+      </Button>
     </form>
   )
 }
