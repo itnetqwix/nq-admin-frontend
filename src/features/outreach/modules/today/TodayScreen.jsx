@@ -6,11 +6,9 @@ import TodayBody from './components/TodayBody'
 
 export default function TodayScreen() {
   const today = useOutreachQuery('/today')
-  const cfg = useOutreachQuery('/config')
-  const stats = useOutreachQuery('/stats')
   const t = today.data
-  const c = cfg.data
-  const s = stats.data
+  const c = t?.config
+  const s = t?.stats
   const sub = t ? `${t.date}${t.planDay >= 1 ? ` · run plan day ${t.planDay}` : t.nextPlanDay ? ` · run plan starts ${t.nextPlanDay.date}` : ''}` : 'What needs a person today'
 
   return (
@@ -23,7 +21,7 @@ export default function TodayScreen() {
         </Button>
       }
     >
-      {today.isError || cfg.isError || stats.isError ? <p className='text-sm text-danger-fg'>{(today.error || cfg.error || stats.error).message}</p> : null}
+      {today.isError ? <p className='text-sm text-danger-fg'>{today.error.message}</p> : null}
       {t && c && s ? <TodayBody t={t} c={c} s={s} /> : <p className='text-sm text-muted'>Loading…</p>}
     </OutreachShell>
   )

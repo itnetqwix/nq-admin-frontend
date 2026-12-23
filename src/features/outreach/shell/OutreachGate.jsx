@@ -25,12 +25,13 @@ export const useOutreachUser = () => useContext(Ctx)
  * that bridge switched off, shows an email and password form instead.
  */
 export default function OutreachGate({ children }) {
-  const [state, setState] = useState('checking') // checking | ready | login | error
-  const [user, setUser] = useState(null)
+  const cachedUser = typeof window === 'undefined' ? null : getOutreachUser()
+  const [state, setState] = useState(() => (getOutreachToken() && cachedUser ? 'ready' : 'checking')) // checking | ready | login | error
+  const [user, setUser] = useState(cachedUser)
   const [msg, setMsg] = useState('')
 
   const start = useCallback(async () => {
-    setState('checking')
+    if (!(getOutreachToken() && getOutreachUser())) setState('checking')
     try {
       if (getOutreachToken()) {
         const me = await outreachFetch('GET', '/me')
