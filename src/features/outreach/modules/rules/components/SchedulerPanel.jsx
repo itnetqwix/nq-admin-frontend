@@ -1,4 +1,4 @@
-import { Chip, RunPassButton } from 'src/features/outreach/components'
+import { Chip, RunPassButton, SettingsLink } from 'src/features/outreach/components'
 import { describeLastPass } from 'src/features/outreach/lib'
 import RulePanel from './RulePanel'
 
@@ -12,7 +12,7 @@ export default function SchedulerPanel({ scheduler: s, canRun }) {
             Automatic sending: <Chip tone={s.enabled ? 'success' : 'warning'}>{s.enabled ? 'on' : 'off'}</Chip>
             {canRun ? <RunPassButton size='sm' /> : null}
           </div>
-          {!s.enabled ? <p className='text-xs text-muted'>The automatic scheduler is off (SCHEDULER_ENABLED=false). Queued emails only go out when someone presses Run a pass now.</p> : null}
+          {!s.enabled ? <p className='text-xs text-muted'>Queued emails only go out when someone presses Run a pass now. An outreach admin can turn automatic sending on from the <SettingsLink />.</p> : null}
           {last ? <p className='text-xs text-muted'>{describeLastPass(last)}</p> : null}
         </>
       ) : <span className='text-muted'>Loading…</span>}

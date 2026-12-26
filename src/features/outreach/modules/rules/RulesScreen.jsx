@@ -6,7 +6,8 @@ import SchedulerPanel from './components/SchedulerPanel'
 import SendingLimits from './components/SendingLimits'
 import SuppressionList from './components/SuppressionList'
 
-export default function RulesScreen() {
+// The role is only known inside OutreachShell, so this is rendered there.
+function Rules() {
   const { can } = useOutreachUser()
   const cfg = useOutreachQuery('/config')
   const sup = useOutreachQuery('/suppressions')
@@ -15,7 +16,7 @@ export default function RulesScreen() {
   const err = cfg.error || sup.error
 
   return (
-    <OutreachShell title='Rules and gates' subtitle='The guard rails the system enforces. They cannot be switched off from this page.'>
+    <>
       {err ? <p className='text-sm text-danger-fg'>{err.message}</p> : null}
       {!c ? <p className='text-sm text-muted'>Loading…</p> : (
         <div className='grid gap-4'>
@@ -26,6 +27,14 @@ export default function RulesScreen() {
           <SuppressionList list={sup.data} />
         </div>
       )}
+    </>
+  )
+}
+
+export default function RulesScreen() {
+  return (
+    <OutreachShell title='Rules and gates' subtitle='The guard rails the system enforces. They are changed on the Settings tab, not on this page.'>
+      <Rules />
     </OutreachShell>
   )
 }

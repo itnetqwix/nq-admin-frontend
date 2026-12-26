@@ -1,7 +1,7 @@
 import { AdminLoadingState } from 'src/components/admin/AdminLoadingState'
 import AdminEmptyState from 'src/components/admin/AdminEmptyState'
 import { useOutreachQuery } from 'src/features/outreach/api'
-import { Empty, Notice, RunPassButton } from 'src/features/outreach/components'
+import { Empty, Notice, RunPassButton, SettingsLink } from 'src/features/outreach/components'
 import { describeLastPass } from 'src/features/outreach/lib'
 import { OutreachShell, useOutreachUser } from 'src/features/outreach/shell'
 import QueueTable from './components/QueueTable'
@@ -17,7 +17,7 @@ function Queue() {
   return (
     <>
       {!sched.data?.enabled ? (
-        <Notice>The automatic scheduler is off (SCHEDULER_ENABLED=false). Queued emails only go out when someone presses Run a pass now.</Notice>
+        <Notice>Automatic sending is off. Queued emails only go out when someone presses Run a pass now. An outreach admin can turn it on from the <SettingsLink />.</Notice>
       ) : null}
       {last ? <p className='mb-3 text-xs text-muted'>{describeLastPass(last)}</p> : null}
       {rows.length ? <QueueTable rows={rows} /> : <Empty title='The queue is empty.' description='Approve a draft, then choose Queue to send.' />}

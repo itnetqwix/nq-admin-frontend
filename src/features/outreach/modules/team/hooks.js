@@ -7,11 +7,11 @@ export function useEditPerson() {
   return (u, body) => patch.mutate({ method: 'PATCH', path: `/users/${u._id}`, body })
 }
 
-/** Create an account. `onCreated` clears the form. */
+/** Pre-set the role of an existing admin, by email. `onCreated` clears the form. */
 export function useCreatePerson(onCreated) {
   return useOutreachMutation({
     onSuccess: () => {
-      notify('Account created. Share the password privately.')
+      notify('Role saved. It applies when they open outreach.')
       onCreated()
     },
     onError: notifyError

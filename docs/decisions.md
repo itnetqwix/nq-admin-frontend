@@ -35,3 +35,18 @@
 - Git ignore (2026-12-23): `.gitignore` used `agents/`, which also hid `src/features/outreach/modules/agents/` and `src/pages/apps/outreach/agents/` from git. Vercel then failed with `Can't resolve 'src/features/outreach/modules/agents'`. The ignore is now `/agents/` (repo root only).
 - Shared MongoDB (2026-12-23): outreach uses the same Atlas databases as the product API (`netqwix_prod` / `netqwix_staging`). Collections are prefixed `outreach_*` in the bundled handler so product `users` is never written by outreach.
 - Faster desk (2026-12-23): Today loads from one `/today` response that already includes config and stats. A saved outreach session paints the screen immediately while `/me` refreshes in the background. Queries stay fresh for 60s and do not refetch on window focus.
+
+## 2026-12-24: Outreach lives entirely in the admin
+- The `nq-outreach` repo is retired. Its server source, tests and docs moved to `server/outreach/`; the admin build compiles them. There is no generated `handler.js` and nothing to rebuild elsewhere.
+- The standalone server, its old dashboard page, the EC2 deploy scripts, the demo and the smoke scripts were not carried over. `NEXT_PUBLIC_OUTREACH_URL` is gone.
+- `npm test` now runs the outreach server tests too; `npm run typecheck:outreach` type-checks them.
+- Same database collections, same settings names and same API paths as before. The 2026-12-21 entry above describes the earlier arrangement.
+
+## 2026-12-24: Outreach server moves to nq-backend-main; the admin keeps the screens
+- Replaces the earlier 2026-12-24 entry above. The server now lives in `nq-backend-main/src/modules/outreach/` and is served under `/outreach/*` on the product API. `server/outreach/`, `src/pages/api/outreach/` and the server-only packages are gone from this repo, so the admin needs no database or outreach keys.
+- One sign-in: screens call the API with `adminFetch` like every other page. The outreach token, password sign-in and admin SSO bridge are removed. `GET /outreach/me` returns the role (viewer, marketer, approver, admin); 403 means outreach is off for that admin.
+- Team no longer creates accounts or passwords. It pre-sets a role for an existing NetQwix admin's email.
+- New tab `/apps/outreach/settings`: the former server settings (sending, launch approvals, AI, agents, team default, social IDs). Only an outreach admin can save; turning on real email, automatic sending or a launch gate (or resetting one to its default) asks for confirmation. Secret keys stay on the server.
+- Automatic sending is the `SCHEDULER_ENABLED` switch on that tab. "Run a pass now" is unchanged.
+- Prospects has "Load starter list" (`POST /outreach/outlets/import-seed`).
+

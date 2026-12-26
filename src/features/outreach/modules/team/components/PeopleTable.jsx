@@ -19,7 +19,7 @@ export default function PeopleTable({ users, onEdit }) {
                 </select>
               </td>
               <td className={td}><Button size='sm' variant='outline' onClick={() => onEdit(u, { active: !u.active })}>{u.active ? 'Active: deactivate' : 'Off: activate'}</Button></td>
-              <td className={td}>{fmtDate(u.lastLoginAt)}</td>
+              <td className={td}>{fmtDate(u.lastLoginAt) || 'Not yet'}</td>
             </tr>
           ))}
         </tbody>

@@ -90,6 +90,7 @@ export const WORKSPACES = {
       tab('Results', '/apps/outreach/results', 'admin-nav-outreach', 'mdi:chart-bar'),
       tab('Playbook', '/apps/outreach/playbook', 'admin-nav-outreach', 'mdi:book-open-page-variant-outline'),
       tab('Rules', '/apps/outreach/rules', 'admin-nav-outreach', 'mdi:shield-check-outline'),
+      tab('Settings', '/apps/outreach/settings', 'admin-nav-outreach', 'mdi:cog-outline'),
       tab('Team', '/apps/outreach/team', 'admin-nav-outreach', 'mdi:account-multiple-outline')
     ]
   },
