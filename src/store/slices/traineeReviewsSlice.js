@@ -42,11 +42,13 @@ const traineeReviewsSlice = createSlice({
   },
   extraReducers: builder => {
     builder
-      .addCase(fetchTraineeReviews.pending, state => {
+      .addCase(fetchTraineeReviews.pending, (state, action) => {
+        state.requestId = action.meta?.requestId
         state.loading = true
         state.error = null
       })
       .addCase(fetchTraineeReviews.fulfilled, (state, action) => {
+        if (action.meta?.requestId !== state.requestId) return
         state.loading = false
         state.items = action.payload.items
         state.total = action.payload.total
@@ -56,6 +58,7 @@ const traineeReviewsSlice = createSlice({
         state.fetchedAt = Date.now()
       })
       .addCase(fetchTraineeReviews.rejected, (state, action) => {
+        if (action.meta?.requestId !== state.requestId) return
         state.loading = false
         state.error = action.error?.message || 'Failed to load'
         state.items = []

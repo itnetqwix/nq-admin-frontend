@@ -24,7 +24,11 @@ export function handleSessionExpired(message = 'Session expired. Please sign in 
   clearLogRocketUser()
   sessionExpiredCallback?.()
 
-  if (!window.location.pathname.includes('/login')) {
+  // Reset and invite links must survive a stale stored session: redirecting would drop the token.
+  const path = window.location.pathname
+  const stay = ['/login', '/reset-password', '/forgot-password'].some(p => path.startsWith(p))
+
+  if (!stay) {
     // lazy require avoids circular import issues in some SSR paths
     import('react-hot-toast').then(({ default: toast }) => toast.error(message)).catch(() => {})
     window.location.assign('/login')

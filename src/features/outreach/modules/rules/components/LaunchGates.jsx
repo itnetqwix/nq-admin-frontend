@@ -1,4 +1,4 @@
-import { Chip } from 'src/features/outreach/components'
+import { Chip, SettingsLink } from 'src/features/outreach/components'
 import { GATES } from 'src/features/outreach/lib'
 import RulePanel from './RulePanel'
 
@@ -11,7 +11,7 @@ export default function LaunchGates({ gates }) {
           <Chip tone={gates[k] ? 'success' : 'danger'}>{gates[k] ? 'open' : 'closed'}</Chip>
         </div>
       ))}
-      <p className='text-xs text-muted'>Set by the person who runs the server (GATE_* settings), after Phil approves each item.</p>
+      <p className='text-xs text-muted'>Opened on the <SettingsLink /> by an outreach admin, only after Phil approves each item.</p>
     </RulePanel>
   )
 }

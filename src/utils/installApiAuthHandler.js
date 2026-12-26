@@ -1,7 +1,7 @@
 import { getApiBaseUrl } from 'src/utils/apiBase'
 import { handleSessionExpired, isUnauthorizedResponse } from 'src/utils/sessionExpired'
 import { getLogRocketSessionUrlSync, LOGROCKET_SESSION_HEADER } from 'src/lib/logrocket'
-import { refreshAdminAccessToken } from 'src/utils/authRefresh'
+import { refreshAdminAccessToken, wasRefreshFailureTransient } from 'src/utils/authRefresh'
 import { readStoredToken } from 'src/utils/authStorage'
 
 let installed = false
@@ -17,7 +17,7 @@ const isApiRequest = (url, apiBase) => {
   return String(url).startsWith(apiBase.replace(/\/+$/, ''))
 }
 
-const isAuthSkip = url => /\/auth\/(login|refresh|logout|2fa)/.test(String(url))
+const isAuthSkip = url => /\/auth\/(login|refresh|logout|2fa|forgot-password|confirm-reset-password)/.test(String(url))
 
 export function installApiAuthHandler() {
   if (typeof window === 'undefined' || installed) return
@@ -50,7 +50,7 @@ export function installApiAuthHandler() {
         headers.set('Authorization', `Bearer ${next}`)
         response = await originalFetch(input, { ...(init || {}), headers })
       }
-      if (isUnauthorizedResponse(response)) handleSessionExpired()
+      if (isUnauthorizedResponse(response) && !(!next && wasRefreshFailureTransient())) handleSessionExpired()
     }
 
     return response

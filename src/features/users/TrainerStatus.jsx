@@ -3,11 +3,13 @@ import { ops } from 'src/theme/tokens'
 import toast from 'react-hot-toast'
 import { trainerStatusColors } from 'src/utils/utils'
 import { updateTrainerStatus } from 'src/services/userAdminApi'
+import { useAccountPermissions } from 'src/hooks/useAccountPermissions'
 import { FormControl, MenuItem, Select } from 'src/components/ui/muiBridge'
 
 export default function TrainerStatus({ params, cb }) {
   const [status, setStatus] = useState(params.row.status)
   const [busy, setBusy] = useState(false)
+  const { canReview } = useAccountPermissions()
 
   useEffect(() => {
     setStatus(params.row.status)
@@ -33,9 +35,10 @@ export default function TrainerStatus({ params, cb }) {
     <FormControl size='small' sx={{ minWidth: 118 }} onClick={e => e.stopPropagation()}>
       <Select
         size='small'
+        aria-label={`Status for ${params.row.fullname || params.row.email || 'trainer'}`}
         value={status || 'pending'}
         onChange={e => void handleChange(e)}
-        disabled={busy}
+        disabled={busy || !canReview}
         sx={{
           height: 32,
           fontSize: 12,

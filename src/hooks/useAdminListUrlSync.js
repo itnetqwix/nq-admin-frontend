@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 /**
  * Sync list filters with URL query (shallow routing).
@@ -9,11 +9,12 @@ import { useCallback, useEffect, useRef } from 'react'
  * @param {(values: Record<string, string>) => void} opts.onHydrate - called once when router ready
  */
 export function useAdminListUrlSync({ router, pathname, queryMap = {}, onHydrate }) {
-  const hydrated = useRef(false)
+  const applied = useRef(false)
+  const [hydrated, setHydrated] = useState(false)
 
   useEffect(() => {
-    if (!router.isReady || hydrated.current) return
-    hydrated.current = true
+    if (!router.isReady || applied.current) return
+    applied.current = true
     const q = router.query
     const values = {}
     Object.entries(queryMap).forEach(([stateKey, urlKey]) => {
@@ -23,6 +24,7 @@ export function useAdminListUrlSync({ router, pathname, queryMap = {}, onHydrate
     if (q.search != null) values.search = String(Array.isArray(q.search) ? q.search[0] : q.search)
     if (q.page != null) values.page = String(Array.isArray(q.page) ? q.page[0] : q.page)
     onHydrate?.(values)
+    setHydrated(true)
   }, [router.isReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const pushQuery = useCallback(
@@ -40,5 +42,5 @@ export function useAdminListUrlSync({ router, pathname, queryMap = {}, onHydrate
     [router, pathname, queryMap]
   )
 
-  return { pushQuery }
+  return { pushQuery, hydrated }
 }

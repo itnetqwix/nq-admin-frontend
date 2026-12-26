@@ -3,6 +3,7 @@ import { useRouter } from 'next/router'
 import Link from 'next/link'
 import Icon from 'src/@core/components/icon'
 import BlankLayout from 'src/@core/layouts/BlankLayout'
+import { useAuth } from 'src/hooks/useAuth'
 import toast from 'react-hot-toast'
 import { OpsAuthShell } from 'src/components/admin'
 import { Button, TextField, IconButton, InputAdornment, Typography, CircularProgress } from 'src/components/ui/muiBridge'
@@ -77,6 +78,7 @@ const fieldSx = {
 
 const ResetPassword = () => {
   const router = useRouter()
+  const auth = useAuth()
   const token = typeof router.query.token === 'string' ? router.query.token : ''
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
@@ -89,6 +91,11 @@ const ResetPassword = () => {
       title='Set your password'
       subtitle='Use this link from your admin invite email, then sign in to the NetQwix admin panel.'
     >
+      {auth.user ? (
+        <Typography sx={{ mb: 2.5, fontSize: 13, color: '#FCD34D' }}>
+          You are signed in as {auth.user.email}. Saving a password here signs you out.
+        </Typography>
+      ) : null}
       <form
         noValidate
         onSubmit={async e => {
@@ -117,7 +124,8 @@ const ResetPassword = () => {
               throw new Error(data?.error || data?.message || 'Reset failed')
             }
             toast.success('Password saved. Sign in to continue.')
-            void router.replace('/login')
+            if (auth.user) auth.logout()
+            else void router.replace('/login')
           } catch (err) {
             toast.error(err?.message || 'Unable to set password')
           } finally {
@@ -219,7 +227,9 @@ const ResetPassword = () => {
   )
 }
 
-ResetPassword.guestGuard = true
+// Neither guard: an invite or reset link must open even when an admin is already signed in.
+ResetPassword.authGuard = false
+ResetPassword.guestGuard = false
 ResetPassword.getLayout = page => <BlankLayout>{page}</BlankLayout>
 
 export default ResetPassword

@@ -31,6 +31,15 @@ export async function exportProspectsCsv() {
   try { await outreachDownload('/export/prospects.csv', 'netqwix-prospects.csv') } catch (e) { notifyError(e) }
 }
 
+/** Load (or refresh) the built-in starter list. Safe to run again: it updates, it does not duplicate. */
+export function useImportSeed() {
+  const m = useOutreachMutation({
+    onSuccess: r => notify(`Starter list loaded: ${r.total} prospects (${r.created} added, ${r.updated} updated).`),
+    onError: notifyError
+  })
+  return { load: () => m.mutate({ method: 'POST', path: '/outlets/import-seed' }), pending: m.isPending }
+}
+
 /** Move a prospect to a new pipeline stage (board drag and drop). */
 export function useMoveProspect() {
   const move = useOutreachMutation()

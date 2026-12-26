@@ -14,10 +14,14 @@ import { registerSessionExpiredCallback } from 'src/utils/sessionExpired'
 import { isAdminAccount } from 'src/auth'
 import { verifyGoogleAdminLogin } from 'src/services/adminAuthApi'
 import { safeReturnUrl } from 'src/routing/safeReturnUrl'
+import { isTransientStatus, wasRefreshFailureTransient } from 'src/utils/authRefresh'
 
 const MFA_ENROLL_PATH = '/mfa-enroll'
 const LOGIN_PATHS = ['/login', '/login/mfa', '/forgot-password', '/register', '/reset-password']
 const CHALLENGE_KEY = 'nq_admin_mfa_challenge'
+
+// Usable while signed in (Settings "Reset password", invite links): never pull the admin off them.
+const PASSWORD_PATHS = ['/forgot-password', '/reset-password']
 
 const defaultProvider = {
   user: null,
@@ -28,6 +32,8 @@ const defaultProvider = {
   login: () => Promise.resolve(),
   loginWithGoogle: () => Promise.resolve(),
   logout: () => Promise.resolve(),
+  sessionError: false,
+  retrySession: () => null,
   completeTwoFactor: () => Promise.resolve(),
   mfaEnrollmentRequired: false,
   clearMfaEnrollment: () => null
@@ -60,10 +66,28 @@ function pickTokens(response) {
   return response?.result?.data ?? response?.data?.data ?? response?.data ?? {}
 }
 
+/** A failed sign-in step. The rate limiter answers 429 with `status: 0`, so check HTTP status too. */
+function authFailure(res, body) {
+  const status = String(body?.status || '').toLowerCase()
+
+  return !res.ok || status === 'fail' || body?.code === 400
+}
+
+/** The server issues a real session before we know the account is not an admin: hand it back. */
+function discardSession(refreshToken) {
+  if (!refreshToken) return
+  void fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}${authConfig.logoutEndpoint}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ refresh_token: refreshToken })
+  })?.catch(() => {})
+}
+
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
   const [bootstrapped, setBootstrapped] = useState(false)
+  const [sessionError, setSessionError] = useState(false)
   const [mfaEnrollmentRequired, setMfaEnrollmentRequired] = useState(false)
   const [pendingChallengeToken, setPendingChallengeToken] = useState(null)
 
@@ -112,7 +136,8 @@ const AuthProvider = ({ children }) => {
       setUser({ ...userInfo })
 
       if (force || apiRequires) {
-        if (!router.pathname.startsWith(MFA_ENROLL_PATH)) {
+        const stay = [MFA_ENROLL_PATH, ...PASSWORD_PATHS].some(p => router.pathname.startsWith(p))
+        if (!stay) {
           void router.replace(MFA_ENROLL_PATH)
         }
       }
@@ -125,18 +150,28 @@ const AuthProvider = ({ children }) => {
     async (storedToken, opts = {}) => {
       if (!storedToken) {
         setUser(null)
+        setSessionError(false)
         markMfaEnrollment(false)
         setLoading(false)
         setBootstrapped(true)
         return
       }
       setLoading(true)
+      setSessionError(false)
+      let transient = false
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/user/me`, {
-          headers: { Authorization: `Bearer ${storedToken}` }
-        })
+        let res
+        try {
+          res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/user/me`, {
+            headers: { Authorization: `Bearer ${storedToken}` }
+          })
+        } catch (networkError) {
+          transient = true
+          throw networkError
+        }
         const response = await res.json().catch(() => ({}))
         if (!res.ok || !response?.userInfo) {
+          transient = isTransientStatus(res.status) || (res.status === 401 && wasRefreshFailureTransient())
           throw new Error(response?.error || 'session')
         }
         applyMeResponse(response, {
@@ -152,7 +187,14 @@ const AuthProvider = ({ children }) => {
             void router.replace(redirectURL)
           }
         }
-      } catch {
+      } catch (error) {
+        // A network or server fault is not a sign-out: keep the tokens and offer a retry.
+        if (transient) {
+          setUser(null)
+          setSessionError(true)
+
+          return
+        }
         try {
           clearAuthStorage()
         } catch {
@@ -160,6 +202,7 @@ const AuthProvider = ({ children }) => {
         }
         setUser(null)
         markMfaEnrollment(false)
+        opts.onError?.(error?.message && error.message !== 'session' ? error.message : 'Could not load your account. Please sign in again.')
         if (
           authConfig.onTokenExpiration === 'logout' &&
           !isLoginRoute(router.pathname) &&
@@ -195,7 +238,7 @@ const AuthProvider = ({ children }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const finishWithToken = (accessToken, extras = {}) => {
+  const finishWithToken = (accessToken, extras = {}, onError) => {
     markMfaEnrollment(!!extras.mfa_enrollment_required)
     persistSession(accessToken, null, {
       rememberMe: extras.rememberMe,
@@ -204,6 +247,7 @@ const AuthProvider = ({ children }) => {
     void getUserDetails(accessToken, {
       forceEnroll: !!extras.mfa_enrollment_required,
       redirectHome: true,
+      onError,
       rememberMe: extras.rememberMe,
       refreshToken: extras.refreshToken
     })
@@ -227,9 +271,9 @@ const AuthProvider = ({ children }) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(params)
     })
-      .then(data => data.json())
-      .then(response => {
-        if (response?.code === 400 || response?.status === 'fail') {
+      .then(async res => ({ res, response: await res.json().catch(() => ({})) }))
+      .then(({ res, response }) => {
+        if (authFailure(res, response)) {
           setLoading(false)
           setBootstrapped(true)
           if (errorCallback) errorCallback(response?.error || 'Email or Password is invalid')
@@ -253,6 +297,7 @@ const AuthProvider = ({ children }) => {
           return
         }
         if (!isAdminAccount(accountType, payload)) {
+          discardSession(payload.refresh_token)
           setLoading(false)
           setBootstrapped(true)
           if (errorCallback) errorCallback('Please login with admin account')
@@ -262,7 +307,7 @@ const AuthProvider = ({ children }) => {
           mfa_enrollment_required: !!payload.mfa_enrollment_required,
           rememberMe: params.rememberMe,
           refreshToken: payload.refresh_token || null
-        })
+        }, errorCallback)
       })
       .catch(e => {
         setLoading(false)
@@ -293,6 +338,12 @@ const AuthProvider = ({ children }) => {
           return
         }
         const body = pickTokens(response)
+        if (body?.two_factor_required && body?.challenge_token) {
+          setLoading(false)
+          setBootstrapped(true)
+          goMfa(body.challenge_token, payload?.rememberMe)
+          return
+        }
         const accessToken = body?.access_token
         const accountType = body?.account_type
         if (!accessToken) {
@@ -302,6 +353,7 @@ const AuthProvider = ({ children }) => {
           return
         }
         if (!isAdminAccount(accountType, body)) {
+          discardSession(body.refresh_token)
           setLoading(false)
           setBootstrapped(true)
           if (errorCallback) errorCallback('This Google account is not an administrator.')
@@ -311,7 +363,7 @@ const AuthProvider = ({ children }) => {
           mfa_enrollment_required: !!body?.mfa_enrollment_required,
           rememberMe: payload?.rememberMe,
           refreshToken: body.refresh_token || null
-        })
+        }, errorCallback)
       })
       .catch(e => {
         setLoading(false)
@@ -332,9 +384,9 @@ const AuthProvider = ({ children }) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ challenge_token: challenge, code })
     })
-      .then(r => r.json())
-      .then(response => {
-        if (response?.status === 'fail' || response?.code === 400) {
+      .then(async res => ({ res, response: await res.json().catch(() => ({})) }))
+      .then(({ res, response }) => {
+        if (authFailure(res, response)) {
           setLoading(false)
           if (errorCallback) errorCallback(response?.error || 'Invalid code')
           return
@@ -343,6 +395,7 @@ const AuthProvider = ({ children }) => {
         const accessToken = payload?.access_token
         const accountType = payload?.account_type
         if (!accessToken || !isAdminAccount(accountType, payload)) {
+          discardSession(payload?.refresh_token)
           setLoading(false)
           if (errorCallback) errorCallback('MFA succeeded but admin session missing.')
           return
@@ -354,7 +407,7 @@ const AuthProvider = ({ children }) => {
           mfa_enrollment_required: !!payload.mfa_enrollment_required,
           rememberMe,
           refreshToken: payload.refresh_token || null
-        })
+        }, errorCallback)
       })
       .catch(e => {
         setLoading(false)
@@ -373,6 +426,7 @@ const AuthProvider = ({ children }) => {
       }).catch(() => {})
     }
     setUser(null)
+    setSessionError(false)
     setPendingChallengeToken(null)
     writeChallenge(null)
     markMfaEnrollment(false)
@@ -396,6 +450,9 @@ const AuthProvider = ({ children }) => {
     login: handleLogin,
     loginWithGoogle: handleLoginWithGoogle,
     logout: handleLogout,
+    sessionError,
+    retrySession: () =>
+      void getUserDetails(readStoredToken(), { redirectHome: isLoginRoute(router.pathname) }),
     completeTwoFactor,
     mfaEnrollmentRequired,
     clearMfaEnrollment

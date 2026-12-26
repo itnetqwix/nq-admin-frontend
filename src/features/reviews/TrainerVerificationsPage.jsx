@@ -18,6 +18,7 @@ import {
   rejectTrainerVerification,
   requestTrainerChanges
 } from 'src/services/verificationApi'
+import { NO_REVIEW_PERMISSION, useAccountPermissions } from 'src/hooks/useAccountPermissions'
 
 const fmtInt = v => new Intl.NumberFormat('en-US').format(Number(v) || 0)
 const fmtWhen = v => (v ? moment(v).format('YYYY-MM-DD HH:mm') : '—')
@@ -55,6 +56,7 @@ export default function TrainerVerificationsPage() {
   const [slaFilter, setSlaFilter] = useState('') // '' | pending | escalated
   const searchTimer = useRef(null)
   const openUserIdRef = useRef(null)
+  const { canReview } = useAccountPermissions()
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -118,6 +120,12 @@ export default function TrainerVerificationsPage() {
       setPage(1)
       setSearch(val.trim())
     }, 350)
+  }
+
+  // A filter change from page 3 must not ask for page 3 of the new, shorter list.
+  const applySlaFilter = value => {
+    setPage(1)
+    setSlaFilter(value)
   }
 
   const metrics = useMemo(() => {
@@ -327,7 +335,7 @@ export default function TrainerVerificationsPage() {
             label='In queue'
             value={fmtInt(metrics.total)}
             hint='Server total'
-            onClick={() => setSlaFilter('')}
+            onClick={() => applySlaFilter('')}
           />
         </Grid>
         <Grid item xs={6} sm={3} md={2.4}>
@@ -344,7 +352,7 @@ export default function TrainerVerificationsPage() {
             label='On track'
             value={fmtInt(metrics.pending)}
             hint='Within SLA'
-            onClick={() => setSlaFilter('pending')}
+            onClick={() => applySlaFilter('pending')}
           />
         </Grid>
         <Grid item xs={6} sm={3} md={2.4}>
@@ -354,7 +362,7 @@ export default function TrainerVerificationsPage() {
             value={fmtInt(metrics.escalated)}
             hint='Overdue (page)'
             tone={metrics.escalated > 0 ? 'danger' : 'default'}
-            onClick={() => setSlaFilter('escalated')}
+            onClick={() => applySlaFilter('escalated')}
           />
         </Grid>
         <Grid item xs={6} sm={3} md={2.4}>
@@ -398,10 +406,7 @@ export default function TrainerVerificationsPage() {
                 size='small'
                 label='SLA'
                 value={slaFilter}
-                onChange={e => {
-                  setPage(1)
-                  setSlaFilter(e.target.value)
-                }}
+                onChange={e => applySlaFilter(e.target.value)}
                 sx={{ minWidth: 140 }}
               >
                 <MenuItem value=''>All</MenuItem>
@@ -711,6 +716,7 @@ export default function TrainerVerificationsPage() {
             <Typography variant='subtitle2' sx={{ color: ops.ink }}>
               Admin actions
             </Typography>
+            {canReview ? null : <Alert severity='info'>{NO_REVIEW_PERMISSION}</Alert>}
             <TextField
               label='Feedback for trainer'
               multiline
@@ -722,7 +728,7 @@ export default function TrainerVerificationsPage() {
             />
             <Button
               variant='outlined'
-              disabled={acting || detailLoading}
+              disabled={acting || detailLoading || !canReview}
               onClick={() => void handleRequestChanges()}
               sx={{ textTransform: 'none' }}
             >
@@ -754,7 +760,7 @@ export default function TrainerVerificationsPage() {
             <Stack direction='row' spacing={1}>
               <Button
                 variant='contained'
-                disabled={acting || detailLoading || (!confirmReady && !forceIncomplete)}
+                disabled={!canReview || acting || detailLoading || (!confirmReady && !forceIncomplete)}
                 onClick={() => void handleApprove()}
                 sx={{ textTransform: 'none', bgcolor: ops.emphasis }}
               >
@@ -763,7 +769,7 @@ export default function TrainerVerificationsPage() {
               <Button
                 variant='outlined'
                 color='error'
-                disabled={acting || detailLoading}
+                disabled={!canReview || acting || detailLoading}
                 onClick={() => void handleReject()}
                 sx={{ textTransform: 'none' }}
               >

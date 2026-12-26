@@ -3,6 +3,7 @@ import toast from 'react-hot-toast'
 import { deleteAdminEntity, getClipPlayUrl } from 'src/services/user360Api'
 import { getImageUrl } from 'src/utils/utils'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
+import { NO_CLIP_DELETE_PERMISSION, useAccountPermissions } from 'src/hooks/useAccountPermissions'
 import { ops } from 'src/styles/opsSurface'
 import { Box, Button, Chip, CircularProgress, Dialog, DialogContent, DialogTitle, Grid, IconButton, Stack, Typography, useMediaQuery, useTheme } from 'src/components/ui/muiBridge'
 import { muiIcon } from 'src/components/ui/icons'
@@ -38,31 +39,47 @@ export const DeleteActions = ({ entityType, entityId, onDeleted, hardDeletePolic
   const ability = useContext(AbilityContext)
   const canSoft = ability?.can('update', 'admin-action-soft-delete') ?? true
   const canHard = ability?.can('delete', 'admin-action-hard-delete') ?? true
+  const { canHardDelete } = useAccountPermissions()
   const [loadingMode, setLoadingMode] = useState('')
+  // The server removes a clip for good whichever mode is asked for, so a clip gets one button that says so.
+  const isClip = entityType === 'clip'
 
   const handleDelete = async mode => {
     if (!entityId) return
-    const confirmMessage =
-      mode === 'hard'
-        ? 'Type HARD to permanently delete this record'
-        : 'Type DELETE to soft delete this record'
-    const expected = mode === 'hard' ? 'HARD' : 'DELETE'
+    let confirmMessage = 'Type DELETE to soft delete this record'
+    if (mode === 'hard') confirmMessage = 'Type HARD to permanently delete this record'
+    if (isClip) confirmMessage = 'This permanently deletes the video clip and cannot be undone. Type DELETE to confirm.'
+    const expected = mode === 'hard' && !isClip ? 'HARD' : 'DELETE'
     const value = window.prompt(confirmMessage, '')
     if (value !== expected) return
-    if (mode === 'hard' && !hardDeletePolicy?.hardDeleteEnabled) {
+    // The server's hard delete policy does not cover clips; the permission does.
+    if (mode === 'hard' && !isClip && !hardDeletePolicy?.hardDeleteEnabled) {
       toast.error('Hard delete policy is disabled for this admin account')
       return
     }
     setLoadingMode(mode)
     try {
       await deleteAdminEntity({ entityType, entityId, mode })
-      toast.success(mode === 'hard' ? 'Deleted permanently' : 'Deleted')
+      toast.success(isClip || mode === 'hard' ? 'Deleted permanently' : 'Deleted')
       onDeleted?.(entityType, entityId, mode)
     } catch (error) {
       toast.error(error?.message || 'Delete failed')
     } finally {
       setLoadingMode('')
     }
+  }
+
+  if (isClip) {
+    return (
+      <Stack spacing={0.5} alignItems='flex-start'>
+        <Button size='small' color='error' variant='outlined' disabled={!canHardDelete || loadingMode !== ''} onClick={() => handleDelete('hard')}>
+          {loadingMode ? '…' : 'Delete permanently'}
+        </Button>
+        <Typography variant='caption' color='text.secondary'>
+          {canHardDelete ? 'Cannot be undone' : NO_CLIP_DELETE_PERMISSION}
+        </Typography>
+      </Stack>
+    )
   }
 
   if (!canSoft && !canHard) return null

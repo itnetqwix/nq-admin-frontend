@@ -208,7 +208,9 @@ const ForgotPassword = () => {
   )
 }
 
-ForgotPassword.guestGuard = true
+// Neither guard: Settings links here for an admin who is already signed in.
+ForgotPassword.authGuard = false
+ForgotPassword.guestGuard = false
 ForgotPassword.getLayout = page => <BlankLayout>{page}</BlankLayout>
 
 export default ForgotPassword

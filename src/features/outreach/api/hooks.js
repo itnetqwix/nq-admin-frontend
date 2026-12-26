@@ -2,10 +2,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { outreachFetch } from './client'
 
 const KEY = 'outreach'
+/** Cache key of a GET, for hooks that write a server answer straight into the cache. */
+export const outreachKey = path => [KEY, path]
 /** GET with caching. `path` like '/outlets?channel=magazine'. */
 export const useOutreachQuery = (path, options = {}) =>
   useQuery({
-    queryKey: [KEY, path],
+    queryKey: outreachKey(path),
     queryFn: () => outreachFetch('GET', path),
     staleTime: 60_000,
     refetchOnWindowFocus: false,

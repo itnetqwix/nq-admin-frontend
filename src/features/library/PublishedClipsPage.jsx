@@ -7,6 +7,7 @@ import AdminFilterBar from 'src/components/admin/AdminFilterBar'
 import AdminRefreshButton from 'src/components/admin/AdminRefreshButton'
 import OpsMetricTile from 'src/components/admin/OpsMetricTile'
 import { ClipPlayDialog, safeImg } from 'src/features/users/user360/user360Parts'
+import { NO_CLIP_DELETE_PERMISSION, useAccountPermissions } from 'src/hooks/useAccountPermissions'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import { ops } from 'src/styles/opsSurface'
 import { Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, Grid, IconButton, InputLabel, LinearProgress, MenuItem, Pagination, Select, Stack, TextField, Tooltip, Typography, useTheme, useMediaQuery } from 'src/components/ui/muiBridge'
@@ -231,6 +232,7 @@ export default function NetqwixLibraryPage() {
   const theme = useTheme()
   const isPhone = useMediaQuery(theme.breakpoints.down('sm'))
   const { confirm, ConfirmDialog } = useAdminConfirm()
+  const { canHardDelete } = useAccountPermissions()
   const searchTimer = useRef(null)
   const [browseItems, setBrowseItems] = useState([])
   const [browseTotal, setBrowseTotal] = useState(0)
@@ -462,9 +464,9 @@ export default function NetqwixLibraryPage() {
     if (!id) return
     const ok = await confirm({
       title: 'Delete library clip?',
-      message: 'This permanently removes the clip from the NetQwix library.',
+      message: 'This permanently deletes the video clip and cannot be undone.',
       detail: clip?.title || id,
-      confirmLabel: 'Delete',
+      confirmLabel: 'Delete permanently',
       variant: 'danger'
     })
     if (!ok) return
@@ -721,6 +723,9 @@ export default function NetqwixLibraryPage() {
               </Select>
             </FormControl>
           </AdminFilterBar>
+          {canHardDelete ? null : (
+            <Typography sx={{ color: ops.mute, fontSize: 12, mb: 1.5 }}>{NO_CLIP_DELETE_PERMISSION}</Typography>
+          )}
 
           {loading ? (
             <AdminLoadingState message='Loading library…' minHeight={200} />
@@ -808,12 +813,12 @@ export default function NetqwixLibraryPage() {
                                 </IconButton>
                               </span>
                             </Tooltip>
-                            <Tooltip title='Delete permanently'>
+                            <Tooltip title={canHardDelete ? 'Delete permanently (cannot be undone)' : NO_CLIP_DELETE_PERMISSION}>
                               <span>
                                 <IconButton
                                   size='small'
                                   color='error'
-                                  disabled={busy}
+                                  disabled={busy || !canHardDelete}
                                   onClick={() => void onDelete(c)}
                                   aria-label='Delete clip'
                                 >

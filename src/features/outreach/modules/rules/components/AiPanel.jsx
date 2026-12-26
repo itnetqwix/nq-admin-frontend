@@ -1,4 +1,4 @@
-import { Chip } from 'src/features/outreach/components'
+import { Chip, SettingsLink } from 'src/features/outreach/components'
 import RulePanel from './RulePanel'
 
 export default function AiPanel({ config: c }) {
@@ -8,6 +8,7 @@ export default function AiPanel({ config: c }) {
       <div>Draft model: {c.models.draft}</div>
       <div>Classify model: {c.models.classify}</div>
       <div>Approved founder quotes: {c.approvedQuotes}</div>
+      <p className='text-xs text-muted'>Models are chosen on the <SettingsLink />. The AI key is set on the server.</p>
     </RulePanel>
   )
 }

@@ -1,4 +1,4 @@
-import { Children, cloneElement, forwardRef, useEffect, useState } from 'react'
+import { Children, Fragment, cloneElement, createContext, forwardRef, isValidElement, useContext, useEffect, useState } from 'react'
 import NextLink from 'next/link'
 import { DataGrid } from 'src/components/ui/data-grid'
 import { useThemeMode } from 'src/design-system/theme/ThemeProvider'
@@ -472,6 +472,9 @@ export function Typography({ variant, component, sx, children, noWrap, align, co
   )
 }
 
+// Inline styles beat the browser's own disabled look, so it has to be set here.
+const disabledLook = disabled => (disabled ? { opacity: 0.5, cursor: 'not-allowed' } : null)
+
 export function Button({ variant = 'contained', startIcon, endIcon, href, sx, children, fullWidth, size, ...rest }) {
   const look =
     variant === 'outlined'
@@ -510,7 +513,8 @@ export function Button({ variant = 'contained', startIcon, endIcon, href, sx, ch
         border: 'none',
         ...look,
         ...sxp.style,
-        ...onFill
+        ...onFill,
+        ...disabledLook(rest.disabled)
       }}
     >
       {startIcon}
@@ -539,7 +543,8 @@ export function IconButton({ sx, children, size, ...rest }) {
         background: 'transparent',
         color: 'inherit',
         cursor: 'pointer',
-        ...useSx(sx)
+        ...useSx(sx),
+        ...disabledLook(rest.disabled)
       }}
       {...clean(rest)}
     >
@@ -548,6 +553,86 @@ export function IconButton({ sx, children, size, ...rest }) {
   )
 }
 
+// What a FormControl hands down to the field inside it.
+const FormControlContext = createContext({})
+
+// Options can arrive nested in arrays and fragments.
+function collectOptions(children, out = []) {
+  Children.forEach(children, child => {
+    if (!isValidElement(child)) return
+    if (child.type === Fragment) collectOptions(child.props.children, out)
+    else if (child.props.value !== undefined) out.push(child)
+  })
+  return out
+}
+
+// A native option can only hold text.
+function textOf(node) {
+  if (typeof node === 'string' || typeof node === 'number') return String(node)
+  if (Array.isArray(node)) return node.map(textOf).join('')
+  if (isValidElement(node)) return textOf(node.props.primary ?? node.props.children)
+  return ''
+}
+
+const NO_CHOICE = '__nq_no_choice__'
+const optionStyle = { color: 'var(--nq-ink)', background: 'var(--nq-canvas)', fontWeight: 400 }
+
+// A real <select>: it stays on one line inside a table row, so it can never cover the row below.
+function NativeSelect({ children, value, onChange, name, disabled, ...rest }) {
+  const options = collectOptions(children)
+  const match = options.find(o => String(o.props.value) === String(value ?? ''))
+  return (
+    <select
+      {...rest}
+      name={name}
+      disabled={disabled}
+      value={match ? String(match.props.value) : NO_CHOICE}
+      onChange={e => {
+        const picked = options.find(o => String(o.props.value) === e.target.value)
+        if (picked) onChange?.({ target: { value: picked.props.value, name } })
+      }}
+    >
+      {/* Never show the first option as if it were the current value. */}
+      {match ? null : (
+        <option value={NO_CHOICE} disabled style={optionStyle}>
+          {value ? String(value) : 'Select…'}
+        </option>
+      )}
+      {options.map(o => (
+        <option key={String(o.props.value)} value={String(o.props.value)} disabled={o.props.disabled} style={optionStyle}>
+          {textOf(o.props.children)}
+        </option>
+      ))}
+    </select>
+  )
+}
+
+function CheckboxSelect({ children, value, onChange, name, disabled, ...rest }) {
+  const chosen = Array.isArray(value) ? value : []
+  return (
+    <div {...rest} role='group' style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+      {collectOptions(children).map(o => {
+        const v = o.props.value
+        return (
+          <label key={String(v)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 14 }}>
+            <input
+              type='checkbox'
+              checked={chosen.includes(v)}
+              disabled={disabled || o.props.disabled}
+              onChange={e =>
+                onChange?.({ target: { value: e.target.checked ? [...chosen, v] : chosen.filter(x => x !== v), name } })
+              }
+            />
+            {textOf(o.props.children)}
+          </label>
+        )
+      })}
+    </div>
+  )
+}
+
+// On a select these style the control itself; the rest of `sx` lays out its wrapper.
+const SELECT_LOOK = ['color', 'backgroundColor', 'fontSize', 'fontWeight', 'height']
 export function TextField({ label, helperText, error, select, children, sx, fullWidth, InputProps, inputProps, multiline, rows, size, ...rest }) {
   const fieldStyle = {
     width: '100%',
@@ -563,6 +648,38 @@ export function TextField({ label, helperText, error, select, children, sx, full
     lineHeight: 1.45,
     color: 'var(--nq-ink)'
   }
+  const shellStyle = useSx(sx)
+  const control = useContext(FormControlContext)
+  const disabled = Boolean(rest.disabled || control.disabled)
+  let choice = null
+  if (select) {
+    const { value, onChange, name, style, multiple, ...other } = rest
+    const look = {}
+    SELECT_LOOK.forEach(key => {
+      if (shellStyle[key] === undefined) return
+      look[key] = shellStyle[key]
+      delete shellStyle[key]
+    })
+    Object.assign(look, style)
+    if (look.backgroundColor || look.background) look.border = '1px solid transparent'
+    if (look.height) Object.assign(look, { paddingTop: 0, paddingBottom: 0 })
+    const shared = {
+      value,
+      onChange,
+      name,
+      disabled,
+      'aria-label': typeof label === 'string' ? label : undefined,
+      ...inputProps,
+      ...clean(other)
+    }
+    choice = multiple ? (
+      <CheckboxSelect {...shared}>{children}</CheckboxSelect>
+    ) : (
+      <NativeSelect {...shared} style={{ ...fieldStyle, cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.6 : 1, ...look }}>
+        {children}
+      </NativeSelect>
+    )
+  }
   // An icon or button inside the field should sit inside one bordered box, not beside it.
   const framed = !select && !multiline && !!(InputProps?.startAdornment || InputProps?.endAdornment)
   const framedStyle = {
@@ -574,7 +691,7 @@ export function TextField({ label, helperText, error, select, children, sx, full
   if (framed) Object.assign(fieldStyle, { border: 0, background: 'transparent', padding: size === 'small' ? '8px 0' : '10px 0', outline: 'none' })
   const Shell = select ? 'div' : 'label'
   return (
-    <Shell style={{ display: 'flex', flexDirection: 'column', gap: 4, width: fullWidth ? '100%' : undefined, ...useSx(sx) }}>
+    <Shell style={{ display: 'flex', flexDirection: 'column', gap: 4, width: fullWidth ? '100%' : undefined, ...shellStyle }}>
       {label ? (
         <span aria-hidden={select ? true : undefined} style={{ fontSize: 12, color: 'var(--nq-mute)' }}>
           {label}
@@ -586,20 +703,11 @@ export function TextField({ label, helperText, error, select, children, sx, full
       >
         {InputProps?.startAdornment}
         {select ? (
-          <div role='listbox' aria-label={typeof label === 'string' ? label : undefined} style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-            {Children.map(children, child =>
-              child && child.props
-                ? cloneElement(child, {
-                    selected: rest.value === child.props.value,
-                    onPick: () => rest.onChange?.({ target: { value: child.props.value } })
-                  })
-                : child
-            )}
-          </div>
+          choice
         ) : multiline ? (
-          <textarea rows={rows || 3} style={fieldStyle} {...inputProps} {...clean(rest)} />
+          <textarea rows={rows || 3} style={fieldStyle} {...inputProps} {...clean(rest)} disabled={disabled} />
         ) : (
-          <input style={fieldStyle} {...inputProps} {...clean(rest)} />
+          <input style={fieldStyle} {...inputProps} {...clean(rest)} disabled={disabled || inputProps?.disabled} />
         )}
         {InputProps?.endAdornment}
       </span>
@@ -608,30 +716,9 @@ export function TextField({ label, helperText, error, select, children, sx, full
   )
 }
 
-// A select renders its options as a row of chips; without styling the choice and the selected one are invisible.
-const optionChip = selected => ({
-  cursor: 'pointer',
-  borderRadius: 999,
-  padding: '4px 12px',
-  fontSize: 13,
-  lineHeight: 1.4,
-  fontFamily: 'inherit',
-  color: selected ? 'var(--nq-ink)' : 'var(--nq-mute)',
-  fontWeight: selected ? 600 : 400,
-  border: `1px solid ${selected ? 'var(--nq-indigo)' : 'var(--nq-hairline)'}`,
-  background: selected ? 'color-mix(in srgb, var(--nq-indigo) 18%, transparent)' : 'transparent'
-})
-
-export function MenuItem({ value, children, onPick, selected, style, ...rest }) {
+export function MenuItem({ value, children, style, ...rest }) {
   return (
-    <button
-      type='button'
-      role='option'
-      aria-selected={!!selected}
-      onClick={onPick}
-      style={onPick ? { ...optionChip(selected), ...style } : style}
-      {...clean(rest)}
-    >
+    <button type='button' role='menuitem' style={style} {...clean(rest)}>
       {children}
     </button>
   )
@@ -643,19 +730,32 @@ export function Select(props) {
 export function InputLabel({ children }) {
   return <span style={{ fontSize: 12, color: 'var(--nq-mute)' }}>{children}</span>
 }
-export function FormControl({ children, sx, fullWidth }) {
-  return <div style={{ display: 'flex', flexDirection: 'column', gap: 4, width: fullWidth ? '100%' : undefined, ...useSx(sx) }}>{children}</div>
+export function FormControl({ children, sx, fullWidth, disabled, error, required, ...rest }) {
+  return (
+    <FormControlContext.Provider value={{ disabled }}>
+      <div {...clean(rest)} style={{ display: 'flex', flexDirection: 'column', gap: 4, width: fullWidth ? '100%' : undefined, ...useSx(sx) }}>
+        {children}
+      </div>
+    </FormControlContext.Provider>
+  )
 }
 export function FormHelperText({ children, error }) {
   return <span style={{ fontSize: 12, color: error ? 'var(--nq-error)' : 'var(--nq-mute)' }}>{children}</span>
 }
-export function OutlinedInput({ inputProps, sx, ...props }) {
+export function OutlinedInput({ inputProps, sx, startAdornment, endAdornment, ...props }) {
+  const sxStyle = useSx(sx)
+  // With an icon or button inside, the border goes on a wrapper so both sit in one box.
+  const framed = !!(startAdornment || endAdornment)
+  const box = { width: '100%', border: '1px solid var(--nq-hairline)', borderRadius: 8, padding: 8, background: 'transparent', color: 'inherit' }
+  const bare = { flex: 1, minWidth: 0, border: 0, outline: 'none', padding: 0, background: 'transparent', color: 'inherit' }
+  const input = <input style={framed ? bare : { ...box, ...sxStyle }} {...clean(props)} {...inputProps} />
+  if (!framed) return input
   return (
-    <input
-      style={{ width: '100%', border: '1px solid var(--nq-hairline)', borderRadius: 8, padding: 8, background: 'transparent', color: 'inherit', ...useSx(sx) }}
-      {...clean(props)}
-      {...inputProps}
-    />
+    <span className='focus-within:ring-2 focus-within:ring-accent/40' style={{ display: 'flex', alignItems: 'center', gap: 6, ...box, padding: '2px 8px', minHeight: 40, ...sxStyle }}>
+      {startAdornment}
+      {input}
+      {endAdornment}
+    </span>
   )
 }
 export function InputBase(props) {
@@ -756,8 +856,8 @@ export function Divider({ sx }) {
 export function Dialog({ open, onClose, children }) {
   if (!open) return null
   return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 1300, background: 'rgba(0,0,0,.55)', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: 24 }} onClick={onClose}>
-      <div onClick={e => e.stopPropagation()} style={{ width: 'min(560px, 100%)', background: 'var(--nq-canvas)', color: 'var(--nq-ink)', borderRadius: 12, border: '1px solid var(--nq-hairline)' }}>
+    <div style={{ position: 'fixed', inset: 0, zIndex: 1300, background: 'rgba(0,0,0,.55)', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: 24, boxSizing: 'border-box' }} onClick={onClose}>
+      <div onClick={e => e.stopPropagation()} style={{ width: 'min(560px, 100%)', maxHeight: '100%', overflowY: 'auto', background: 'var(--nq-canvas)', color: 'var(--nq-ink)', borderRadius: 12, border: '1px solid var(--nq-hairline)' }}>
         {children}
       </div>
     </div>
@@ -767,7 +867,7 @@ export function DialogTitle({ children, sx }) {
   return <div style={{ padding: '16px 16px 8px', fontWeight: 700, ...useSx(sx) }}>{children}</div>
 }
 export function DialogContent({ children, sx }) {
-  return <div style={{ padding: 16, ...useSx(sx) }}>{children}</div>
+  return <div style={{ padding: 16, overflowY: 'auto', ...useSx(sx) }}>{children}</div>
 }
 export function DialogContentText({ children }) {
   return <p style={{ color: 'var(--nq-mute)', fontSize: 14 }}>{children}</p>
@@ -776,12 +876,32 @@ export function DialogActions({ children, sx }) {
   return <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, padding: 16, ...useSx(sx) }}>{children}</div>
 }
 
-export function Drawer({ open, onClose, children, anchor = 'right' }) {
+// Only layout is taken from PaperProps; drawer colours stay the app's own.
+const DRAWER_LAYOUT = ['width', 'maxWidth', 'minWidth', 'padding', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'paddingInline', 'display', 'flexDirection']
+
+export function Drawer({ open, onClose, children, anchor = 'right', PaperProps }) {
+  const sxStyle = useSx(PaperProps?.sx)
   if (!open) return null
   const side = anchor === 'left' ? { left: 0 } : { right: 0 }
+  const layout = Object.fromEntries(Object.entries(sxStyle).filter(([key]) => DRAWER_LAYOUT.includes(key)))
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 1200, background: 'rgba(0,0,0,.45)' }} onClick={onClose}>
-      <div onClick={e => e.stopPropagation()} style={{ position: 'absolute', top: 0, bottom: 0, width: 'min(420px, 100%)', background: 'var(--nq-canvas)', ...side }}>
+      <div
+        onClick={e => e.stopPropagation()}
+        style={{
+          position: 'absolute',
+          top: 0,
+          bottom: 0,
+          width: 'min(420px, 100%)',
+          maxWidth: '100%',
+          boxSizing: 'border-box',
+          overflowY: 'auto',
+          overscrollBehavior: 'contain',
+          background: 'var(--nq-canvas)',
+          ...side,
+          ...layout
+        }}
+      >
         {children}
       </div>
     </div>
@@ -807,11 +927,16 @@ export function Tooltip({ title, children }) {
 }
 
 export function Tabs({ value, onChange, children, sx }) {
+  // As in MUI, a tab with no `value` of its own is known by its position among the rendered tabs.
+  let position = 0
   return (
     <div role='tablist' style={{ display: 'flex', gap: 8, overflowX: 'auto', borderBottom: '1px solid var(--nq-hairline)', ...useSx(sx) }}>
-      {Children.map(children, child =>
-        child && child.props ? cloneElement(child, { selected: child.props.value === value, onPick: onChange }) : child
-      )}
+      {Children.map(children, child => {
+        if (!isValidElement(child)) return child
+        const own = child.props.value === undefined ? position : child.props.value
+        position += 1
+        return cloneElement(child, { value: own, selected: own === value, onPick: onChange })
+      })}
     </div>
   )
 }

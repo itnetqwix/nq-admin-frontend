@@ -15,7 +15,7 @@ export default function ProfilePanel({ o, canWrite, busy, onSave }) {
         <Input className='w-32' type='number' placeholder='Followers' value={prof.followers} onChange={e => setProf(s => ({ ...s, followers: e.target.value }))} disabled={!canWrite} />
         {canWrite ? <Button variant='outline' onClick={() => onSave(prof)} disabled={busy}>Save</Button> : null}
       </div>
-      <Hint>Time zone is an IANA name such as America/New_York. Emails only go out 8:00 to 11:00 there.</Hint>
+      <Hint>Time zone is an IANA name such as America/New_York. Emails only go out inside the sending hours set in Settings, by the clock there.</Hint>
     </Panel>
   )
 }

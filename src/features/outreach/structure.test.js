@@ -26,7 +26,7 @@ describe('outreach module boundaries', () => {
   const mods = fs.readdirSync(MODULES, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name)
 
   it('has the expected modules', () => {
-    expect(mods.sort()).toEqual(['agents', 'campaigns', 'drafts', 'inbox', 'paid', 'playbook', 'prospects', 'queue', 'results', 'rules', 'social', 'team', 'today'])
+    expect(mods.sort()).toEqual(['agents', 'campaigns', 'drafts', 'inbox', 'paid', 'playbook', 'prospects', 'queue', 'results', 'rules', 'settings', 'social', 'team', 'today'])
   })
 
   it('no module imports from another module', () => {
@@ -47,6 +47,15 @@ describe('outreach module boundaries', () => {
     const hits = walk(ROOT)
       .filter(f => /\.(jsx?)$/.test(f) && !/\.test\./.test(f))
       .filter(f => /dangerouslySetInnerHTML|innerHTML/.test(fs.readFileSync(f, 'utf8')))
+      .map(f => path.relative(ROOT, f))
+    expect(hits).toEqual([])
+  })
+
+  it('takes warning and status colours from the theme, so they can be read in light and dark', () => {
+    const fixed = /\b(?:text|bg|border)-(?:amber|yellow|red|rose|green|emerald|blue|sky)-\d{2,3}/
+    const hits = walk(ROOT)
+      .filter(f => /\.(jsx?)$/.test(f) && !/\.test\./.test(f))
+      .filter(f => fixed.test(fs.readFileSync(f, 'utf8')))
       .map(f => path.relative(ROOT, f))
     expect(hits).toEqual([])
   })

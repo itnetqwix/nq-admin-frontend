@@ -95,8 +95,7 @@ describe('LibraryReviewPanel', () => {
     confirmFn.mockResolvedValue(true)
     approveLibrarySubmission.mockResolvedValue({})
     await setup()
-    fireEvent.mouseDown(screen.getByLabelText('Category'))
-    fireEvent.click(await screen.findByRole('option', { name: 'Yoga' }))
+    fireEvent.change(screen.getByRole('combobox', { name: 'Category' }), { target: { value: 'cat2' } })
     fireEvent.click(screen.getByRole('button', { name: 'Approve & publish' }))
     await waitFor(() => expect(approveLibrarySubmission).toHaveBeenCalledWith('a', 'cat2', null)) // subcategory reset
   })

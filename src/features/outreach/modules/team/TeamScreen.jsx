@@ -5,11 +5,16 @@ import AddPersonForm from './components/AddPersonForm'
 import PeopleTable from './components/PeopleTable'
 import { useEditPerson } from './hooks'
 
-export default function TeamScreen() {
+// The role is only known inside OutreachShell, so the check lives in a component rendered there.
+function Team() {
   const { can } = useOutreachUser()
+  return can('admin') ? <People /> : <Empty title='Only admins manage people' description='Ask an outreach admin to change roles or add someone.' />
+}
+
+export default function TeamScreen() {
   return (
     <OutreachShell title='Team' subtitle='Viewers read. Marketers draft and log. Approvers approve, queue and send. Admins manage people.'>
-      {can('admin') ? <People /> : <Empty title='Only admins manage people' description='Ask an outreach admin to change roles or add someone.' />}
+      <Team />
     </OutreachShell>
   )
 }

@@ -11,8 +11,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const CHECKS = [
   {
-    file: "src/pages/components/modal/BookingDetailDrawer.jsx",
-    includes: ["/apps/finance?sessionId=", "releaseEscrowHold", "refundEscrowHold"],
+    file: "src/features/bookings/BookingDetailDrawer.jsx",
+    includes: ["/apps/finance?sessionId=", "releaseEscrowHold", "refundEscrowHold", "refundWalletSession({"],
   },
   {
     file: "src/features/finance/FinancePage.js",
@@ -37,8 +37,13 @@ const CHECKS = [
     ],
   },
   {
-    file: "src/pages/apps/booking/index.js",
-    includes: ["refundWalletSession", "BookingDetailDrawer"],
+    file: "src/features/bookings/BookingsPage.jsx",
+    includes: ["<BookingDetailDrawer"],
+  },
+  {
+    // The /apps/booking route must still lead to that page.
+    file: "src/pages/apps/booking/index.jsx",
+    includes: ["src/features/bookings/BookingsPage"],
   },
 ];
 
