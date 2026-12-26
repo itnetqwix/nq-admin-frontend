@@ -15,6 +15,7 @@ import { fetchUsersList, selectUsersList, setUsersPage, setUsersSearch } from 's
 import { useQuery } from '@tanstack/react-query'
 import { getUserMetrics } from 'src/services/peopleApi'
 import { buildUserColumns } from './columns'
+import { useAccountPermissions } from 'src/hooks/useAccountPermissions'
 import { pageIds } from './userMetricCells'
 import DirectoryBody from './DirectoryBody'
 import { Chip, Stack } from 'src/components/ui/muiBridge'
@@ -58,6 +59,9 @@ export default function UsersDirectoryPage() {
   const [previewData, setPreviewData] = useState({})
   const [previewUserId, setPreviewUserId] = useState(null)
 
+  const [urlApplied, setUrlApplied] = useState(false)
+  const { canDelete } = useAccountPermissions()
+
   // Sync URL → state (shareable filters)
   useEffect(() => {
     if (!router.isReady) return
@@ -87,6 +91,7 @@ export default function UsersDirectoryPage() {
     setMinSessions(next.min_sessions)
     setMaxSessions(next.max_sessions)
     setDraft(next)
+    setUrlApplied(true)
     if (
       next.from ||
       next.to ||
@@ -153,6 +158,8 @@ export default function UsersDirectoryPage() {
   )
 
   useEffect(() => {
+    // Wait for the URL filters, or the whole directory is requested first.
+    if (!urlApplied) return
     void dispatch(
       fetchUsersList({
         account_type: typeFilter,
@@ -181,7 +188,8 @@ export default function UsersDirectoryPage() {
     fromDate,
     toDate,
     minSessions,
-    maxSessions
+    maxSessions,
+    urlApplied
   ])
 
   useEffect(() => {
@@ -359,8 +367,8 @@ export default function UsersDirectoryPage() {
   })
 
   const columns = useMemo(
-    () => buildUserColumns({ copyId, openPreview, requestDelete, metrics: metricsQuery.data }),
-    [copyId, openPreview, requestDelete, metricsQuery.data]
+    () => buildUserColumns({ copyId, openPreview, requestDelete, metrics: metricsQuery.data, canDelete }),
+    [copyId, openPreview, requestDelete, metricsQuery.data, canDelete]
   )
 
 

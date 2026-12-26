@@ -414,14 +414,27 @@ export const PERM_GROUPS = [
   }
 ]
 
+/** Built-in role for a stored name, matched without regard to case, as the API does. */
+function builtinRole(raw) {
+  const name = String(raw || '').trim().toLowerCase()
+  return Object.keys(ROLE_MATRIX).find(r => r.toLowerCase() === name) || null
+}
+
+/** Mirrors resolveAdminPermissions on the API. null means unrestricted. */
 export function effectiveAdminPermissions(user) {
+  const named = String(user?.extraInfo?.admin_role || '').trim()
+  const role = builtinRole(named)
   const explicit = user?.extraInfo?.admin_permissions
   if (explicit && typeof explicit === 'object' && Object.keys(explicit).length > 0) {
-    return perms(explicit)
+    // Maps are saved whole, so a missing key did not exist at the time. An Admin keeps the role's
+    // default for it; every other role stays deny-by-default.
+    return perms(role === 'Admin' ? { ...ROLE_MATRIX.Admin, ...explicit } : explicit)
   }
-  const role = String(user?.extraInfo?.admin_role || '').trim()
+  // A custom role grants what is stored for it (the API sends that as customRolePermissions);
+  // a name that matches nothing grants nothing.
+  if (named && !role) return perms(user?.customRolePermissions || {})
   if (!role || role === 'SuperAdmin') return null
-  return ROLE_MATRIX[role] ? { ...ROLE_MATRIX[role] } : null
+  return { ...ROLE_MATRIX[role] }
 }
 
 export { ROLE_MATRIX }

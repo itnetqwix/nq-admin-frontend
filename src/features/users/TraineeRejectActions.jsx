@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 import { approveTraineeAccount, rejectTraineeAccount } from 'src/services/clipsAdminApi'
+import { useAccountPermissions } from 'src/hooks/useAccountPermissions'
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField } from 'src/components/ui/muiBridge'
 
 export default function TraineeRejectActions({ userId, status, onUpdated }) {
   const [open, setOpen] = useState(false)
   const [reason, setReason] = useState('')
   const [busy, setBusy] = useState(false)
+  const { canReview } = useAccountPermissions()
 
   const reject = async () => {
     if (!reason.trim()) {
@@ -40,7 +42,7 @@ export default function TraineeRejectActions({ userId, status, onUpdated }) {
     }
   }
 
-  if (!userId) return null
+  if (!userId || !canReview) return null
 
   return (
     <Stack direction='row' spacing={1}>

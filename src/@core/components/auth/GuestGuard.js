@@ -7,6 +7,7 @@ import { useRouter } from 'next/router'
 // ** Hooks Import
 import { useAuth } from 'src/hooks/useAuth'
 import { safeReturnUrl } from 'src/routing/safeReturnUrl'
+import SessionUnavailable from 'src/app-shell/SessionUnavailable'
 
 const GuestGuard = props => {
   const { children, fallback } = props
@@ -33,7 +34,12 @@ const GuestGuard = props => {
     router
   ])
 
-  if (!auth.bootstrapped || auth.loading || auth.user !== null) {
+  if (auth.bootstrapped && !auth.loading && auth.sessionError) {
+    return <SessionUnavailable onRetry={auth.retrySession} onSignOut={auth.logout} />
+  }
+
+  // A sign-in in progress keeps the page mounted, so its error message has somewhere to appear.
+  if (!auth.bootstrapped || auth.user !== null) {
     return fallback
   }
 

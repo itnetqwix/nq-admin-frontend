@@ -4,6 +4,7 @@ import { ops } from 'src/styles/opsSurface'
 import { formatOpsDateTime } from 'src/utils/opsDateTime'
 import { PERM_GROUPS } from 'src/configs/adminRoleMatrix'
 import { revokeUserSession } from 'src/services/user360Api'
+import { NO_REVIEW_PERMISSION, useAccountPermissions } from 'src/hooks/useAccountPermissions'
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, MenuItem, Stack, Switch, TextField, Typography } from 'src/components/ui/muiBridge'
 
 export default function RoleDialogs({
@@ -12,9 +13,11 @@ export default function RoleDialogs({
   createOpen, setCreateOpen, newRoleName, setNewRoleName, newRoleLabel, setNewRoleLabel,
   newRolePerms, setNewRolePerms, savingRole, saveCreateRole,
   editTemplateOpen, setEditTemplateOpen, saveEditTemplate, focusRole,
-  overrideUser, setOverrideUser, draftPerms, setDraftPerms, saveOverride, savingOverride,
+  overrideUser, setOverrideUser, draftPerms, setDraftPerms, saveOverride, savingOverride, permsChanged,
   devicesUser, setDevicesUser, revokingSessionId, setRevokingSessionId
 }) {
+  const { canUpdateUsers } = useAccountPermissions()
+
   return (
     <>
       <Dialog open={inviteOpen} onClose={() => setInviteOpen(false)} maxWidth='sm' fullWidth>
@@ -177,7 +180,8 @@ export default function RoleDialogs({
         </DialogTitle>
         <DialogContent dividers sx={{ maxHeight: 480 }}>
           <Typography sx={{ mb: 2, fontSize: 13, color: ops.mute }}>
-            Role: {overrideUser?.admin_role}. Toggles write explicit overrides (deny-by-default for off).
+            Role: {overrideUser?.admin_role}. The switches show what this account can do now. Changing any of them stores
+            the whole set as this account&apos;s own permissions.
           </Typography>
           {PERM_GROUPS.map(group => (
             <Box key={group.title} sx={{ mb: 2 }}>
@@ -208,7 +212,7 @@ export default function RoleDialogs({
           </Button>
           <Button
             variant='contained'
-            disabled={savingOverride}
+            disabled={savingOverride || !permsChanged}
             onClick={() => void saveOverride()}
             sx={{ textTransform: 'none', bgcolor: ops.emphasis }}
           >
@@ -224,6 +228,7 @@ export default function RoleDialogs({
         <DialogContent dividers>
           <Typography sx={{ mb: 2, fontSize: 13, color: ops.mute }}>
             Auth sessions for this admin — device, IP, location, last used. Revoke kicks that device off immediately.
+            {canUpdateUsers ? null : ` ${NO_REVIEW_PERMISSION}`}
           </Typography>
           {(devicesUser?.sessions || []).length ? (
             <Stack spacing={1.5}>
@@ -265,7 +270,7 @@ export default function RoleDialogs({
                         <Button
                           size='small'
                           color='error'
-                          disabled={revokingSessionId === s.id}
+                          disabled={revokingSessionId === s.id || !canUpdateUsers}
                           sx={{ textTransform: 'none', minWidth: 0 }}
                           onClick={async () => {
                             setRevokingSessionId(s.id)

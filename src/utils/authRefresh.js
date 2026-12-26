@@ -4,6 +4,13 @@ import { persistSession, readStoredRefreshToken, isRememberMeEnabled } from 'src
 const apiBase = () => process.env.NEXT_PUBLIC_API_BASE_URL || ''
 
 let refreshInFlight = null
+let lastFailureTransient = false
+
+/** Rate limits and server faults say nothing about whether the session is still good. */
+export const isTransientStatus = status => status === 429 || status >= 500
+
+/** True when the last refresh failed without the server rejecting the session. */
+export const wasRefreshFailureTransient = () => lastFailureTransient
 
 /**
  * Exchange refresh_token for a new access (+ rotated refresh).
@@ -13,6 +20,7 @@ export async function refreshAdminAccessToken() {
   if (refreshInFlight) return refreshInFlight
 
   refreshInFlight = (async () => {
+    lastFailureTransient = false
     const refreshToken = readStoredRefreshToken()
     if (!refreshToken) return null
     try {
@@ -22,7 +30,11 @@ export async function refreshAdminAccessToken() {
         body: JSON.stringify({ refresh_token: refreshToken })
       })
       const body = await res.json().catch(() => ({}))
-      if (!res.ok) return null
+      if (!res.ok) {
+        lastFailureTransient = isTransientStatus(res.status)
+
+        return null
+      }
       const data =
         body?.result?.data ||
         body?.data?.data ||
@@ -37,6 +49,8 @@ export async function refreshAdminAccessToken() {
       })
       return accessToken
     } catch {
+      lastFailureTransient = true
+
       return null
     } finally {
       refreshInFlight = null

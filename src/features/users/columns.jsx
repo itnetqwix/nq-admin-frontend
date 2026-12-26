@@ -10,7 +10,7 @@ const VisibilityIcon = muiIcon('Visibility')
 const DeleteOutlineIcon = muiIcon('DeleteOutline')
 const ContentCopyIcon = muiIcon('ContentCopy')
 
-export function buildUserColumns({ copyId, openPreview, requestDelete, metrics }) {
+export function buildUserColumns({ copyId, openPreview, requestDelete, metrics, canDelete }) {
   return [
       {
         field: 'identity',
@@ -194,15 +194,17 @@ export function buildUserColumns({ copyId, openPreview, requestDelete, metrics }
                 <VisibilityIcon fontSize='small' />
               </IconButton>
             </Tooltip>
-            <Tooltip title='Delete'>
-              <IconButton
-                size='small'
-                color='error'
-                onClick={e => void requestDelete(e, params.row.id, params.row.fullname)}
-              >
-                <DeleteOutlineIcon fontSize='small' />
-              </IconButton>
-            </Tooltip>
+            {canDelete ? (
+              <Tooltip title='Delete'>
+                <IconButton
+                  size='small'
+                  color='error'
+                  onClick={e => void requestDelete(e, params.row.id, params.row.fullname)}
+                >
+                  <DeleteOutlineIcon fontSize='small' />
+                </IconButton>
+              </Tooltip>
+            ) : null}
           </Stack>
         )
       }

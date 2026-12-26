@@ -3,7 +3,7 @@
  */
 import { requireApiBaseUrl } from 'src/utils/apiBase'
 import { readStoredToken } from 'src/utils/authStorage'
-import { refreshAdminAccessToken } from 'src/utils/authRefresh'
+import { refreshAdminAccessToken, wasRefreshFailureTransient } from 'src/utils/authRefresh'
 import { handleSessionExpired } from 'src/utils/sessionExpired'
 
 function resolvePath(path) {
@@ -31,7 +31,7 @@ export async function adminFetch(path, init = {}) {
   if (res.status === 401 && !skipRefresh) {
     const next = await refreshAdminAccessToken()
     if (next) res = await send(next)
-    if (res.status === 401) handleSessionExpired()
+    if (res.status === 401 && !(!next && wasRefreshFailureTransient())) handleSessionExpired()
   }
   return res
 }

@@ -22,7 +22,6 @@ import {
   refundStatusLabel
 } from 'src/features/bookings/refundLabels'
 import { cancelAdminBooking, createAdminRefund, getPaymentIntentDetails } from 'src/services/bookingApi'
-import { refundWalletSession } from 'src/services/financeApi'
 import { formatOpsDateTime } from 'src/utils/opsDateTime'
 import { BookedSession, isCurrentDateBefore } from 'src/utils/utils'
 import { ops } from 'src/styles/opsSurface'
@@ -35,8 +34,6 @@ import {
   setBookingPage,
   setBookingSearch
 } from 'src/store/slices/bookingsSlice'
-
-void refundWalletSession
 
 const STATUS_CHIPS = [
   { value: '', label: 'All' },

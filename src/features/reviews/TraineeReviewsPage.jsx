@@ -14,6 +14,7 @@ import { ops } from 'src/styles/opsSurface'
 import { approveTraineeAccount, rejectTraineeAccount } from 'src/services/clipsAdminApi'
 import { useAppDispatch, useAppSelector } from 'src/store/hooks'
 import { useAdminListUrlSync } from 'src/hooks/useAdminListUrlSync'
+import { NO_REVIEW_PERMISSION, useAccountPermissions } from 'src/hooks/useAccountPermissions'
 import { Box, Button, Chip, Drawer, Grid, Stack, TextField, Typography } from 'src/components/ui/muiBridge'
 import {
   fetchTraineeReviews,
@@ -34,8 +35,9 @@ export default function TraineeAccountReviewsPage() {
   const [detail, setDetail] = useState(null)
   const [rejectReason, setRejectReason] = useState('')
   const [acting, setActing] = useState(false)
+  const { canReview } = useAccountPermissions()
 
-  const { pushQuery } = useAdminListUrlSync({
+  const { pushQuery, hydrated } = useAdminListUrlSync({
     router,
     pathname: '/apps/trainee-account-reviews',
     queryMap: {},
@@ -53,8 +55,10 @@ export default function TraineeAccountReviewsPage() {
   }, [search])
 
   useEffect(() => {
+    // Wait for ?search= to be applied, or the whole queue is requested first.
+    if (!hydrated) return
     void dispatch(fetchTraineeReviews())
-  }, [dispatch, page, limit, search])
+  }, [dispatch, page, limit, search, hydrated])
 
   useEffect(() => {
     if (error) toast.error(error)
@@ -216,10 +220,15 @@ export default function TraineeAccountReviewsPage() {
               value={rejectReason}
               onChange={e => setRejectReason(e.target.value)}
             />
+            {canReview ? null : (
+              <Typography variant='body2' color='text.secondary'>
+                {NO_REVIEW_PERMISSION}
+              </Typography>
+            )}
             <Stack direction='row' spacing={1}>
               <Button
                 variant='contained'
-                disabled={acting}
+                disabled={acting || !canReview}
                 onClick={() => void handleApprove()}
                 sx={{ textTransform: 'none', bgcolor: ops.emphasis }}
               >
@@ -228,7 +237,7 @@ export default function TraineeAccountReviewsPage() {
               <Button
                 variant='outlined'
                 color='error'
-                disabled={acting}
+                disabled={acting || !canReview}
                 onClick={() => void handleReject()}
                 sx={{ textTransform: 'none' }}
               >

@@ -94,12 +94,13 @@ export function buildQuery(query = {}) {
   return s ? `?${s}` : ''
 }
 
-async function request(method, path, { query, body, signal } = {}) {
+async function request(method, path, { query, body, signal, headers } = {}) {
   let res
   try {
     res = await adminFetch(`${path}${buildQuery(query)}`, {
       method,
       signal,
+      ...(headers ? { headers } : {}),
       ...(body !== undefined ? { body: body instanceof FormData ? body : JSON.stringify(body) } : {})
     })
   } catch (err) {

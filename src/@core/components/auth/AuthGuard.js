@@ -6,6 +6,7 @@ import { useRouter } from 'next/router'
 
 // ** Hooks Import
 import { useAuth } from 'src/hooks/useAuth'
+import SessionUnavailable from 'src/app-shell/SessionUnavailable'
 
 const MFA_ENROLL_PATH = '/mfa-enroll'
 
@@ -15,7 +16,7 @@ const AuthGuard = props => {
   const router = useRouter()
 
   useEffect(() => {
-    if (!router.isReady || !auth.bootstrapped) return
+    if (!router.isReady || !auth.bootstrapped || auth.sessionError) return
 
     if (auth.user === null) {
       if (router.asPath !== '/') {
@@ -39,9 +40,14 @@ const AuthGuard = props => {
     router.pathname,
     auth.bootstrapped,
     auth.user,
+    auth.sessionError,
     auth.mfaEnrollmentRequired,
     router
   ])
+
+  if (auth.bootstrapped && !auth.loading && auth.sessionError) {
+    return <SessionUnavailable onRetry={auth.retrySession} onSignOut={auth.logout} />
+  }
 
   if (!auth.bootstrapped || auth.loading || auth.user === null) {
     return fallback

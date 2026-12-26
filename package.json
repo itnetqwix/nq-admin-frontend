@@ -47,6 +47,7 @@
     "next": "14.2.35",
     "nprogress": "0.2.0",
     "postcss": "^8.5.34",
+    "qrcode-generator": "^1.5.2",
     "react": "18.2.0",
     "react-apexcharts": "1.4.0",
     "react-dom": "18.2.0",

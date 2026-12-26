@@ -14,6 +14,7 @@ import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPa
 import { ops } from 'src/styles/opsSurface'
 import { fetchAdminList } from 'src/services/adminListApi'
 import { patchFeedbackStatus } from 'src/services/supportApi'
+import { useAccountPermissions } from 'src/hooks/useAccountPermissions'
 
 const fmtInt = v => new Intl.NumberFormat('en-US').format(Number(v) || 0)
 
@@ -57,6 +58,7 @@ function FilterChips({ options, value, onChange, anyLabel }) {
 function StatusSelect({ row, onUpdated }) {
   const [status, setStatus] = useState(row.ticket_status || 'open')
   const [busy, setBusy] = useState(false)
+  const { canWriteSupport } = useAccountPermissions()
   const color = STATUS_OPTIONS.find(o => o.v === status)?.color || 'green'
 
   const change = async next => {
@@ -77,8 +79,9 @@ function StatusSelect({ row, onUpdated }) {
   return (
     <Select
       size='small'
+      aria-label='Feedback status'
       value={status}
-      disabled={busy}
+      disabled={busy || !canWriteSupport}
       onChange={e => void change(e.target.value)}
       sx={{ minWidth: 120, height: 34, color: 'white', bgcolor: color, fontSize: 13 }}
     >

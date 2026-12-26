@@ -16,6 +16,7 @@ import {
   restoreAccountDeletion,
   addAccountDeletionNote
 } from 'src/services/accountDeletionsApi'
+import { useAccountPermissions } from 'src/hooks/useAccountPermissions'
 const RestoreIcon = muiIcon('Restore')
 const NoteAddOutlinedIcon = muiIcon('NoteAddOutlined')
 
@@ -37,6 +38,7 @@ function daysLeft(deadline) {
 
 export default function AccountDeletionsPage() {
   const { confirm, ConfirmDialog } = useAdminConfirm()
+  const { canReview } = useAccountPermissions()
   const [rows, setRows] = useState([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(false)
@@ -211,7 +213,7 @@ export default function AccountDeletionsPage() {
         sortable: false,
         renderCell: p => (
           <Box>
-            {(p.row.status === 'confirmed' || p.row.status === 'pending') && (
+            {canReview && (p.row.status === 'confirmed' || p.row.status === 'pending') && (
               <Tooltip title='Restore account'>
                 <Button
                   size='small'
@@ -231,6 +233,7 @@ export default function AccountDeletionsPage() {
               <Button
                 size='small'
                 variant='text'
+                disabled={!canReview}
                 onClick={e => {
                   e.stopPropagation()
                   openNote(p.row)
@@ -244,7 +247,7 @@ export default function AccountDeletionsPage() {
         )
       }
     ],
-    []
+    [canReview]
   )
 
   return (

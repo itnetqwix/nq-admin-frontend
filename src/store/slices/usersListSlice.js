@@ -58,11 +58,13 @@ const usersListSlice = createSlice({
   },
   extraReducers: builder => {
     builder
-      .addCase(fetchUsersList.pending, state => {
+      .addCase(fetchUsersList.pending, (state, action) => {
+        state.requestId = action.meta?.requestId
         state.loading = true
         state.error = null
       })
       .addCase(fetchUsersList.fulfilled, (state, action) => {
+        if (action.meta?.requestId !== state.requestId) return
         state.loading = false
         state.items = action.payload.items
         state.total = action.payload.total
@@ -86,6 +88,7 @@ const usersListSlice = createSlice({
         state.fetchedAt = Date.now()
       })
       .addCase(fetchUsersList.rejected, (state, action) => {
+        if (action.meta?.requestId !== state.requestId) return
         state.loading = false
         state.error = action.error?.message || 'Failed to load users'
         state.items = []

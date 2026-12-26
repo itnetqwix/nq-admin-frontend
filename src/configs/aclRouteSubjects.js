@@ -51,6 +51,7 @@ export const ACL_ROUTE_SUBJECTS = {
   '/apps/library-submissions': 'admin-nav-library-submissions',
   '/apps/integrations': 'admin-nav-integrations',
   '/apps/settings': 'admin-self-service',
+  '/mfa-enroll': 'admin-self-service',
   '/apps/admin-roles': 'admin-nav-admin-settings'
 }
 

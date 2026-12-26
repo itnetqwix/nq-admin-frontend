@@ -21,7 +21,7 @@ import {
   updateCustomRole
 } from 'src/services/adminLogsApi'
 import { ops } from 'src/styles/opsSurface'
-import { ALL_PERMISSION_KEYS, ROLE_MATRIX } from 'src/configs/adminRoleMatrix'
+import { ALL_PERMISSION_KEYS, ROLE_MATRIX, effectiveAdminPermissions } from 'src/configs/adminRoleMatrix'
 import { buildAdminRoleColumns } from './columns'
 import PermissionMatrix from './PermissionMatrix'
 import RoleDialogs from './RoleDialogs'
@@ -31,6 +31,15 @@ const BUILTIN_ROLES = ['SuperAdmin', 'Admin', 'Manager', 'Operator', 'Support', 
 
 function emptyPerms() {
   return Object.fromEntries(ALL_PERMISSION_KEYS.map(k => [k, false]))
+}
+
+/** What the API enforces for this account now, one switch per key. No limits shows as all on. */
+function enforcedPerms({ admin_role, admin_permissions }, matrix) {
+  const effective = effectiveAdminPermissions({
+    extraInfo: { admin_role, admin_permissions },
+    customRolePermissions: matrix?.[admin_role]
+  })
+  return Object.fromEntries(ALL_PERMISSION_KEYS.map(k => [k, !effective || effective[k] === true]))
 }
 
 function cellTone(role, key, matrixSource) {
@@ -55,6 +64,7 @@ export default function AdminRolesPage() {
   const [focusRole, setFocusRole] = useState('Auditor')
   const [overrideUser, setOverrideUser] = useState(null)
   const [draftPerms, setDraftPerms] = useState({})
+  const [openedPerms, setOpenedPerms] = useState({})
   const [savingOverride, setSavingOverride] = useState(false)
   const [createOpen, setCreateOpen] = useState(false)
   const [newRoleName, setNewRoleName] = useState('')
@@ -142,15 +152,17 @@ export default function AdminRolesPage() {
   }
 
   const openOverride = row => {
-    const role = row.admin_role || 'Admin'
-    const base = matrix?.[role] || ROLE_MATRIX[role] || emptyPerms()
-    const current = row.admin_permissions && typeof row.admin_permissions === 'object' ? row.admin_permissions : base
-    setDraftPerms({ ...base, ...current })
+    const enforced = enforcedPerms(row, matrix)
+    setDraftPerms(enforced)
+    setOpenedPerms(enforced)
     setOverrideUser(row)
   }
 
+  // Saving stores the whole set, so an untouched dialog must not write anything.
+  const permsChanged = ALL_PERMISSION_KEYS.some(k => draftPerms[k] !== openedPerms[k])
+
   const saveOverride = async () => {
-    if (!overrideUser || !canAssign) return
+    if (!overrideUser || !canAssign || !permsChanged) return
     setSavingOverride(true)
     try {
       await updateAdminPermissions(overrideUser.id, draftPerms)
@@ -436,6 +448,7 @@ export default function AdminRolesPage() {
         draftPerms={draftPerms}
         setDraftPerms={setDraftPerms}
         saveOverride={saveOverride}
+        permsChanged={permsChanged}
         savingOverride={savingOverride}
         devicesUser={devicesUser}
         setDevicesUser={setDevicesUser}

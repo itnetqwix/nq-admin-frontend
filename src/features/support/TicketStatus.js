@@ -2,6 +2,7 @@ import { useState } from 'react'
 import toast from 'react-hot-toast'
 import { statusColors, updateTicketBaseUrl } from 'src/utils/utils'
 import { patchRaiseConcernTicket, patchWriteUsTicket } from 'src/services/supportApi'
+import { useAccountPermissions } from 'src/hooks/useAccountPermissions'
 import { FormControl, MenuItem, Select } from 'src/components/ui/muiBridge'
 
 const OPTIONS = [
@@ -19,6 +20,7 @@ function displayStatus(v) {
 export default function TicketStatusComponent({ params, base, cb }) {
   const [status, setStatus] = useState(displayStatus(params.row.ticket_status))
   const [busy, setBusy] = useState(false)
+  const { canWriteSupport } = useAccountPermissions()
 
   const handleChange = async event => {
     const next = event.target.value
@@ -46,8 +48,9 @@ export default function TicketStatusComponent({ params, base, cb }) {
       <Select
         labelId='ticket-status-label'
         id='ticket-status-select'
+        aria-label='Ticket status'
         value={status}
-        disabled={busy}
+        disabled={busy || !canWriteSupport}
         onChange={e => void handleChange(e)}
         style={{
           maxHeight: '40px',

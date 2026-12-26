@@ -17,6 +17,7 @@ import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import UserQuickPreviewModal from 'src/features/users/user360/UserQuickPreviewModal'
 import TrainerStatus from 'src/features/users/TrainerStatus'
+import { useAccountPermissions } from 'src/hooks/useAccountPermissions'
 import MModal from 'src/components/admin/Modal'
 import AddEditCommision from 'src/features/users/AddEditCommision'
 import { getUser360 } from 'src/services/user360Api'
@@ -93,6 +94,8 @@ export default function ManageTrainer() {
       dispatch(setUsersSearch(value))
     }, 400)
   }
+
+  const { canDelete, canManageCommission } = useAccountPermissions()
 
   const openPreview = async (e, id) => {
     e?.stopPropagation?.()
@@ -205,11 +208,13 @@ export default function ManageTrainer() {
             <Typography sx={{ fontFamily: ops.mono, fontSize: 12 }}>
               {p.row.commission != null ? `${p.row.commission}%` : '—'}
             </Typography>
-            <Tooltip title='Edit commission'>
-              <IconButton size='small' onClick={() => setCommissionId(p.row.id)}>
-                <SaveAsIcon fontSize='small' />
-              </IconButton>
-            </Tooltip>
+            {canManageCommission ? (
+              <Tooltip title='Edit commission'>
+                <IconButton size='small' aria-label='Edit commission' onClick={() => setCommissionId(p.row.id)}>
+                  <SaveAsIcon fontSize='small' />
+                </IconButton>
+              </Tooltip>
+            ) : null}
           </Stack>
         )
       },
@@ -250,16 +255,18 @@ export default function ManageTrainer() {
                 <VisibilityIcon fontSize='small' />
               </IconButton>
             </Tooltip>
-            <Tooltip title='Delete'>
-              <IconButton size='small' color='error' onClick={e => void requestDelete(e, p.row.id, p.row.fullname)}>
-                <DeleteOutlineIcon fontSize='small' />
-              </IconButton>
-            </Tooltip>
+            {canDelete ? (
+              <Tooltip title='Delete'>
+                <IconButton size='small' color='error' onClick={e => void requestDelete(e, p.row.id, p.row.fullname)}>
+                  <DeleteOutlineIcon fontSize='small' />
+                </IconButton>
+              </Tooltip>
+            ) : null}
           </Stack>
         )
       }
     ],
-    [reload]
+    [reload, canDelete, canManageCommission]
   )
 
   return (

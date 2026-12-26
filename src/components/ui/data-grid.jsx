@@ -11,7 +11,8 @@ function cellValue(col, row) {
 
 function rowId(row, getRowId, index) {
   if (typeof getRowId === 'function') return getRowId(row)
-  return row?.id ?? index
+  // Without a stable key, a cell's state would stay at its position and show on another record.
+  return row?.id ?? row?._id ?? index
 }
 
 /**

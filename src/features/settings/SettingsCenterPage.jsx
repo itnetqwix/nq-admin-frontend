@@ -11,7 +11,7 @@ import AdminPageShell from 'src/layouts/components/AdminPageShell'
 import AdminTabs from 'src/components/admin/AdminTabs'
 import AdminErrorAlert from 'src/components/admin/AdminErrorAlert'
 import { effectiveAdminPermissions } from 'src/configs/adminRoleMatrix'
-import { Avatar, Box, Button, Card, CardContent, Chip, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Divider, FormControl, FormControlLabel, Grid, InputLabel, MenuItem, Select, Skeleton, Stack, Switch, Typography } from 'src/components/ui/muiBridge'
+import { Avatar, Box, Button, Card, CardContent, Chip, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Divider, FormControl, FormControlLabel, Grid, InputLabel, MenuItem, Select, Skeleton, Stack, Switch, TextField, Typography } from 'src/components/ui/muiBridge'
 import {
   disableTwoFactor,
   getTwoFactorStatus,
@@ -61,6 +61,7 @@ export default function SettingsCenterPage() {
   const [trustedDevices, setTrustedDevices] = useState([])
   const [busyId, setBusyId] = useState(null)
   const [confirmDisable2fa, setConfirmDisable2fa] = useState(false)
+  const [disableCode, setDisableCode] = useState('')
   const [confirmRevokeOthers, setConfirmRevokeOthers] = useState(false)
   const [savingPrefs, setSavingPrefs] = useState(false)
 
@@ -91,11 +92,22 @@ export default function SettingsCenterPage() {
     void router.replace({ pathname: '/apps/settings', query: { section: next } }, undefined, { shallow: true })
   }
 
-  const handleDisable2fa = async () => {
+  // Only an authenticator app has a code to type. For email/SMS the API takes none (and if an
+  // authenticator secret is still on file it says so), hence optional rather than hidden.
+  const codeRequired = !twoFa?.method || twoFa.method === 'totp'
+
+  const closeDisable2fa = () => {
     setConfirmDisable2fa(false)
+    setDisableCode('')
+  }
+
+  const handleDisable2fa = async () => {
+    const code = disableCode.trim()
+    if (codeRequired && !code) return
     setBusyId('disable-2fa')
     try {
-      await disableTwoFactor()
+      await disableTwoFactor(code ? { code } : {})
+      closeDisable2fa()
       toast.success('Two-factor authentication disabled.')
       await loadSecurityData()
     } catch (err) {
@@ -389,7 +401,7 @@ export default function SettingsCenterPage() {
                   <Button size='small' variant='outlined' onClick={loadSecurityData} disabled={loading}>
                     Refresh
                   </Button>
-                  {sessions.length > 1 ? (
+                  {sessions.length > 1 && sessions.some(s => s.isCurrent) ? (
                     <Button
                       size='small'
                       variant='outlined'
@@ -435,7 +447,7 @@ export default function SettingsCenterPage() {
                           <Box sx={{ minWidth: 0 }}>
                             <Stack direction='row' spacing={1} alignItems='center' flexWrap='wrap'>
                               <Typography sx={{ fontWeight: 600, fontSize: 14 }}>{label}</Typography>
-                              {s.current ? <Chip size='small' label='Current' color='success' sx={{ height: 20 }} /> : null}
+                              {s.isCurrent ? <Chip size='small' label='Current' color='success' sx={{ height: 20 }} /> : null}
                               {s.trusted ? <Chip size='small' label='Trusted' color='info' variant='outlined' sx={{ height: 20 }} /> : null}
                             </Stack>
                             <Typography variant='caption' color='text.secondary' sx={{ display: 'block', mt: 0.25 }}>
@@ -446,7 +458,7 @@ export default function SettingsCenterPage() {
                           </Box>
                         </Stack>
 
-                        {!s.current && sid ? (
+                        {!s.isCurrent && sid ? (
                           <Button
                             size='small'
                             variant='outlined'
@@ -471,7 +483,7 @@ export default function SettingsCenterPage() {
                 Trusted devices ({trustedDevices.length})
               </Typography>
               <Typography variant='body2' color='text.secondary' sx={{ mb: 2 }}>
-                Trusted devices can skip routine 2FA prompts. Removing trust forces a fresh 2FA check on next sign-in.
+                Sessions marked as trusted after a verification code. Trust does not skip the authenticator code at sign-in; to sign a device out, revoke its session above.
               </Typography>
 
               {loading ? (
@@ -602,17 +614,32 @@ export default function SettingsCenterPage() {
       ) : null}
 
       {/* Confirmation Dialogs */}
-      <Dialog open={confirmDisable2fa} onClose={() => setConfirmDisable2fa(false)} maxWidth='xs' fullWidth>
+      <Dialog open={confirmDisable2fa} onClose={closeDisable2fa} maxWidth='xs' fullWidth>
         <DialogTitle>Disable two-factor authentication?</DialogTitle>
         <DialogContent>
           <DialogContentText>
             Your account will be less protected without 2FA. If your environment enforces MFA for admins, you will be
             prompted to enroll again on your next sign-in.
           </DialogContentText>
+          <TextField
+            autoFocus
+            fullWidth
+            size='small'
+            sx={{ mt: 2 }}
+            label={codeRequired ? 'Authenticator or recovery code' : 'Authenticator or recovery code (if you have one)'}
+            value={disableCode}
+            onChange={e => setDisableCode(e.target.value.replace(/\s/g, ''))}
+            inputProps={{ autoComplete: 'one-time-code' }}
+          />
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setConfirmDisable2fa(false)}>Cancel</Button>
-          <Button color='error' variant='contained' onClick={() => void handleDisable2fa()}>
+          <Button onClick={closeDisable2fa}>Cancel</Button>
+          <Button
+            color='error'
+            variant='contained'
+            disabled={(codeRequired && !disableCode.trim()) || busyId === 'disable-2fa'}
+            onClick={() => void handleDisable2fa()}
+          >
             Disable 2FA
           </Button>
         </DialogActions>

@@ -11,6 +11,7 @@ import {
   setUserStorage
 } from 'src/services/user360Api'
 import { useAdminConfirm } from 'src/components/admin/useAdminConfirm'
+import { NO_REVIEW_PERMISSION, useAccountPermissions } from 'src/hooks/useAccountPermissions'
 import { OpsSurfaceCard } from './user360Shared'
 import { KeyValueRow } from './user360Parts'
 
@@ -35,6 +36,7 @@ function formatGb(bytes) {
 
 export default function User360StoragePanel({ userId, storage, onRefresh }) {
   const { confirm, ConfirmDialog } = useAdminConfirm()
+  const { canUpdateUsers } = useAccountPermissions()
   const [planId, setPlanId] = useState(storage?.plan || 'free')
   const [interval, setInterval] = useState(storage?.billingInterval || 'monthly')
   const [periodEnd, setPeriodEnd] = useState(
@@ -167,8 +169,11 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
               : '—'
           )}
         </Grid>
+        {canUpdateUsers ? null : (
+          <Typography sx={{ fontSize: 12, color: ops.mute, mb: 1 }}>{NO_REVIEW_PERMISSION}</Typography>
+        )}
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mb: 1.5 }}>
-          <FormControl size='small' sx={{ minWidth: 160 }}>
+          <FormControl size='small' sx={{ minWidth: 160 }} disabled={!canUpdateUsers}>
             <InputLabel>Bundle</InputLabel>
             <Select
               label='Bundle'
@@ -183,7 +188,7 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
             </Select>
           </FormControl>
           {planId !== 'free' ? (
-            <FormControl size='small' sx={{ minWidth: 140 }}>
+            <FormControl size='small' sx={{ minWidth: 140 }} disabled={!canUpdateUsers}>
               <InputLabel>Interval</InputLabel>
               <Select
                 label='Interval'
@@ -204,6 +209,7 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
               InputLabelProps={{ shrink: true }}
               value={periodEnd}
               onChange={e => setPeriodEnd(e.target.value)}
+              disabled={!canUpdateUsers}
             />
           ) : null}
         </Stack>
@@ -211,7 +217,7 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
           <Button
             size='small'
             variant='contained'
-            disabled={busy || !userId}
+            disabled={busy || !userId || !canUpdateUsers}
             onClick={() => void save()}
           >
             {busy ? 'Saving…' : 'Save bundle'}
@@ -223,7 +229,7 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
               <Button
                 size='small'
                 variant='outlined'
-                disabled={busy}
+                disabled={busy || !canUpdateUsers}
                 onClick={() =>
                   void runLifecycle(
                     'Resume',
@@ -240,7 +246,7 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
                 size='small'
                 color='error'
                 variant='outlined'
-                disabled={busy}
+                disabled={busy || !canUpdateUsers}
                 onClick={() =>
                   void runLifecycle(
                     'Cancel',
@@ -257,7 +263,7 @@ export default function User360StoragePanel({ userId, storage, onRefresh }) {
               <Button
                 size='small'
                 variant='outlined'
-                disabled={busy}
+                disabled={busy || !canUpdateUsers}
                 onClick={() =>
                   void runLifecycle(
                     'Remove change',

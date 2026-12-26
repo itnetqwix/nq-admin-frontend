@@ -8,14 +8,14 @@ export async function getTrainerVerifications(query = {}) {
   })
   const res = await adminFetch(`/admin/trainer-verifications?${params}`)
   const data = await res.json()
-  if (!res.ok) throw new Error(data?.message || 'Failed to load queue')
+  if (!res.ok) throw new Error(data?.error || data?.message || 'Failed to load queue')
   return data?.data ?? data
 }
 
 export async function getTrainerVerificationDetail(userId) {
   const res = await adminFetch(`/admin/trainer-verifications/${userId}`)
   const data = await res.json()
-  if (!res.ok) throw new Error(data?.message || 'Failed to load detail')
+  if (!res.ok) throw new Error(data?.error || data?.message || 'Failed to load detail')
   return data?.data ?? data
 }
 
@@ -25,7 +25,7 @@ export async function approveTrainerVerification(userId, { force = false } = {})
     body: JSON.stringify({ force: Boolean(force) })
   })
   const data = await res.json()
-  if (!res.ok) throw new Error(data?.message || 'Approve failed')
+  if (!res.ok) throw new Error(data?.error || data?.message || 'Approve failed')
   return data?.data ?? data
 }
 
@@ -35,7 +35,7 @@ export async function rejectTrainerVerification(userId, reason) {
     body: JSON.stringify({ reason })
   })
   const data = await res.json()
-  if (!res.ok) throw new Error(data?.message || 'Reject failed')
+  if (!res.ok) throw new Error(data?.error || data?.message || 'Reject failed')
   return data?.data ?? data
 }
 
@@ -45,7 +45,7 @@ export async function requestTrainerChanges(userId, message) {
     body: JSON.stringify({ message })
   })
   const data = await res.json()
-  if (!res.ok) throw new Error(data?.message || 'Request changes failed')
+  if (!res.ok) throw new Error(data?.error || data?.message || 'Request changes failed')
   return data?.data ?? data
 }
 

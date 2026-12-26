@@ -50,7 +50,7 @@ export default function User360Page() {
     const qTab = router.query.tab
     if (qTab != null && qTab !== '') {
       const n = Number(Array.isArray(qTab) ? qTab[0] : qTab)
-      if (!Number.isNaN(n) && n >= 0 && n <= 9) setTab(n)
+      if (!Number.isNaN(n) && n >= 0 && n <= 10) setTab(n)
     }
     const qCat = router.query.category
     if (qCat != null && qCat !== '') {

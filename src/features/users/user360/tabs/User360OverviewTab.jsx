@@ -5,6 +5,7 @@ import { ops } from 'src/styles/opsSurface'
 import { formatOpsDateTime } from 'src/utils/opsDateTime'
 import { revokeAllUserSessions, revokeUserSession } from 'src/services/user360Api'
 import { useAdminConfirm } from 'src/components/admin/useAdminConfirm'
+import { NO_REVIEW_PERMISSION, useAccountPermissions } from 'src/hooks/useAccountPermissions'
 
 import User360AccountReviewActions from '../User360AccountReviewActions'
 import User360StoragePanel from '../User360StoragePanel'
@@ -16,6 +17,7 @@ const ExpandMoreIcon = muiIcon('ExpandMore')
 
 export default function User360OverviewTab({ userId, userData, onRefresh }) {
   const { confirm, ConfirmDialog } = useAdminConfirm()
+  const { canUpdateUsers } = useAccountPermissions()
   const [revoking, setRevoking] = useState(false)
   const summary = useMemo(() => userData?.summary || {}, [userData])
   const overview = userData?.overview || {}
@@ -167,7 +169,7 @@ export default function User360OverviewTab({ userId, userData, onRefresh }) {
                       size='small'
                       color='error'
                       variant='outlined'
-                      disabled={revoking}
+                      disabled={revoking || !canUpdateUsers}
                       sx={{ textTransform: 'none' }}
                       onClick={async () => {
                         const ok = await confirm({
@@ -194,6 +196,9 @@ export default function User360OverviewTab({ userId, userData, onRefresh }) {
                   ) : null}
                 </Stack>
               </Stack>
+              {sessions.length && !canUpdateUsers ? (
+                <Typography sx={{ fontSize: 12, color: ops.mute, mb: 1 }}>{NO_REVIEW_PERMISSION}</Typography>
+              ) : null}
               {sessions.length ? (
                 <Stack spacing={1} sx={{ mb: 2 }}>
                   {sessions.slice(0, 6).map(s => (
@@ -240,7 +245,7 @@ export default function User360OverviewTab({ userId, userData, onRefresh }) {
                           <Button
                             size='small'
                             color='error'
-                            disabled={revoking}
+                            disabled={revoking || !canUpdateUsers}
                             sx={{ textTransform: 'none', minWidth: 0 }}
                             onClick={async () => {
                               setRevoking(true)

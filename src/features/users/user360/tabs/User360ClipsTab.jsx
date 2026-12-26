@@ -92,7 +92,7 @@ export default function User360ClipsTab({
         <EmptyHint
           icon={InboxOutlinedIcon}
           title='No clips'
-          hint='Try clearing search or confirm clips are not soft-deleted.'
+          hint='Try clearing the search.'
         />
       ) : null}
       <PaginationBar section='assets' pagination={assets?.clips?.pagination} onQueryChange={onQueryChange} />

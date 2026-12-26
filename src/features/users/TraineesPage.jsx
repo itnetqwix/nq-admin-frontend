@@ -17,6 +17,7 @@ import OpsSurfaceCard from 'src/components/admin/OpsSurfaceCard'
 import AdminPageShell, { AdminPageSection } from 'src/layouts/components/AdminPageShell'
 import UserQuickPreviewModal from 'src/features/users/user360/UserQuickPreviewModal'
 import TraineeRejectActions from 'src/features/users/TraineeRejectActions'
+import { useAccountPermissions } from 'src/hooks/useAccountPermissions'
 import { getUser360 } from 'src/services/user360Api'
 import { deleteUser } from 'src/services/userAdminApi'
 import { getImageUrl } from 'src/utils/utils'
@@ -132,6 +133,8 @@ export default function ManageTrainee() {
     setMaxSessions('')
     dispatch(setUsersPage({ page: 1 }))
   }
+
+  const { canDelete } = useAccountPermissions()
 
   const openPreview = async (e, id) => {
     e?.stopPropagation?.()
@@ -291,21 +294,23 @@ export default function ManageTrainee() {
                 <VisibilityIcon fontSize='small' />
               </IconButton>
             </Tooltip>
-            <Tooltip title='Delete'>
-              <IconButton
-                size='small'
-                color='error'
-                onClick={e => void requestDelete(e, p.row.id, p.row.fullname)}
-              >
-                <DeleteOutlineIcon fontSize='small' />
-              </IconButton>
-            </Tooltip>
+            {canDelete ? (
+              <Tooltip title='Delete'>
+                <IconButton
+                  size='small'
+                  color='error'
+                  onClick={e => void requestDelete(e, p.row.id, p.row.fullname)}
+                >
+                  <DeleteOutlineIcon fontSize='small' />
+                </IconButton>
+              </Tooltip>
+            ) : null}
           </Stack>
         )
       }
     ],
     // load used in TraineeRejectActions callback
-    [reload]
+    [reload, canDelete]
   )
 
   return (

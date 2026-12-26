@@ -107,6 +107,9 @@ const defineRulesFor = (role, user) => {
   if (ok('can_manage_commission')) can('update', 'admin-action-commission')
   if (ok('can_process_refund') || ok('finance_refund')) can('update', 'admin-action-refund')
   if (ok('can_hard_delete')) can('delete', 'admin-action-hard-delete')
+  // Approve / reject / status changes / restore, and deleting a user, are writes: view keys are not enough.
+  if (ok('users_update')) can('update', 'admin-action-account-review')
+  if (ok('users_delete')) can('delete', 'admin-action-user-delete')
   if (ok('can_soft_delete_entities')) can('update', 'admin-action-soft-delete')
 
   return rules

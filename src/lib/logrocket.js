@@ -3,6 +3,29 @@ import LogRocket from 'logrocket'
 export const LOGROCKET_SESSION_HEADER = 'X-LogRocket-URL'
 const DEFAULT_APP_ID = 'kzg9vc/netqwix'
 
+// Passwords, one-time codes, TOTP secrets, recovery codes and tokens travel in these bodies.
+const SECRET_URL = /\/(auth|user\/2fa)\//
+
+const redactToken = url => String(url || '').replace(/([?&]token=)[^&#]+/g, '$1redacted')
+
+export function sanitizeRequest(request) {
+  const headers = { ...request.headers }
+  if (headers.authorization) headers.authorization = ''
+  if (headers.Authorization) headers.Authorization = ''
+  const body = SECRET_URL.test(request.url || '') ? undefined : request.body
+
+  return { ...request, headers, body }
+}
+
+export function sanitizeResponse(response) {
+  // LogRocket does not always give the response its URL, so also match on the body's own keys.
+  const secret =
+    SECRET_URL.test(response.url || '') ||
+    /"(access_token|refresh_token|challenge_token|otpauthUrl|recoveryCodes|secret)"/.test(String(response.body || ''))
+
+  return secret ? { ...response, body: undefined } : response
+}
+
 function readAppId() {
   return String(process.env.NEXT_PUBLIC_LOGROCKET_APP_ID ?? DEFAULT_APP_ID)
     .replace(/^['"]|['"]$/g, '')
@@ -15,14 +38,8 @@ export function initLogRocket() {
 
   try {
     LogRocket.init(appId, {
-      network: {
-        requestSanitizer: request => {
-          const headers = { ...request.headers }
-          if (headers.authorization) headers.authorization = ''
-          if (headers.Authorization) headers.Authorization = ''
-          return { ...request, headers }
-        }
-      }
+      network: { requestSanitizer: sanitizeRequest, responseSanitizer: sanitizeResponse },
+      browser: { urlSanitizer: redactToken }
     })
   } catch (err) {
     if (process.env.NODE_ENV !== 'production') {
