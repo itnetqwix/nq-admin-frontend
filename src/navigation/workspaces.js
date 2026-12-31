@@ -128,6 +128,7 @@ export const WORKSPACES = {
       tab('FAQ', '/apps/cms-faq', 'admin-nav-cms-faq', 'mdi:help-circle-outline'),
       tab('Legal', '/apps/cms-legal', 'admin-nav-cms-legal', 'mdi:file-document-outline'),
       tab('Careers', '/apps/careers', 'admin-nav-careers', 'mdi:briefcase-outline'),
+      tab('Education', '/apps/education', 'admin-nav-education', 'mdi:school-outline'),
       tab('Uploads', '/apps/cms/uploads', 'admin-nav-cms', 'mdi:cloud-upload-outline')
     ]
   },
