@@ -123,8 +123,8 @@ The production admin host is the one `resolveAdminPublicOrigin()` returns for `V
 This repo has no `docs/` tree. The contracts it depends on live with the API:
 
 - Permissions and admin routes: `nq-backend-main/src/modules/admin`
-- Payments: `nq-backend-main/docs/SANDBOX_PAYMENT_FLOW.md` and `docs/NETQWIX_PAYMENTS_CEO_BRIEF.md`
-- CDN URLs the CMS writes: `nq-backend-main/docs/CLOUDFLARE_CDN_OPS.md`
+- Payments: `nq-backend-main/docs/runbooks-and-ops/SANDBOX_PAYMENT_FLOW.md` and `docs/briefs-and-business/NETQWIX_PAYMENTS_CEO_BRIEF.md`
+- CDN URLs the CMS writes: `nq-backend-main/docs/runbooks-and-ops/CLOUDFLARE_CDN_OPS.md`
 - Env resolution: [`src/utils/vercelEnv.js`](src/utils/vercelEnv.js)
 - Deploy matrix check: [`scripts/verify-deploy-matrix.sh`](scripts/verify-deploy-matrix.sh)
 
