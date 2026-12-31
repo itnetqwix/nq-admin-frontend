@@ -87,6 +87,10 @@ const defineRulesFor = (role, user) => {
   if (ok('nav_banners') || ok('nav_cms')) can('read', 'admin-nav-banners')
   if (ok('nav_tips') || ok('nav_cms')) can('read', 'admin-nav-tips')
   if (ok('nav_careers') || ok('nav_cms')) can('read', 'admin-nav-careers')
+  // Education library: same keys as the other content screens (no dedicated key on the API).
+  if (ok('nav_cms')) can('read', 'admin-nav-education')
+  if (ok('cms_write')) can('update', 'admin-nav-education')
+  if (ok('cms_delete')) can('delete', 'admin-nav-education')
   if (ok('nav_clips')) {
     can('read', 'admin-nav-netqwix-library')
     can('read', 'admin-nav-clip-taxonomy')
